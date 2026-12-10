@@ -39,7 +39,8 @@ jobs:
 
   browser:
     name: Uzantı duman testi
-    runs-on: ubuntu-latest
+    # ubuntu-latest 26.04'e geçti; Playwright 1.58 orada Chromium kuramıyor (2026-12-11).
+    runs-on: ubuntu-24.04
     # MV3 uzantısı yalnızca başlıklı Chromium'da yüklenir; CI'da xvfb ile sürülür.
     steps:
       - uses: actions/checkout@v4
