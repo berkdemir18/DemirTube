@@ -6,8 +6,10 @@
 // nerede" bilgisini yollar; başlığı service worker sekmenin kendisinden okur.
 //
 // Kasıtlı sınırlar: 15 dakikadan kısa videolar (fragman, reklam, klip) sayılmaz,
-// sessiz ve otomatik başlayan önizlemeler de oynatma sayılmaz.
+// sessiz ve otomatik başlayan önizlemeler de oynatma sayılmaz. Sosyal ağ ve
+// canlı yayın sitelerinde (X, Kick, Twitch …; liste media/sites.ts) hiç çalışmaz.
 import type { MediaProgressReport } from "../media/types";
+import { isNonMediaSite } from "../media/sites";
 
 const TICK_MS = 1_000;
 const REPORT_EVERY_MS = 15_000;
@@ -114,7 +116,7 @@ function flush() {
   if (tracked && tracked.pending > 0) send(tracked);
 }
 
-if (!/(^|\.)youtube\.com$/.test(location.hostname)) {
+if (!/(^|\.)youtube\.com$/.test(location.hostname) && !isNonMediaSite(location.hostname)) {
   timer = window.setInterval(tick, TICK_MS);
   window.addEventListener("pagehide", flush);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });

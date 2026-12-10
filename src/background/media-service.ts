@@ -5,6 +5,7 @@
 // yüzden kütüphaneye dokunan her işlem tek bir sıraya dizilir.
 import { applyProgress, rawKey, rematchTitle, removeTitle, titleFromSearch } from "../media/library";
 import { isGenericTitle, normalizeTitle, parseMediaTitle } from "../media/title-parser";
+import { isNonMediaSite, purgeNonMediaSites } from "../media/sites";
 import { genreNames, pickBestMatch, recommendationsFor, searchTitles, testApiKey, titleDetails, watchProviders } from "../media/tmdb";
 import { recommendationSeeds } from "../media/recommend";
 import { emptyLibrary, type MediaLibrary, type MediaProgressReport, type MediaStatus, type MediaTitle, type ParsedMediaTitle, type RecPool, type TmdbSearchResult, type WatchProviders } from "../media/types";
@@ -23,9 +24,18 @@ function serialized<T>(run: () => Promise<T>): Promise<T> {
   return next;
 }
 
-export async function readLibrary(): Promise<MediaLibrary> {
+async function readStoredLibrary(): Promise<MediaLibrary> {
   const stored = (await chrome.storage.local.get(LIBRARY_KEY))[LIBRARY_KEY] as MediaLibrary | undefined;
   return stored?.version === 1 ? { ...emptyLibrary(), ...stored } : emptyLibrary();
+}
+
+export async function readLibrary(): Promise<MediaLibrary> {
+  const purged = purgeNonMediaSites(await readStoredLibrary());
+  // Sosyal ağ / canlı yayın filtresinden önce yazılmış kayıtlar (X, Kick …) hemen
+  // gizlenir; kalıcı temizlik yazma sırasına eklenir ki süren bir kayıtla yarışmasın.
+  // Beklenmez: readLibrary update'in içinden de çağrılır, beklemek sırayı kilitler.
+  if (purged.changed) void serialized(async () => writeLibrary(purgeNonMediaSites(await readStoredLibrary()).library));
+  return purged.library;
 }
 
 async function writeLibrary(library: MediaLibrary) {
@@ -143,7 +153,7 @@ async function resolveTitle(library: MediaLibrary, parsed: ParsedMediaTitle, now
   return { library: { ...library, resolved: { ...library.resolved, [cacheKey]: title.key } }, title };
 }
 
-type Sender = { tab?: { title?: string; url?: string }; frameId?: number };
+type Sender = { tab?: { title?: string; url?: string }; frameId?: number; url?: string };
 
 export async function recordMediaProgress(report: MediaProgressReport, sender: Sender, trackingAllowed: boolean) {
   if (!trackingAllowed || !(await getMediaStatus()).trackingEnabled) return { ignored: "tracking-off" };
@@ -154,6 +164,10 @@ export async function recordMediaProgress(report: MediaProgressReport, sender: S
   let host = report.site;
   try { if (tabUrl) host = new URL(tabUrl).hostname; } catch { /* geçersiz URL: raporu kullan */ }
   if (/(^|\.)youtube\.com$/.test(host)) return { ignored: "youtube" };
+  // Hem sekmenin hem oynatıcı çerçevesinin alan adına bakılır: haber sitesine gömülü bir X videosu da sayılmaz.
+  let frameHost = "";
+  try { if (sender.url) frameHost = new URL(sender.url).hostname; } catch { /* çerçeve adresi okunamadı */ }
+  if (isNonMediaSite(host) || isNonMediaSite(frameHost)) return { ignored: "non-media-site" };
   const full: MediaProgressReport = {
     ...report,
     documentTitle: report.documentTitle || sender.tab?.title || "",
