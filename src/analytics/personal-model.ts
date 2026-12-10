@@ -5,6 +5,7 @@ import {
   CURRENT_MODEL_VERSION, NEUTRAL_CALIBRATION, calibrationFromHistory,
   type BacktestResult, type OutcomeCalibration, type PersonalSignal,
 } from "./model-calibration";
+import { deriveFitModel, type FitModel } from "./fit-model";
 import { chronologicalReliability, evaluateModel, learnSignalWeights, trainingOrder, type SignalReliability, type SignalWeights } from "./model-training";
 
 export type { PersonalSignal } from "./model-calibration";
@@ -35,6 +36,8 @@ export type PersonalModel = {
    * yenmiyorsa bu durum açıklamada belirtilir; ölçülmeyen ek harmanlama yapılmaz.
    */
   benchmark: BacktestResult;
+  /** Uyum modeli (fit-model.ts); yeterli uygun video yoksa tanımsız. */
+  fit?: FitModel;
 };
 
 /**
@@ -91,6 +94,7 @@ function computePersonalModel(history: VideoRecord[]): PersonalModel {
     calibratedAt: new Date().toISOString(),
     calibration,
     benchmark,
+    fit: deriveFitModel(history),
   };
 }
 

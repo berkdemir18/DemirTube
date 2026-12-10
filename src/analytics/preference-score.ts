@@ -10,6 +10,7 @@ import { derivePersonalModel, type PersonalModel } from "./personal-model";
 import { hasWatchPageDetail, toScoringMetadata } from "./scoring-metadata";
 import { buildTopicMemory, type TopicMemory } from "./topic-memory";
 import { NEUTRAL_CALIBRATION, evidenceWeight, predictCompletionDetailed } from "./model-calibration";
+import { deriveFitModel, predictFit, type FitPrediction } from "./fit-model";
 
 /**
  * Tahmin motoru kalibrasyon modülünde yaşıyor: geriye dönük sınama da aynı
@@ -47,6 +48,8 @@ export type PreferenceResult = {
   /** Tanıdık olmayan içeriğe verilen küçük keşif payı (puan). */
   explorationBonus?: number;
   model: PersonalModel;
+  /** Uyum modelinin tahmini; tanımsızsa puan eski motordan gelmiştir. */
+  fit?: FitPrediction;
   signals?: {
     channel: number | undefined;
     topic: number | undefined;
@@ -307,7 +310,7 @@ export function calculatePreference(
   const spread = measuredSkill === undefined
     ? baseSpread
     : 1 + (baseSpread - 1) * (0.4 + 0.6 * Math.min(1, measuredSkill / 0.4));
-  const score = round(clamp(50 + (rawScore - 50) * spread + explorationBonus, 5, 99));
+  const legacyScore = round(clamp(50 + (rawScore - 50) * spread + explorationBonus, 5, 99));
 
   const calibration = model.calibration;
   const features = buildCompletionFeatures(fullMetadata, eligible);
@@ -316,11 +319,15 @@ export function calculatePreference(
   );
   // Keep the displayed estimator identical to the one evaluated in backtests.
   const hasSkill = model.benchmark.sampleCount < 5 || model.benchmark.skill > 0;
-  const estimatedCompletion = prediction === undefined
-    ? undefined
-    : prediction.value;
-  // Empirical held-out error quantile, not a confidence guarantee.
-  const estimatedCompletionMargin = prediction ? model.benchmark.interval80Radius : undefined;
+  // Uyum modeli (fit-model.ts) yeterli geçmiş varsa puanı ve tahmini üretir;
+  // gerçek geçmişte eski harmandan belirgin biçimde daha isabetli ölçüldü.
+  // Yoksa (az veri, canlı yayın) eski motor devam eder.
+  const fitModel = isLivestream ? undefined : model.fit ?? deriveFitModel(eligible);
+  const fit = fitModel ? predictFit(metadata, eligible, fitModel) : undefined;
+  const score = fit?.score ?? legacyScore;
+  const estimatedCompletion = fit?.estimatedCompletion ?? prediction?.value;
+  // Empirical error quantile, not a confidence guarantee.
+  const estimatedCompletionMargin = fit?.margin ?? (prediction ? model.benchmark.interval80Radius : undefined);
 
   const explanations: string[] = [];
   if (score < 50 || channel !== undefined && channel < 45) {
@@ -348,10 +355,10 @@ export function calculatePreference(
   if (regretPenalty > 0) {
     explanations.push("Bu kanalın videolarından sonra sık sık \"keşke izlemeseydim\" demişsin.");
   }
-  if (explorationBonus >= 2) {
+  if (!fit && explorationBonus >= 2) {
     explanations.push("Bu kanal ve konu senin için yeni; puana küçük bir keşif payı eklendi.");
   }
-  if (!hasSkill) {
+  if (!fit && !hasSkill) {
     explanations.push("Model şu an geçmiş ortalamandan daha iyi tahmin edemiyor; bu tahmini temkinli değerlendir.");
   }
   if (!explanations.length) {
@@ -372,8 +379,9 @@ export function calculatePreference(
     intelligence,
     contentIntelligence,
     outcome,
-    explorationBonus,
+    explorationBonus: fit ? 0 : explorationBonus,
     model,
+    fit,
     signals: {
       channel,
       topic: observedTopic === undefined ? undefined : topic,

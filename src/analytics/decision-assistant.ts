@@ -108,8 +108,27 @@ export function makeVideoDecision(
     ? round(clamp((preference.score ?? 50) + (goalFit - 50) * 0.12, 0))
     : undefined;
 
+  // Uyum modeli varsa puan yüzdelik dilimdir (50 = tipik videon) ve eşikler
+  // ona göre: üst çeyreğe yakın "Güçlü eşleşme", alt yüzde 15 "Dikkatli seç" (gerçek geçmişte bu dilimde iyi izleme oranı %10, üst dilimde %53).
+  // Eski ölçekte 38 eşiği gerçek geçmişte izlenen videoların %72'sini
+  // "Dikkatli seç" yapıyordu.
+  const fit = preference.fit;
+  const strongAt = fit ? 75 : 72;
+  const cautionBelow = fit ? 15 : 38;
+
   const scoreContributions: VideoDecision["scoreContributions"] = [];
-  if (score !== undefined) {
+  if (score !== undefined && fit) {
+    const parts: Array<[VideoDecision["scoreContributions"][number]["key"], string, number, string]> = [
+      ["channel", "Kanal geçmişi", fit.parts.channel, fit.features.channelCount
+        ? `Bu kanaldan ${fit.features.channelCount} video izledin; tabanına göre ${fit.parts.channel >= 0 ? "+" : ""}${fit.parts.channel} puan tamamlama farkı.`
+        : "Bu kanaldan önce video izlemedin; nötr."],
+      ["duration", "Süre uygunluğu", fit.parts.duration, `Bu uzunluktaki videoları tabanına göre ${fit.parts.duration >= 0 ? "daha çok" : "daha az"} izliyorsun.`],
+      ["title", "Başlık benzerliği", fit.parts.title, "Benzer kelimeli başlıklarda nasıl izlediğine göre."],
+    ];
+    parts.forEach(([key, label, value, evidence]) => scoreContributions.push({ key, label, points: round(value, 0), evidence }));
+    const residual = score - 50 - scoreContributions.reduce((sum, item) => sum + item.points, 0);
+    if (residual) scoreContributions.push({ key: "calibration", label: "Senin dağılımındaki yeri", points: residual, evidence: "Puan, tahminin senin izlediğin videolar arasındaki sırasıdır; bu satır o dönüşümden kalan fark." });
+  } else if (score !== undefined) {
     const weights = preference.model.weights;
     const candidates: Array<[VideoDecision["scoreContributions"][number]["key"], string, number | undefined, number, string]> = [
       ["channel", "Kanal geçmişi", preference.signals?.channel, weights.channel, preference.signalEvidence?.channel ?? "Kanal kanıtı oluşmadı."],
@@ -130,7 +149,7 @@ export function makeVideoDecision(
 
   // Bug 1 düzeltmesi: timeFit artık save/skip kararını tetiklemiyor
   const warning = preference.intelligence.signals.some((signal) => signal.tone === "warning");
-  const recommendation = warning || (score !== undefined && score < 38)
+  const recommendation = warning || (score !== undefined && score < cautionBelow)
     ? "skip"
     : noveltyScore !== undefined && noveltyScore < 35 ? "save" : "watch";
 
@@ -150,11 +169,11 @@ export function makeVideoDecision(
     ? "Veri yetersiz"
     : recommendation === "skip"
       ? "Dikkatli seç"
-      : score >= 72
+      : score >= strongAt
         ? "Güçlü eşleşme"
         : isDiscovery && score >= 45
           ? "Yeni keşif"
-          : score >= 48
+          : score >= (fit ? cautionBelow : 48)
             ? "Uyumlu seçim"
             : "Dikkatli seç";
   const expectedCompletion = preference.estimatedCompletion ?? 100;

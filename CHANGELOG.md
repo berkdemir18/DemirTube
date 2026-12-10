@@ -2,6 +2,16 @@
 
 ## Yayınlanmadı
 
+### Tahmin motoru
+
+- **Yeni uyum modeli** (`src/analytics/fit-model.ts`). Gerçek bir geçmişle (5 400 kayıt; son 500 uygun video, her biri yalnızca kendinden öncekilerle) ölçüldü:
+  - konu sinyali gerçekle neredeyse ilişkisizdi (ρ 0,05; videoların yarısı "Diğer"), format sinyali hiç değildi (ρ −0,01); ikisi yine de puana %33 ağırlıkla giriyor ve ölçeği aşağı itiyordu, izlenen videoların %72'si "Dikkatli seç" çıkıyordu.
+  - Yeni model üç sinyal kullanıyor: bu kanalda, bu süre aralığında ve benzer kelimeli başlıklarda kişisel tabanından ne kadar farklı izlediğin. Ağırlıklar kullanıcının kendi geçmişinden öğreniliyor (sırt regresyonu; eğitim örnekleri yalnızca kendinden öncesini görüyor).
+  - Ölçüm: tahmin hatası 25,5 → 24,0 puan, sıralama isabeti (AUC) 0,66 → 0,71, puan–gerçek sıra ilişkisi 0,27 → 0,36, izleme tahmini–gerçek ilişkisi 0,17 → 0,36.
+- **Puan artık yüzdelik dilim:** 82, izlediğin videoların %82'sinden daha uygun demek. Etiketler: 75+ "Güçlü eşleşme" (bu dilimde iyi izleme oranı %53), 15 altı "Dikkatli seç" (%10). Eskiden en üst dilime 500 videodan 3'ü giriyordu.
+- 30 uygun videodan az geçmişte ve canlı yayınlarda eski motor devam ediyor.
+- Bilinen eksik: Tahmin modeli sayfasındaki karne hâlâ eski motorun geri testini gösteriyor.
+
 ### Görünüm
 
 - **Bütün arayüz tek görünüm sistemine geçti** (dashboard, popup, YouTube içindeki panel, rozetler, oynatıcı rozeti, bütçe şeridi, kanal karnesi, arama çubuğu, çıkış sorusu, Shorts kutusu). Dil Apple estetiği: gri zemin üstünde gruplu yüzeyler, büyük başlık, segment seçici, iOS anahtarı, tek turuncu vurgu (kırmızı ve yeşil yalnızca anlamlı durumda), sistem fontu. Parıltı, bulanıklık, süs gradyanı ve büyük harf mono etiket kalktı. Oksit 2 katmanı silindi; yerine `src/styles/12-system.css`, YouTube tarafı için `src/content/ui-tokens.ts`.
