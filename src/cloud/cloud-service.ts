@@ -7,6 +7,7 @@ import type { AppData, CloudConfig, CloudProviderId, CloudStatus, LegacyAppData,
 import { checksumPayload, exportData, finalizeStaleSessions, importData } from "../storage/data-service";
 import type { CloudAuth, CloudProvider } from "./provider";
 import { firebaseProvider } from "./firebase-provider";
+import { mergeLists, mergeWatchlists } from "./merge-lists";
 import { supabaseProvider } from "./supabase-provider";
 
 const CONFIG_KEY = "cloudConfig";
@@ -172,16 +173,12 @@ function mergeData(local: AppData, remote?: AppData | LegacyAppData): AppData {
     weeklyReports: [...reports.values()],
     diagnostics: [...(remote.version === 2 ? remote.diagnostics : []), ...local.diagnostics].slice(-100),
     settings: local.settings,
-    watchlist: mergeLists(local.watchlist ?? [], remote.version === 2 ? remote.watchlist ?? [] : [], item => item.updatedAt ?? item.addedAt),
-    watchlistArchive: mergeLists(local.watchlistArchive ?? [], remote.version === 2 ? remote.watchlistArchive ?? [] : [], item => item.removedAt)
+    ...mergeWatchlists(
+      { watchlist: local.watchlist ?? [], archive: local.watchlistArchive ?? [] },
+      { watchlist: remote.version === 2 ? remote.watchlist ?? [] : [], archive: remote.version === 2 ? remote.watchlistArchive ?? [] : [] }
+    )
   };
   return { ...base, checksum: checksumPayload(base) };
-}
-
-function mergeLists<T extends { videoId: string }>(local: T[], remote: T[], timestamp: (item: T) => string): T[] {
-  const merged = new Map(remote.map(item => [item.videoId, item]));
-  for (const item of local) { const previous = merged.get(item.videoId); if (!previous || timestamp(item) >= timestamp(previous)) merged.set(item.videoId, item); }
-  return [...merged.values()];
 }
 
 export async function syncCloudData() {

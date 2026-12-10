@@ -130,7 +130,7 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 :root[data-theme=light] .dashboard-pulse p { color:var(--muted); }
 :root[data-theme=light] body { background-image:none; }
 
-.surface,.metric,.overview-primary-metrics .metric,.overview-focus-grid .chart-wide,.overview-recommendation,.history-preview,.weekly-discovery,.capsule-report,.comparison-title,.comparison-strip article { border-color:var(--border); background-color:var(--surface); }
+.surface,.metric,.overview-focus-grid .chart-wide,.overview-recommendation,.history-preview,.weekly-discovery,.capsule-report,.comparison-title,.comparison-strip article { border-color:var(--border); background-color:var(--surface); }
 
 .button.primary { border-color:transparent; background:var(--accent); color:#F7F2EF; box-shadow:none; }
 .button.primary:hover { filter:brightness(1.12); transform:none; }

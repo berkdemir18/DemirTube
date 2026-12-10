@@ -5,7 +5,7 @@
 // Hesabın tamamı service worker'daki GET_DAILY_PULSE'tan gelir; burada yalnızca
 // biçimlendirme yapılır.
 import { useEffect, useState } from "react";
-import { BarChart3, EyeOff, Flame, PauseCircle, PlayCircle, ShieldCheck, TrendingDown, TrendingUp } from "lucide-react";
+import { BarChart3, EyeOff, Flame, PauseCircle, PlayCircle, RotateCcw, ShieldCheck, TrendingDown, TrendingUp } from "lucide-react";
 import { DEFAULT_SETTINGS } from "../shared/constants";
 import { sendMessage } from "../shared/messages";
 import type { DailyPulse } from "../analytics/daily-pulse";
@@ -26,6 +26,45 @@ const budgetCopy: Record<DailyPulse["budgetState"], string> = {
   near: "Bütçenin sonuna yaklaştın",
   over: "Günlük bütçeyi aştın"
 };
+
+/** Popup içinden bağlantı: eklentide yeni sekme, geliştirme sunucusunda düz bağlantı. */
+function openTab(event: React.MouseEvent<HTMLAnchorElement>, url: string) {
+  if (!extensionRuntimeAvailable) return;
+  event.preventDefault();
+  void chrome.tabs.create({ url });
+  window.close();
+}
+
+function minutesLeft(seconds: number) {
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  return minutes >= 60 ? `${Math.floor(minutes / 60)} sa ${minutes % 60} dk kaldı` : `${minutes} dk kaldı`;
+}
+
+function ResumeList({ items }: { items: DailyPulse["resume"] }) {
+  if (!items?.length) return null;
+  return (
+    <section className="popup-resume" aria-labelledby="popup-resume-title">
+      <h2 id="popup-resume-title"><RotateCcw size={12} />Yarıda kaldı</h2>
+      {items.map((item) => (
+        <a
+          key={item.videoId}
+          className="popup-resume-item"
+          href={item.resumeUrl}
+          target="_blank"
+          rel="noreferrer"
+          title={`${item.title} — ${formatDuration(item.resumeAtSeconds)} noktasından devam et`}
+          onClick={(event) => openTab(event, item.resumeUrl)}
+        >
+          <span className="popup-resume-text">
+            <strong>{item.title}</strong>
+            <small>{item.channelName} · {minutesLeft(item.remainingSeconds)}{item.markedForLater ? " · sonraya bırakmıştın" : ""}</small>
+          </span>
+          <span className="popup-resume-progress" aria-hidden="true"><i style={{ width: `${item.completionPercent}%` }} /></span>
+        </a>
+      ))}
+    </section>
+  );
+}
 
 function PulseCard({ pulse }: { pulse: DailyPulse }) {
   const peak = Math.max(...pulse.weekBars.map((bar) => bar.seconds), 1);
@@ -100,7 +139,7 @@ function PulseCard({ pulse }: { pulse: DailyPulse }) {
 
       {pulse.lastVideo ? (
         <p className="popup-pulse-last" title={pulse.lastVideo.title}>
-          Son: <strong>{pulse.lastVideo.title}</strong> · %{pulse.lastVideo.completionPercent}
+          Son: <a href={pulse.lastVideo.url} target="_blank" rel="noreferrer" onClick={(event) => openTab(event, pulse.lastVideo!.url)}><strong>{pulse.lastVideo.title}</strong></a> · %{pulse.lastVideo.completionPercent}
         </p>
       ) : null}
     </section>
@@ -157,6 +196,7 @@ export function Popup() {
       {error ? <p className="popup-error" role="alert">{error}</p> : null}
 
       {pulse ? <PulseCard pulse={pulse} /> : null}
+      {pulse ? <ResumeList items={pulse.resume} /> : null}
 
       {budget?.shortsPaused ? (
         <p className="popup-shorts-pause">

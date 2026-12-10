@@ -363,9 +363,6 @@ table tbody tr:hover {
   .page-heading h1 {
     font-size:32px
   }
-  .overview-primary-metrics {
-    grid-template-columns:repeat(2,minmax(0,1fr))!important
-  }
 }
 
 @media(max-width:620px) {
@@ -380,9 +377,6 @@ table tbody tr:hover {
   }
   .premium-controls {
     padding:9px
-  }
-  .overview-primary-metrics {
-    grid-template-columns:1fr!important
   }
   .ambient {
     display:none

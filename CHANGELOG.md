@@ -1,5 +1,27 @@
 # Değişiklik günlüğü
 
+## Yayınlanmadı
+
+### Eklenenler
+
+- **Yarıda kaldı.** Popup, son iki haftada yarıda bıraktığın uzun videoları (8 dk+) kaldığın saniyenin 5 sn öncesinden açan bağlantıyla gösteriyor; kalan süre ve nerede kaldığın çubukta. Bilerek önerilmeyenler: Shorts, canlı yayın, müzik, pişmanlık puanı 60+ olanlar, ayrılırken "ilgimi çekmedi / yanıltıcı başlık / cevabı buldum" gibi yargı bildirdiklerin, YouTube geçmişinden içe aktarılanlar (konumları bilinmiyor) ve sonuna 3 dakikadan az kalanlar. "Sonra izlerim" ya da "vaktim yoktu" diyerek kapattıkların öne geçiyor. Hesap saf bir modülde (`src/analytics/resume.ts`), günlük nabızla aynı istekte geliyor.
+- Popup'taki "Son:" satırı artık tıklanınca videoyu açıyor.
+
+### Düzeltmeler
+
+- **İzlerken kişisel model boşuna sürekli baştan hesaplanıyordu.** Tracker her 5 saniyede ara kayıt (SAVE_SESSION) gönderiyor, service worker da her yazımda önbelleğin tamamını siliyordu. İzleme sayfasındaki keşfet taraması model istediği için en pahalı hesap (geçmişin tamamından model + konu hafızası) video boyunca ~5 sn'de bir yeniden yapılıyordu; sonucu değişmeyen bir iş. Ayrıca keşfet her taramada 40 karar yazdığından 200 kayıtlık önbellek dolunca tamamen boşaltılıyor, model de gidiyordu. Model ve konu hafızası artık ayrı tutuluyor: süren oturumun ara kaydı yalnızca o videonun yanıtlarını düşürüyor, oturum bitince ya da başka bir veri yazımında model yenileniyor, bir yazım kaçarsa en geç 10 dakikada kendiliğinden tazeleniyor. Taşmada en eski yanıt atılıyor. (`src/background/response-cache.ts`)
+- **Listeden çıkardığın video bulut senkronunda geri geliyordu.** Birleştirme iki listenin düz birleşimini alıyordu; buluttaki eski kopyada duran video her senkronda geri ekleniyordu. Arşivdeki çıkarılma zamanı artık silme işareti sayılıyor: çıkarılma, son eklenmeden yeniyse video listeye girmiyor; sonradan yeniden eklenen video kalıyor. Listeye ekleme/çıkarma da artık senkron tetikliyor (eskiden yalnızca not/durum güncellemesi tetikliyordu).
+- YouTube geçmişinden içe aktarma önbelleği temizlemiyordu; içe aktarılan kanıt modele en geç 30 sn sonra, panel açıksa daha da geç yansıyordu.
+- Tanıtım penceresi Esc ile kapanmıyordu ve odak pencereye gelmiyordu. Metni de bulut yedeği için yalnızca Supabase diyordu; varsayılan Firebase.
+
+### Temizlik
+
+- Hiçbir bileşenin basmadığı `.overview-primary-metrics` sınıfının beş stil dosyasındaki 24 kuralı ve 4 grup seçicisi silindi (postcss ile; karışık seçicilerde yalnızca ölü seçici çıkarıldı).
+
+### Doğrulama
+
+- 17 yeni test (önbellek taşması/süresi/video kapsamlı temizlik, model önbelleği, geçersiz kılma kapsamı, liste senkronu, yarıda kalan videolar). Toplam 429 test, typecheck ve build temiz.
+
 ## 0.12.0 — 2026-09-15
 
 ### Eklenenler

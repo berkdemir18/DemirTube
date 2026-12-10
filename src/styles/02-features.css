@@ -605,10 +605,6 @@
   }
 }
 
-.overview-primary-metrics {
-  grid-template-columns:repeat(4,minmax(0,1fr))
-}
-
 .watchlist-grid {
   display:grid;
   gap:10px;
@@ -666,9 +662,6 @@
 }
 
 @media(max-width:760px) {
-  .overview-primary-metrics {
-    grid-template-columns:1fr 1fr
-  }
   .watchlist-grid article {
     grid-template-columns:36px 1fr 32px 32px
   }

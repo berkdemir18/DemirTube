@@ -4,11 +4,12 @@
 // yalnızca saf hesaplama yapar: bugünkü aktif süre, video sayısı, Shorts payı,
 // günlük bütçe durumu, son yedi günün çubukları ve kesintisiz izleme serisi.
 //
-// Aynı hesabı service worker (popup için) ve dashboard (Genel Bakış şeridi için)
+// Aynı hesabı service worker (popup için) ve dashboard (Genel bakış şeridi için)
 // kullanabilsin diye depolamadan bağımsız tutuldu.
 import type { Settings, VideoRecord, WatchSession } from "../shared/types";
 import { round } from "../shared/utils";
 import { videosInPeriod } from "./period";
+import { findResumeCandidates, type ResumeCandidate } from "./resume";
 
 export type PulseBar = {
   /** "Pzt" gibi kısa gün etiketi. */
@@ -50,6 +51,8 @@ export type DailyPulse = {
     completionPercent: number;
     watchedAt: string;
   };
+  /** Son iki haftada yarıda bırakılmış, dönmeye değer uzun videolar (en çok 2). */
+  resume: ResumeCandidate[];
 };
 
 const WEEKDAY = new Intl.DateTimeFormat("tr-TR", { weekday: "short" });
@@ -167,6 +170,7 @@ export function calculateDailyPulse(
       url: latest.url,
       completionPercent: round(latest.completionRate * 100, 0),
       watchedAt: latest.lastSeenAt
-    } : undefined
+    } : undefined,
+    resume: findResumeCandidates(videos, sessions, now, 2)
   };
 }

@@ -30,38 +30,25 @@ import { uid } from "../shared/utils";
 import { isAllowedCaptionUrl } from "../content/caption-tracks";
 import { dayKey, deriveBudgetState, endOfDayIso } from "../shared/budget";
 import { notificationIcon, updateDemirToolbar } from "../demir/toolbar";
+import { createDerivedCache, createResponseCache, invalidationScope } from "./response-cache";
 
-// ── Kısa süreli yanıt önbelleği ──────────────────────────────────────────────
-// Panel 5 saniyede bir aynı ağır istekleri gönderir; 30 saniyelik TTL ile
-// veri yazılmadığı sürece aynı sonucu döndürürüz.
-const RESPONSE_CACHE_TTL_MS = 30_000;
-const responseCache = new Map<string, { expiresAt: number; value: unknown }>();
-
-function cacheGet<T>(key: string): T | undefined {
-  const entry = responseCache.get(key);
-  if (!entry) return undefined;
-  if (entry.expiresAt < Date.now()) {
-    responseCache.delete(key);
-    return undefined;
-  }
-  return entry.value as T;
-}
-
-function cacheSet(key: string, value: unknown) {
-  if (responseCache.size >= 200) responseCache.clear();
-  responseCache.set(key, { expiresAt: Date.now() + RESPONSE_CACHE_TTL_MS, value });
-}
+// ── Önbellekler ──────────────────────────────────────────────────────────────
+// Ayrıntı ve gerekçe: ./response-cache.ts. Kısaca: video başına yanıtlar 30 sn
+// yaşar; kişisel model ve konu hafızası ayrı tutulur, süren oturumun 5 sn'lik
+// ara kayıtları onları silmez.
+const responseCache = createResponseCache({ ttlMs: 30_000, maxEntries: 200 });
+const cacheGet = <T,>(key: string) => responseCache.get<T>(key);
+const cacheSet = (key: string, value: unknown) => responseCache.set(key, value);
+// Model ara kayıtlarda tazelenmiyor; bir yazım kaçarsa en geç 10 dk sonra yenilenir.
+const modelCache = createDerivedCache<PersonalModel>({ maxAgeMs: 10 * 60_000 });
+const topicCache = createDerivedCache<TopicMemory>({ maxAgeMs: 10 * 60_000 });
 
 /**
  * Kişisel model tüm geçmişten türetilir ve en pahalı adımdır. Veri değişene
- * kadar (önbellek temizlenene kadar) panel ve keşfet aynı modeli paylaşır.
+ * kadar panel ve keşfet aynı modeli paylaşır.
  */
 function sharedPersonalModel(usable: VideoRecord[]) {
-  const cached = cacheGet<PersonalModel>("model:shared");
-  if (cached) return cached;
-  const model = derivePersonalModel(usable);
-  cacheSet("model:shared", model);
-  return model;
+  return modelCache.get(() => derivePersonalModel(usable));
 }
 
 /**
@@ -71,18 +58,20 @@ function sharedPersonalModel(usable: VideoRecord[]) {
  * yerde farklı puan alır.
  */
 function sharedTopicMemory(usable: VideoRecord[]) {
-  const cached = cacheGet<TopicMemory>("topics:shared");
-  if (cached) return cached;
-  const memory = buildTopicMemory(usable);
-  cacheSet("topics:shared", memory);
-  return memory;
+  return topicCache.get(() => buildTopicMemory(usable));
 }
 
-const CACHE_INVALIDATING = new Set([
-  "SET_SETTINGS", "SAVE_SESSION", "SAVE_FEEDBACK", "RESET_FEEDBACK", "SET_LEAVE_REASON", "DELETE_VIDEO",
-  "CLEAR_DATA", "IMPORT_DATA", "IMPORT_DATA_V2", "PUT_CUSTOM_TOPIC", "DELETE_CUSTOM_TOPIC",
-  "PUT_KEYWORD_RULES", "RECLASSIFY_TOPICS", "REBUILD_SUMMARIES", "REMOVE_ORPHANS", "FINALIZE_STALE"
-]);
+function applyInvalidation(message: ExtensionMessage) {
+  const scope = invalidationScope(message as { type: string; session?: { active?: boolean; videoId?: string } });
+  if (scope.kind === "none") return;
+  if (scope.kind === "video") {
+    responseCache.clearVideo(scope.videoId);
+    return;
+  }
+  responseCache.clear();
+  modelCache.invalidate();
+  topicCache.invalidate();
+}
 
 /**
  * Keşfette puanlanıp gösterilen kartları kaydeder. Model bugüne kadar yalnızca
@@ -199,7 +188,7 @@ chrome.notifications?.onClicked.addListener((notificationId) => {
 
 chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendResponse) => {
   const handle = async () => {
-    if (CACHE_INVALIDATING.has(message.type)) responseCache.clear();
+    applyInvalidation(message);
     switch (message.type) {
       case "GET_SETTINGS": return getSettings();
       case "SET_SETTINGS": return setSettings(message.settings);
@@ -404,6 +393,8 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
         }
         const next = exists ? items.filter((item) => item.videoId !== message.item.videoId) : [message.item, ...items].slice(0, 100);
         await chrome.storage.local.set({ watchlistItems: next });
+        // Ekleme/çıkarma da diğer cihaza gitmeli; eskiden yalnızca not/durum güncellemesi senkronlanıyordu.
+        await scheduleCloudSync().catch(() => undefined);
         return { saved: !exists, items: next };
       }
       case "WATCHLIST_REMOVE": {
@@ -412,6 +403,7 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
         const next = items.filter((item) => item.videoId !== message.videoId);
         await chrome.storage.local.set({ watchlistItems: next });
         if (removed) await archiveWatchlistItem(removed);
+        await scheduleCloudSync().catch(() => undefined);
         return next;
       }
       case "WATCHLIST_ARCHIVE_GET":

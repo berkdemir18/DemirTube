@@ -274,3 +274,22 @@ main .surface { animation-timing-function:var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important; }
 }
+
+/* ── Popup · Yarıda kaldı ──────────────────────────────────────────────────
+   Uzun videoyu yarıda bıraktıysan kaldığın saniyeden açan satırlar.
+   Satırın tamamı bağlantı; alttaki ince çubuk nerede kaldığını gösterir. */
+.popup section.popup-resume { display:block; padding:12px 8px 8px; }
+.popup-resume h2 { padding:0 6px; }
+.popup-resume h2 { display:flex; align-items:center; gap:6px; margin:0 0 8px; color:var(--muted); font:600 11px/1.3 Inter,sans-serif; }
+.popup-resume h2 svg { color:var(--accent-text); }
+.popup-resume-item { display:block; padding:8px 9px; border-radius:var(--radius-sm); color:var(--text); text-decoration:none; }
+.popup-resume-item + .popup-resume-item { margin-top:2px; }
+.popup-resume-item:hover, .popup-resume-item:focus-visible { background:var(--surface-2); }
+.popup-resume-text { display:block; min-width:0; }
+.popup-resume-text strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 12.5px/1.35 Inter,sans-serif; }
+.popup-resume-text small { display:block; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:11px; }
+.popup-resume-progress { display:block; height:3px; margin-top:7px; border-radius:var(--radius-pill); background:var(--surface-2); overflow:hidden; }
+.popup-resume-item:hover .popup-resume-progress { background:var(--line); }
+.popup-resume-progress i { display:block; height:100%; border-radius:inherit; background:var(--accent); }
+.popup-pulse-last a { color:inherit; text-decoration:none; }
+.popup-pulse-last a:hover strong { text-decoration:underline; text-underline-offset:2px; }
