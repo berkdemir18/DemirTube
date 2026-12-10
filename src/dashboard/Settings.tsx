@@ -309,7 +309,7 @@ export function Settings({
   };
 
   return <>
-    <PageHeading eyebrow="SİSTEM KONTROLÜ" title="Ayarlar" copy="Takip, görünüm, yerel veriler ve isteğe bağlı bulut yedeği senin kontrolünde."/>
+    <PageHeading title="Ayarlar" copy="Takip, görünüm, yerel veriler ve isteğe bağlı bulut yedeği senin kontrolünde."/>
     <div className="settings-stack">
       <section className="setting-row">
         <span className="setting-icon">{settings.trackingEnabled ? <PlayCircle/> : <PauseCircle/>}</span>
@@ -323,21 +323,21 @@ export function Settings({
       </section>
       <section className="setting-row">
         <span className="setting-icon"><BrainCircuit/></span>
-        <div><h2>Analiz zekâsı</h2><p>Yerel gelişmiş mod gizli ve hızlıdır. Groq bağlandığında derin analiz yalnızca video panelindeki düğmeye basılırsa çalışır.</p></div>
-        <select aria-label="Analiz zekâsı modu" value={settings.analysisMode} onChange={(event) => void changeAnalysisMode(event.target.value as SettingsType["analysisMode"])}><option value="local_standard">Yerel standart</option><option value="local_advanced">Yerel gelişmiş</option><option value="groq_cloud">Groq derin analiz</option></select>
+        <div><h2>Analiz modu</h2><p>Yerel gelişmiş mod gizli ve hızlıdır. Groq bağlandığında derin analiz yalnızca video panelindeki düğmeye basılırsa çalışır.</p></div>
+        <select aria-label="Analiz modu" value={settings.analysisMode} onChange={(event) => void changeAnalysisMode(event.target.value as SettingsType["analysisMode"])}><option value="local_standard">Yerel standart</option><option value="local_advanced">Yerel gelişmiş</option><option value="groq_cloud">Groq derin analiz</option></select>
       </section>
       <section className="setting-row">
         <span className="setting-icon"><Captions/></span>
-        <div><h2>Altyazı zekâsı</h2><p>Erişilebilir YouTube altyazısından konu, bilgi yoğunluğu, tekrar ve başlık vaadi çıkarır. Ham altyazıyı saklamaz.</p></div>
+        <div><h2>Altyazı analizi</h2><p>Erişilebilir YouTube altyazısından konu, bilgi yoğunluğu, tekrar ve başlık vaadi çıkarır. Ham altyazıyı saklamaz.</p></div>
         <button aria-label="Altyazı analizini değiştir" className={`toggle ${settings.transcriptAnalysisEnabled ? "active" : ""}`} onClick={() => void onSettings({ ...settings, transcriptAnalysisEnabled: !settings.transcriptAnalysisEnabled })} aria-pressed={settings.transcriptAnalysisEnabled}><i/></button>
       </section>
       <section className="setting-row">
         <span className="setting-icon"><LayoutGrid/></span>
-        <div><h2>YouTube akıllı rozetleri</h2><p>Ana sayfa, arama ve öneri kartlarında videoyu açmadan önce kişisel uyum veya başlık riski gösterir.</p></div>
-        <button aria-label="YouTube akıllı rozetlerini değiştir" className={`toggle ${settings.feedBadgesEnabled ? "active" : ""}`} onClick={() => void onSettings({ ...settings, feedBadgesEnabled: !settings.feedBadgesEnabled })} aria-pressed={settings.feedBadgesEnabled}><i/></button>
+        <div><h2>Keşfet rozetleri</h2><p>Ana sayfa, arama ve öneri kartlarında videoyu açmadan önce kişisel uyum veya başlık riski gösterir.</p></div>
+        <button aria-label="Keşfet rozetlerini değiştir" className={`toggle ${settings.feedBadgesEnabled ? "active" : ""}`} onClick={() => void onSettings({ ...settings, feedBadgesEnabled: !settings.feedBadgesEnabled })} aria-pressed={settings.feedBadgesEnabled}><i/></button>
       </section>
       <section className="surface rule-settings">
-        <h2>Akıllı izleme pusulası</h2><p>Keşfet rozetleri ve video içi öneriler bu seçime göre karar verir. Hiçbir video otomatik açılmaz veya gizlenmez; yalnızca görünümü yumuşatır.</p>
+        <h2>İzleme tercihleri</h2><p>Keşfet rozetleri ve video içi öneriler bu seçime göre karar verir. Hiçbir video otomatik açılmaz veya gizlenmez; yalnızca görünümü yumuşatır.</p>
         <div className="keyword-rule-form"><label>Şu anki amacın<select value={settings.watchIntent} onChange={(event) => void onSettings({ ...settings, watchIntent: event.target.value as SettingsType["watchIntent"] })}><option value="open">Serbest keşfet</option><option value="learn">Bir şey öğrenmek</option><option value="research">Araştırma yapmak</option><option value="focus">Odaklı kısa izleme</option><option value="relax">Rahatlamak</option></select></label><label>Günlük süre bütçesi<select value={settings.dailyWatchBudgetMinutes} onChange={(event) => void onSettings({ ...settings, dailyWatchBudgetMinutes: Number(event.target.value) })}><option value="30">30 dakika</option><option value="60">60 dakika</option><option value="90">90 dakika</option><option value="120">120 dakika</option><option value="180">180 dakika</option></select></label><label>Keşfet filtresi<select value={settings.feedFilterMode} onChange={(event) => void onSettings({ ...settings, feedFilterMode: event.target.value as SettingsType["feedFilterMode"] })}><option value="show_all">Tümünü normal göster</option><option value="soften_low">Düşük uyumu yumuşat</option><option value="hide_risky">Riskli kartları soluklaştır</option></select></label></div>
       </section>
       <section className="setting-row">

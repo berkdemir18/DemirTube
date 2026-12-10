@@ -36,7 +36,7 @@ export function Durations({ videos }: { videos: VideoRecord[] }) {
 
   return (
     <>
-      <PageHeading eyebrow="İZLEME FORMATI" title="Video Süresi ve İçerik Türü" copy="Hangi uzunluk ve formatlara gerçekten zaman ayırdığını karşılaştır." />
+      <PageHeading title="Video süresi ve türü" copy="Hangi uzunluk ve formatlara gerçekten zaman ayırdığını karşılaştır." />
       <AnalysisGuide takeaway="Kısa ve uzun videoların ne kadarını izlediğini karşılaştırır. Benzer örnek sayısı olan gruplara birlikte bak." definitions={[["Ortalama izlenen bölüm","%75, o gruptaki videoların ortalama dörtte üçünü izlediğin anlamına gelir."],["Video başına süre","Her videoya ortalama kaç dakika ayırdığın. Videonun toplam uzunluğu değildir."],["Örnek sayısı","Tek videodan oluşan bir grup, kalıcı tercihini açıklamak için yeterli değildir."]]} hint="Sadece en yüksek yüzdeyi seçme: birkaç dakikalık videoları bitirmek uzun videolardan daha kolay olabilir." />
       <DataMaturity count={videos.length} />
 
@@ -86,7 +86,7 @@ export function Durations({ videos }: { videos: VideoRecord[] }) {
                 <tr>
                   <th>Tür</th>
                   <th>Video</th>
-                  <th>Ortalama Tamamlama</th>
+                  <th>Ortalama tamamlama</th>
                   <th>Etkileşim puanı /100</th>
                   <th>Pişmanlık Oranı</th>
                 </tr>

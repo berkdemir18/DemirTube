@@ -3,6 +3,7 @@ import type { FeedRuntimeStatus, Settings, VideoDecision, VideoMetadata } from "
 import { classifyTopics } from "../analytics/topic-classifier";
 import { classifyContentType } from "../analytics/content-type";
 import { normalizeChannelName, UNKNOWN_CHANNEL } from "../shared/utils";
+import { pageTokens } from "./ui-tokens";
 
 interface Candidate {
   card: HTMLElement;
@@ -241,7 +242,7 @@ function injectStyles() {
   if (document.querySelector("#demirtube-feed-styles")) return;
   const style = document.createElement("style");
   style.id = "demirtube-feed-styles";
-  style.textContent = `
+  style.textContent = `${pageTokens}
     .demirtube-feed-analysis {
       margin-top: 2px;
       margin-bottom: 2px;
@@ -264,7 +265,7 @@ function injectStyles() {
       width: 120px;
       height: 24px;
       border-radius: 99px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.05) 75%);
+      background: linear-gradient(90deg, var(--dt-fill) 25%, var(--dt-fill) 50%, var(--dt-fill) 75%);
       background-size: 200% 100%;
       animation: dt-skeleton-anim 1.5s infinite;
     }
@@ -282,11 +283,11 @@ function injectStyles() {
       gap: 8px;
       padding: 4px 10px 4px 8px;
       border-radius: 4px;
-      background: rgba(12,12,12, .92) !important;
-      border: 1px solid rgba(231, 230, 227, .16);
-      border-left: 3px solid #FFB02E;
-      color: #E7E6E3 !important;
-      font: 600 13px/1.25 Inter, Roboto, sans-serif !important;
+      background: var(--dt-bg) !important;
+      border: 1px solid var(--dt-border);
+      border-left: 3px solid var(--dt-tint);
+      color: var(--dt-text) !important;
+      font: 600 13px/1.25 var(--dt-font) !important;
       white-space: nowrap;
       cursor: pointer;
       box-shadow: none;
@@ -294,38 +295,38 @@ function injectStyles() {
       flex-shrink: 0;
     }
     .demirtube-feed-badge:hover {
-      background: rgba(22,22,21, .96) !important;
-      border-color: rgba(217, 84, 43, .55);
+      background: var(--dt-bg) !important;
+      border-color: color-mix(in srgb,var(--dt-tint) 55%,transparent);
     }
-    .demirtube-feed-badge.strong  { border-left-color: #5FD35A; color: #E7E6E3 !important; }
-    .demirtube-feed-badge.warning { border-left-color: #FF5233; color: #E7E6E3 !important; }
+    .demirtube-feed-badge.strong  { border-left-color: var(--dt-positive); color: var(--dt-text) !important; }
+    .demirtube-feed-badge.warning { border-left-color: var(--dt-negative); color: var(--dt-text) !important; }
 
     /* Nokta yerine ince bir işaret: kenar çubuğu zaten durumu söylüyor. */
     .demirtube-feed-dot {
-      width: 4px; height: 14px; border-radius: 1px; background: #FFB02E;
+      width: 4px; height: 14px; border-radius: 1px; background: var(--dt-tint);
       flex: 0 0 auto; box-shadow: none;
     }
-    .demirtube-feed-badge.strong  .demirtube-feed-dot { background: #5FD35A; }
-    .demirtube-feed-badge.warning .demirtube-feed-dot { background: #FF5233; }
+    .demirtube-feed-badge.strong  .demirtube-feed-dot { background: var(--dt-positive); }
+    .demirtube-feed-badge.warning .demirtube-feed-dot { background: var(--dt-negative); }
 
     .demirtube-feed-score {
       padding: 2px 8px;
       border-radius: 8px;
-      background: rgba(231, 230, 227, .08);
-      font: 900 13px/1 'Outfit', Inter, monospace !important;
+      background: var(--dt-fill);
+      font: 700 13px/1 var(--dt-font) !important;
       font-size:13px !important;
-      color: #ffffff !important;
+      color: var(--dt-text) !important;
       letter-spacing: -0.02em;
     }
     .demirtube-feed-badge.strong  .demirtube-feed-score {
-      background: linear-gradient(135deg, rgba(95,211,90,0.35), rgba(16, 185, 129, 0.25));
-      color: #5FD35A !important;
-      border: 1px solid rgba(95,211,90,0.4);
+      background: var(--dt-tint-soft);
+      color: var(--dt-positive) !important;
+      border: 1px solid var(--dt-positive);
     }
     .demirtube-feed-badge.warning .demirtube-feed-score {
-      background: linear-gradient(135deg, rgba(255,82,51,0.35), rgba(220, 38, 38, 0.25));
-      color: #f87171 !important;
-      border: 1px solid rgba(255,82,51,0.4);
+      background: var(--dt-tint-soft);
+      color: var(--dt-negative) !important;
+      border: 1px solid var(--dt-negative);
     }
 
     /* Segmentli puan halkası + karar etiketi */
@@ -345,84 +346,84 @@ function injectStyles() {
       --dt-feed-score: 0;
       width: 34px; height: 34px; flex: 0 0 auto; position: relative;
       display: grid; place-items: center;
-      border: 1px solid rgba(255,176,46,.45); border-radius: 4px;
-      background: rgba(255,176,46,.07);
+      border: 1px solid color-mix(in srgb,var(--dt-tint) 45%,transparent); border-radius: 4px;
+      background: color-mix(in srgb,var(--dt-tint) 8%,transparent);
     }
     .demirtube-feed-ring::after {
       content: ""; position: absolute; left: 3px; right: 3px; bottom: 3px; height: 2px;
-      border-radius: 1px; background: rgba(231,230,227,.14);
+      border-radius: 1px; background: var(--dt-fill);
     }
     .demirtube-feed-ring::before {
       content: ""; position: absolute; left: 3px; bottom: 3px; height: 2px; z-index: 1;
       width: calc((100% - 6px) * var(--dt-feed-score) / 100);
-      border-radius: 1px; background: #FFB02E;
+      border-radius: 1px; background: var(--dt-tint);
     }
     .demirtube-feed-ring strong {
       position: relative; z-index: 1; margin-bottom: 3px;
-      color: #E7E6E3 !important;
-      font: 600 14px/1 Inter, Roboto, sans-serif !important;
+      color: var(--dt-text) !important;
+      font: 600 14px/1 var(--dt-font) !important;
       font-variant-numeric: tabular-nums;
     }
-    .demirtube-feed-badge.strong .demirtube-feed-ring { border-color: rgba(95,211,90,.5); }
-    .demirtube-feed-badge.strong .demirtube-feed-ring::before { background: #5FD35A; }
-    .demirtube-feed-badge.warning .demirtube-feed-ring { border-color: rgba(255,82,51,.5); }
-    .demirtube-feed-badge.warning .demirtube-feed-ring::before { background: #FF5233; }
+    .demirtube-feed-badge.strong .demirtube-feed-ring { border-color: var(--dt-positive); }
+    .demirtube-feed-badge.strong .demirtube-feed-ring::before { background: var(--dt-positive); }
+    .demirtube-feed-badge.warning .demirtube-feed-ring { border-color: var(--dt-negative); }
+    .demirtube-feed-badge.warning .demirtube-feed-ring::before { background: var(--dt-negative); }
     .demirtube-feed-badge:not([data-scored="true"]) .demirtube-feed-ring::before { width: 0; }
     .demirtube-feed-badge-copy { display:grid; gap:2px; min-width:0; }
-    .demirtube-feed-badge-copy>strong { color:#FFB02E !important; font-size:12px !important; line-height:1.1 !important; }
-    .demirtube-feed-badge.strong .demirtube-feed-badge-copy>strong { color:#8FE08A !important; }
-    .demirtube-feed-badge.warning .demirtube-feed-badge-copy>strong { color:#FF8566 !important; }
-    .demirtube-feed-badge-copy>small { color:rgba(231,230,227,.55) !important; font:500 11px/1.2 "IBM Plex Mono",ui-monospace,monospace !important; letter-spacing:.04em; }
-    .demirtube-feed-badge:focus-visible { outline:2px solid #D9963C; outline-offset:2px; }
+    .demirtube-feed-badge-copy>strong { color:var(--dt-tint-text) !important; font-size:12px !important; line-height:1.1 !important; }
+    .demirtube-feed-badge.strong .demirtube-feed-badge-copy>strong { color:var(--dt-positive) !important; }
+    .demirtube-feed-badge.warning .demirtube-feed-badge-copy>strong { color:var(--dt-tint-text) !important; }
+    .demirtube-feed-badge-copy>small { color:var(--dt-muted) !important; font:500 11px/1.2 var(--dt-font) !important; }
+    .demirtube-feed-badge:focus-visible { outline:2px solid var(--dt-tint); outline-offset:2px; }
     .dt-feed-mini-summary {
       position:fixed; top:0; left:0; z-index:2147483646;
       width:min(286px,calc(100vw - 24px)); display:grid; gap:0;
       box-sizing:border-box;
-      padding:13px; border:1px solid rgba(150,145,140,.38); border-radius:13px;
-      background:#141413 !important; color:#f5f5f4 !important; box-shadow:0 18px 38px rgba(0,0,0,.58);
+      padding:13px; border:1px solid var(--dt-border); border-radius:13px;
+      background:var(--dt-bg) !important; color:var(--dt-text) !important; box-shadow:0 18px 38px rgba(0,0,0,.58);
       opacity:0; visibility:hidden; transform:translateY(-4px); pointer-events:none;
       transition:opacity .14s ease,transform .14s ease,visibility .14s;
-      font:13px/1.35 Inter,Roboto,sans-serif !important;
+      font:13px/1.35 var(--dt-font) !important;
     }
     .dt-feed-mini-summary.mini-open {
       opacity:1 !important; visibility:visible !important; transform:translateY(0) !important;
     }
-    .dt-feed-mini-summary>strong { margin-bottom:7px; color:#f5b84c !important; font-size:14px; }
-    .dt-feed-mini-summary>span { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid rgba(169,166,163,.12); }
-    .dt-feed-mini-summary small { color:#a6a3a0 !important; font-size:11px !important; }
-    .dt-feed-mini-summary b { color:#fff !important; font-size:11px !important; text-align:right; }
+    .dt-feed-mini-summary>strong { margin-bottom:7px; color:var(--dt-tint-text) !important; font-size:14px; }
+    .dt-feed-mini-summary>span { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid var(--dt-border); }
+    .dt-feed-mini-summary small { color:var(--dt-text) !important; font-size:11px !important; }
+    .dt-feed-mini-summary b { color:var(--dt-text) !important; font-size:11px !important; text-align:right; }
 
     /* Feature #7: True Title Clickbait Badge */
     .dt-true-title-badge {
       display: inline-flex; align-items: center; margin-top: 4px;
-      font: 700 13px Inter, sans-serif !important; font-size:13px !important;
-      color: #ff8c84; background: rgba(255, 81, 72, 0.16);
-      border: 1px solid rgba(255, 81, 72, 0.4);
+      font: 700 13px var(--dt-font) !important; font-size:13px !important;
+      color: var(--dt-negative); background: color-mix(in srgb,var(--dt-negative) 16%,transparent);
+      border: 1px solid var(--dt-negative);
       padding: 4px 10px; border-radius: 8px; width: fit-content;
       animation: dt-glow-warning 3s infinite alternate;
     }
     @keyframes dt-glow-warning {
-      0% { box-shadow: 0 0 4px rgba(255, 81, 72, 0.2); }
-      100% { box-shadow: 0 0 14px rgba(255, 81, 72, 0.45); }
+      0% { box-shadow: none; }
+      100% { box-shadow: none; }
     }
 
     .dt-watched-badge {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 3px 8px; border-radius: 8px;
       font-size:12px !important; font-weight: 700 !important;
-      background: rgba(217,84,43,0.14); border: 1px solid rgba(217,84,43,0.4);
-      color: #FFB02E !important;
+      background: color-mix(in srgb,var(--dt-tint) 15%,transparent); border: 1px solid color-mix(in srgb,var(--dt-tint) 40%,transparent);
+      color: var(--dt-tint-text) !important;
     }
 
     .dt-channel-trust-badge {
       display: inline-flex; align-items: center; gap: 4px; margin-left: 4px;
       padding: 3px 7px; border-radius: 8px;
-      font-size:12px !important; font-weight: 800 !important;
-      background: #1e1d1c; border: 1px solid rgba(169,166,163,.22);
-      color: #bfbdbb !important; box-shadow: none;
+      font-size:12px !important; font-weight: 600 !important;
+      background: var(--dt-surface); border: 1px solid var(--dt-border);
+      color: var(--dt-text) !important; box-shadow: none;
     }
     .dt-channel-trust-badge:hover {
-      border-color: rgba(217,150,60,.32);
+      border-color: color-mix(in srgb,var(--dt-tint) 32%,transparent);
     }
 
     /* Glassmorphic Popover */
@@ -430,39 +431,152 @@ function injectStyles() {
       position: absolute; right: 0; left: auto; top: calc(100% + 8px);
       width: min(320px, calc(100vw - 24px)); max-width: calc(100vw - 24px);
       min-width: 0; padding: 16px; border-radius: 16px; overflow-wrap: anywhere;
-      background: #141413 !important;
-      border: 1px solid rgba(150,145,140,.38); color: #f5f5f4 !important;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56); font:14px/1.5 Inter, Roboto, sans-serif !important;
+      background: var(--dt-bg) !important;
+      border: 1px solid var(--dt-border); color: var(--dt-text) !important;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56); font:14px/1.5 var(--dt-font) !important;
       z-index: 99999;
     }
     .demirtube-feed-detail[hidden] { display: none !important; }
-    .demirtube-feed-detail-heading { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; color: #fff; font-size:15px; font-weight: 850; }
-    .demirtube-feed-detail-title { display: -webkit-box; overflow: hidden; margin-bottom: 12px; color: #a9a6a3; font-size:12px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-    .demirtube-feed-detail-method { margin: 0 0 12px; padding: 9px 10px; border: 1px solid rgba(217,84,43,.2); border-radius: 9px; background: rgba(217,84,43,.055); color: #e7e6e5; font-size:12px; line-height: 1.5; }
-    .demirtube-feed-detail-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(169,166,163,.12); color: #d8d6d4; font-size:13px; }
+    .demirtube-feed-detail-heading { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; color: var(--dt-text); font-size:15px; font-weight: 600; }
+    .demirtube-feed-detail-title { display: -webkit-box; overflow: hidden; margin-bottom: 12px; color: var(--dt-text); font-size:12px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .demirtube-feed-detail-method { margin: 0 0 12px; padding: 9px 10px; border: 1px solid color-mix(in srgb,var(--dt-tint) 20%,transparent); border-radius: 9px; background: color-mix(in srgb,var(--dt-tint) 6%,transparent); color: var(--dt-text); font-size:12px; line-height: 1.5; }
+    .demirtube-feed-detail-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--dt-border); color: var(--dt-text); font-size:13px; }
     .demirtube-feed-detail-row span { display:grid; gap:2px; min-width:0; }
-    .demirtube-feed-detail-row small { overflow:hidden; color:#989592; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
-    .demirtube-feed-detail-row b { color: #fff; font-size:13px; }
-    .demirtube-feed-detail-reason { display: block; margin-top: 10px; color: #a9a6a3; font-size:12px; line-height: 1.5; }
+    .demirtube-feed-detail-row small { overflow:hidden; color:var(--dt-text); font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+    .demirtube-feed-detail-row b { color: var(--dt-text); font-size:13px; }
+    .demirtube-feed-detail-reason { display: block; margin-top: 10px; color: var(--dt-text); font-size:12px; line-height: 1.5; }
     .demirtube-feed-detail button {
       margin-top: 12px; padding: 10px 14px; border: 0; border-radius: 10px;
-      background: #C0522F; color: #0c0c0c;
-      font: 800 13px Inter, sans-serif; cursor: pointer; width: 100%;
-      box-shadow: 0 6px 18px rgba(192,82,47,.22);
+      background: var(--dt-tint); color: var(--dt-text);
+      font: 600 13px var(--dt-font); cursor: pointer; width: 100%;
+      box-shadow: 0 6px 18px color-mix(in srgb,var(--dt-tint-text) 22%,transparent);
     }
     .demirtube-feed-detail button:hover { filter:brightness(1.08); }
 
     /* Feature #11: Thumbnail Chapter Overlay */
     .dt-thumb-chapter-overlay {
       position: absolute; bottom: 8px; left: 8px; right: 8px;
-      padding: 6px 12px; border-radius: 8px; background: rgba(20,19,18, 0.94);
-      backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f5f5f4; font-size:12px; font-weight: 700; z-index: 100;
+      padding: 6px 12px; border-radius: 8px; background: var(--dt-bg); border: 1px solid var(--dt-border);
+      color: var(--dt-text); font-size:12px; font-weight: 700; z-index: 100;
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
     ytd-thumbnail:hover .dt-thumb-chapter-overlay { opacity: 1; pointer-events: auto; transform: translateY(-2px); }
-  `;
+  
+    /* === Apple dili (2026-12-11) ======================================
+       Rozet küçük bir kapsül: dolgu zemin, kenarlık ve kenar şeridi yok.
+       Durum yalnızca puanın renginde: iyi yeşil, riskli kırmızı. */
+    .demirtube-feed-badge {
+      border: 0 !important;
+      border-radius: 10px !important;
+      background: var(--dt-fill) !important;
+      box-shadow: none !important;
+    }
+    .demirtube-feed-badge:hover { background: var(--dt-fill-strong) !important; }
+    .demirtube-feed-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dt-muted); }
+    .demirtube-feed-badge .demirtube-feed-score,
+    .demirtube-feed-badge.strong .demirtube-feed-score,
+    .demirtube-feed-badge.warning .demirtube-feed-score { border: 0 !important; background: transparent !important; }
+
+    /* === Apple dili v2 (2026-12-11, Berk: "bunlarda aynı şekil") ========
+       Rozet kutu değil, YouTube'un kendi alt bilgi satırı gibi tek satır:
+       renkli küçük puan kapsülü + karar + noktayla ayrılmış ek bilgiler.
+       Çerçeve, ikinci dolgu, ölçek çubuğu yok. Güven ve örnek sayısı
+       tıklayınca açılan ayrıntıda. */
+    .demirtube-feed-analysis { gap: 0 !important; margin-top: 4px; }
+    .demirtube-feed-badge, .demirtube-feed-badge:hover {
+      min-height: 24px !important; padding: 0 6px 0 0 !important; gap: 7px !important;
+      border: 0 !important; border-radius: 6px !important;
+      background: transparent !important; box-shadow: none !important;
+    }
+    .demirtube-feed-badge:hover .demirtube-feed-badge-copy > strong { text-decoration: underline; text-underline-offset: 2px; }
+    .demirtube-feed-ring, .demirtube-feed-badge.strong .demirtube-feed-ring, .demirtube-feed-badge.warning .demirtube-feed-ring {
+      width: auto !important; min-width: 28px; height: 20px !important; padding: 0 6px;
+      border: 0 !important; border-radius: 999px !important; background: var(--dt-fill) !important;
+    }
+    .demirtube-feed-ring::before, .demirtube-feed-ring::after { display: none !important; }
+    .demirtube-feed-ring strong { margin: 0 !important; color: var(--dt-text) !important; font: 600 12px/1 var(--dt-font) !important; }
+    .demirtube-feed-badge.strong .demirtube-feed-ring { background: color-mix(in srgb, var(--dt-positive) 16%, transparent) !important; }
+    .demirtube-feed-badge.strong .demirtube-feed-ring strong { color: var(--dt-positive) !important; }
+    .demirtube-feed-badge.warning .demirtube-feed-ring { background: color-mix(in srgb, var(--dt-negative) 14%, transparent) !important; }
+    .demirtube-feed-badge.warning .demirtube-feed-ring strong { color: var(--dt-negative) !important; }
+    .demirtube-feed-badge-copy { display: flex !important; }
+    .demirtube-feed-badge-copy > strong, .demirtube-feed-badge.strong .demirtube-feed-badge-copy > strong, .demirtube-feed-badge.warning .demirtube-feed-badge-copy > strong {
+      color: var(--dt-text) !important; font: 500 12px/1.2 var(--dt-font) !important;
+    }
+    .demirtube-feed-badge-copy > small { display: none !important; }
+    .dt-channel-trust-badge, .dt-channel-trust-badge:hover, .dt-watched-badge, .dt-true-title-badge {
+      margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+      background: transparent !important; box-shadow: none !important; animation: none !important;
+      color: var(--dt-muted) !important; font: 400 12px/1.2 var(--dt-font) !important;
+    }
+    .dt-channel-trust-badge::before, .dt-watched-badge::before, .dt-true-title-badge::before { content: "·"; margin: 0 6px 0 2px; color: var(--dt-muted); }
+    .dt-true-title-badge { color: var(--dt-negative) !important; }
+    .dt-feed-mini-summary, .demirtube-feed-detail { border: 0 !important; border-radius: 12px !important; background: var(--dt-surface) !important; box-shadow: var(--dt-shadow) !important; }
+    .dt-feed-mini-summary > strong { color: var(--dt-text) !important; font-weight: 600; }
+
+    /* === v3 (Berk: "video altındaki yüzdeleri hiç beğenmedim") ==========
+       Satırda sayı yok: renkli nokta + karar kelimesi. Nokta yeşilse iyi,
+       turuncuysa orta, kırmızıysa riskli; veri yoksa gri. Puan, kanal
+       geçmişi ve güven tıklayınca açılan ayrıntıda. */
+    .demirtube-feed-ring, .demirtube-feed-badge.strong .demirtube-feed-ring, .demirtube-feed-badge.warning .demirtube-feed-ring {
+      width: 8px !important; min-width: 8px !important; height: 8px !important; padding: 0 !important;
+      border-radius: 50% !important; background: var(--dt-tint) !important;
+    }
+    .demirtube-feed-badge.strong .demirtube-feed-ring { background: var(--dt-positive) !important; }
+    .demirtube-feed-badge.warning .demirtube-feed-ring { background: var(--dt-negative) !important; }
+    .demirtube-feed-badge:not([data-scored="true"]) .demirtube-feed-ring { background: var(--dt-muted) !important; }
+    .demirtube-feed-ring strong { display: none !important; }
+    .demirtube-feed-badge, .demirtube-feed-badge:hover { gap: 6px !important; }
+    .demirtube-feed-badge-copy > strong { color: var(--dt-muted) !important; font-weight: 400 !important; }
+    .demirtube-feed-badge:hover .demirtube-feed-badge-copy > strong { color: var(--dt-text) !important; }
+    .dt-channel-trust-badge { display: none !important; }
+
+    /* === v4 (Berk: "rozetleri geri getir, estetik dursun") ================
+       Puan geri geldi ama kutu değil, tek kapsül: durumun renginin çok açık
+       tonu zemin, puan o renkte kalın, yanında ince ayraç ve karar. Yüzde
+       ve kanal geçmişi satırda yok, ayrıntıda. Veri yoksa gri kapsül, sayı yok. */
+    .demirtube-feed-badge, .demirtube-feed-badge:hover {
+      --dt-tone: var(--dt-tint-text);
+      min-height: 22px !important; padding: 0 10px 0 9px !important; gap: 0 !important;
+      border-radius: 999px !important; background: color-mix(in srgb, var(--dt-tone) 12%, transparent) !important;
+      transition: background-color .15s ease !important;
+    }
+    .demirtube-feed-badge:hover { background: color-mix(in srgb, var(--dt-tone) 20%, transparent) !important; }
+    .demirtube-feed-badge.strong { --dt-tone: var(--dt-positive); }
+    .demirtube-feed-badge.warning { --dt-tone: var(--dt-negative); }
+    .demirtube-feed-badge:not([data-scored="true"]) { --dt-tone: var(--dt-muted); }
+    .demirtube-feed-ring, .demirtube-feed-badge.strong .demirtube-feed-ring, .demirtube-feed-badge.warning .demirtube-feed-ring {
+      width: auto !important; min-width: 0 !important; height: auto !important; padding: 0 !important;
+      border-radius: 0 !important; background: transparent !important;
+    }
+    .demirtube-feed-ring strong {
+      display: block !important; color: var(--dt-tone) !important;
+      font: 700 12px/1 var(--dt-font) !important; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+    }
+    .demirtube-feed-badge:not([data-scored="true"]) .demirtube-feed-ring { display: none !important; }
+    .demirtube-feed-badge[data-scored="true"] .demirtube-feed-badge-copy::before {
+      content: ""; width: 1px; height: 11px; margin: 0 8px; background: color-mix(in srgb, var(--dt-tone) 35%, transparent);
+    }
+    .demirtube-feed-badge-copy { align-items: center; }
+    .demirtube-feed-badge-copy > strong, .demirtube-feed-badge:hover .demirtube-feed-badge-copy > strong {
+      color: var(--dt-text) !important; font: 500 12px/1 var(--dt-font) !important; text-decoration: none !important;
+    }
+    .demirtube-feed-badge:not([data-scored="true"]) .demirtube-feed-badge-copy > strong { color: var(--dt-muted) !important; }
+
+    /* v5 (Berk: "yüzdeyi biraz görünebilir yap"): puan, durum renginde dolu
+       küçük bir hapın içinde beyaz; kapsülün geri kalanı aynı rengin açık tonu. */
+    .demirtube-feed-badge, .demirtube-feed-badge:hover { min-height: 24px !important; padding: 0 10px 0 3px !important; }
+    .demirtube-feed-badge:not([data-scored="true"]) { padding-left: 10px !important; }
+    .demirtube-feed-badge[data-scored="true"] .demirtube-feed-ring {
+      display: grid !important; place-items: center; min-width: 26px !important; height: 18px !important;
+      padding: 0 6px !important; border-radius: 999px !important; background: var(--dt-tone) !important;
+    }
+    .demirtube-feed-badge[data-scored="true"] .demirtube-feed-ring strong { color: #fff !important; font: 700 12.5px/1 var(--dt-font) !important; }
+    .demirtube-feed-badge[data-scored="true"] .demirtube-feed-badge-copy::before { display: none; }
+    .demirtube-feed-badge[data-scored="true"] .demirtube-feed-badge-copy { margin-left: 7px; }
+    .demirtube-feed-badge-copy > strong, .demirtube-feed-badge:hover .demirtube-feed-badge-copy > strong { font-size: 12.5px !important; font-weight: 600 !important; }
+`;
   document.documentElement.append(style);
 }
 
@@ -577,7 +691,7 @@ function renderBadge(
     watched.className = "dt-watched-badge";
     const days = Math.floor((Date.now() - new Date(decision.existingWatch.lastSeenAt).getTime()) / 86_400_000);
     const when = !Number.isFinite(days) || days < 0 ? "daha önce" : days === 0 ? "bugün" : days === 1 ? "dün" : `${days} gün önce`;
-    watched.textContent = `✓ ${when} izledin · %${Math.round(decision.existingWatch.completionRate * 100)}`;
+    watched.textContent = `${when} izledin`;
     wrapper.append(watched);
   }
 
@@ -729,7 +843,7 @@ function renderBadge(
     }, true);
   }
 
-  wrapper.append(badge);
+  wrapper.prepend(badge); // satırın başı: ek bilgiler noktayla arkasından gelir
   document.body.append(miniSummary);
   if (decision.channelTrust.sampleCount > 0) wrapper.append(channelTrustBadge);
   wrapper.append(detail);

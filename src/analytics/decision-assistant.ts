@@ -134,14 +134,26 @@ export function makeVideoDecision(
     ? "skip"
     : noveltyScore !== undefined && noveltyScore < 35 ? "save" : "watch";
 
+  // "Yeni keşif" gerçekten tanımadığın bir alan demek: kanalı (neredeyse) hiç
+  // izlememişsin VE konusu geçmişinde nadir. Eskiden başlık kelimelerine
+  // bakıyordu; başlıklar zaten hep farklı olduğu için keşfet akışının çoğu
+  // "Yeni keşif" çıkıyordu. Üstelik puandan önce kontrol edildiği için 90
+  // puanlık bir video da "Güçlü eşleşme" yerine "Yeni keşif" oluyordu.
+  const topicVideoCount = metadata.topics.length
+    ? history.filter((video) => video.topics.some((topic) => metadata.topics.includes(topic))).length
+    : 0;
+  const isDiscovery = channelVideos.length <= 1
+    && metadata.topics.length > 0
+    && topicVideoCount < Math.max(3, Math.round(history.length * 0.01));
+
   const decisionLabel: VideoDecision["decisionLabel"] = score === undefined
     ? "Veri yetersiz"
     : recommendation === "skip"
       ? "Dikkatli seç"
-      : noveltyScore !== undefined && noveltyScore >= 75 && score >= 45
-        ? "Yeni keşif"
-        : score >= 72
-          ? "Güçlü eşleşme"
+      : score >= 72
+        ? "Güçlü eşleşme"
+        : isDiscovery && score >= 45
+          ? "Yeni keşif"
           : score >= 48
             ? "Uyumlu seçim"
             : "Dikkatli seç";

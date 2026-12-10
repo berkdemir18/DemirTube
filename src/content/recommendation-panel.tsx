@@ -345,15 +345,15 @@ export function RecommendationPanel({ metadata, trackingStatus }: { metadata: Vi
               </div>
               <div
                 className={`dt-score-ring ${loading || score === null ? "dt-score-empty" : ""}`}
-                style={{ background: score === null ? undefined : `conic-gradient(var(--dt-score-color) ${score * 3.6}deg, #35322f 0)` }}
+                style={{ background: score === null ? undefined : `conic-gradient(var(--dt-score-color) ${score * 3.6}deg, var(--dt-fill-strong) 0)` }}
               >
-                <span><strong>{loading ? "…" : score === null ? "—" : score}</strong><small>{loading ? "hesaplanıyor" : loadError ? "hata" : score === null ? "puan yok" : "/ 100"}</small></span>
+                <span><strong>{loading ? "…" : score === null ? "—" : score}</strong><small>{loading ? "hesaplanıyor" : loadError ? "hata" : score === null ? "puan yok" : ""}</small></span>
               </div>
               {loadError ? (
                 <button className="dt-score-retry" type="button" onClick={load}>Tekrar dene</button>
               ) : result?.enoughData ? (
                 <span className={`dt-confidence dt-confidence-${result.model.confidence}`}>
-                  {result.model.confidence === "high" ? "Yüksek" : result.model.confidence === "medium" ? "Orta" : "Düşük"} güven · {result.model.sampleCount} video
+                  {result.model.sampleCount} videona dayanıyor
                 </span>
               ) : <span className="dt-confidence">En az 5 geçmiş video gerekli</span>}
             </div>
@@ -361,52 +361,28 @@ export function RecommendationPanel({ metadata, trackingStatus }: { metadata: Vi
               <small>İzleme kararı</small>
               <h3>{recommendationTitle}</h3>
               <p>{primaryReason}</p>
-              {/* Tahmin ile gerçekleşen yan yana: karar kartının asıl işi bu ikisini
-                  karşılaştırmak, ayrıntı bölümüne saklanmamalı. */}
-              <div className="dt-summary-stats">
-                <span>
-                  <small>{isLivestream ? "Tamamlama" : "Tahmini izleme"}</small>
-                  <b>
-                    {isLivestream || result?.estimatedCompletion === undefined
-                      ? (isLivestream ? "Uygulanmaz" : "—")
-                      : (<>%{result.estimatedCompletion}
-                          {/* Tahminin ± payı ölçülen ortalama hatadan gelir; model
-                              kendi belirsizliğini gizlemek yerine söylüyor. */}
-                          {result.estimatedCompletionMargin
-                            ? <em> ± {result.estimatedCompletionMargin}</em>
-                            : null}
-                        </>)}
-                  </b>
-                </span>
-                <span>
-                  <small>Senin izlediğin</small>
-                  <b>{video
-                    ? `${Math.round(video.totalActiveWatchSeconds / 60)} dk · %${Math.round(video.completionRate * 100)}`
-                    : "İlk kez"}</b>
-                </span>
-              </div>
+              {/* Tahmin ve geçmiş sayı değil cümle: "%16 ± 41" kimseye bir şey
+                  söylemiyordu. Payı tahminden büyükse tahminin kaba olduğu yazılır. */}
+              {watchNote(isLivestream, result?.estimatedCompletion, result?.estimatedCompletionMargin, video)
+                .map((line) => <p className="dt-summary-note" key={line}>{line}</p>)}
             </div>
           </div>
 
+          {!isLivestream && metadata.durationSeconds > 0 && recommendedSpeed > 1 ? (
           <div className="dt-time-saving">
             <Clock3 size={20} />
-            <span>{isLivestream
-              ? <><strong>Canlı yayın</strong> · sabit süre ve tamamlanma hedefi yok</>
-              : metadata.durationSeconds > 0
-                ? <><strong>{recommendedSpeed}x</strong> ile yaklaşık <strong>{adjustedMinutes} dk</strong></>
-                : "Süre bilgisi YouTube’dan bekleniyor"}</span>
-            {!isLivestream && metadata.durationSeconds > 0 && recommendedSpeed > 1 ? (
-              <button
-                type="button"
-                onClick={() => {
-                  const currentVideo = document.querySelector<HTMLVideoElement>("video.html5-main-video");
-                  if (currentVideo) currentVideo.playbackRate = recommendedSpeed;
-                }}
-              >
-                Uygula
-              </button>
-            ) : null}
+            <span><strong>{recommendedSpeed}x</strong> hızda yaklaşık <strong>{adjustedMinutes} dk</strong> sürer</span>
+            <button
+              type="button"
+              onClick={() => {
+                const currentVideo = document.querySelector<HTMLVideoElement>("video.html5-main-video");
+                if (currentVideo) currentVideo.playbackRate = recommendedSpeed;
+              }}
+            >
+              Uygula
+            </button>
           </div>
+          ) : null}
 
           {detailsOpen ? (
             <section className="dt-details" aria-label="Ayrıntılı video analizi">
@@ -533,6 +509,32 @@ function WhyDetails({
       <p className="dt-detail-note"><BarChart3 size={16} /> {primaryReason}</p>
     </>
   );
+}
+
+/** Panelin karar bölümündeki iki satır: tahmin ve geçmiş, kelimeyle. */
+function watchNote(
+  isLivestream: boolean,
+  estimate: number | undefined,
+  margin: number | undefined,
+  video: { totalActiveWatchSeconds: number; completionRate: number } | undefined,
+): string[] {
+  const lines: string[] = [];
+  if (!isLivestream && estimate !== undefined) {
+    const guess = estimate < 25 ? "başını izleyip bırakırsın"
+      : estimate < 60 ? "yarısına kadar izlersin"
+      : estimate < 85 ? "çoğunu izlersin"
+      : "sonuna kadar izlersin";
+    lines.push(`${margin !== undefined && margin >= 30 ? "Kabaca tahminim" : "Tahminim"}: ${guess}.`);
+  }
+  if (video && video.totalActiveWatchSeconds >= 60) {
+    const minutes = Math.round(video.totalActiveWatchSeconds / 60);
+    const where = video.completionRate >= 0.9 ? "bitirmişsin"
+      : video.completionRate >= 0.6 ? "çoğunu izlemişsin"
+      : video.completionRate >= 0.25 ? "yarısına gelmişsin"
+      : "başında bırakmışsın";
+    lines.push(`Daha önce ${minutes} dk izlemiş, ${where}.`);
+  }
+  return lines;
 }
 
 function PanelInfo({

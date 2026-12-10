@@ -59,7 +59,7 @@ export class PageErrorBoundary extends Component<Props, State> {
           <button className="button" type="button" onClick={() => location.reload()}>Sayfayı yenile</button>
           {this.props.onGoHome ? (
             <button className="button" type="button" onClick={() => { this.setState({}); this.props.onGoHome?.(); }}>
-              Genel Bakış'a dön
+              Genel bakış'a dön
             </button>
           ) : null}
         </div>

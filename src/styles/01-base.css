@@ -82,8 +82,7 @@ body,
 
 body {
   background:var(--bg);
-  color:var(--text);
-  background-image:radial-gradient(circle at 50% 0%, rgba(255, 81, 72, 0.04), transparent 50%)
+  color:var(--text)
 }
 
 button,
@@ -123,8 +122,7 @@ a {
   border-right:1px solid var(--border);
   display:flex;
   flex-direction:column;
-  z-index:30;
-  backdrop-filter:blur(12px)
+  z-index:30
 }
 
 .brand {
@@ -142,7 +140,7 @@ a {
   width:34px;
   height:34px;
   border-radius:10px;
-  background:linear-gradient(135deg, var(--accent), #ff8c42);
+  background:var(--accent);
   color:#fff;
   box-shadow:0 4px 12px rgba(255, 81, 72, 0.35)
 }
@@ -215,8 +213,7 @@ a {
   padding:0 clamp(20px,3vw,42px);
   gap:14px;
   color:var(--muted);
-  font-size:13px;
-  backdrop-filter:blur(8px)
+  font-size:13px
 }
 
 .theme-button,
@@ -286,7 +283,6 @@ a {
   display:flex;
   align-items:flex-start;
   gap:16px;
-  backdrop-filter:blur(12px);
   transition:all 0.25s ease;
   box-shadow:var(--shadow)
 }
@@ -294,7 +290,7 @@ a {
 .metric:hover {
   transform:translateY(-2px);
   border-color:rgba(255, 81, 72, 0.3);
-  box-shadow:0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 81, 72, 0.08)
+  box-shadow:none
 }
 
 .metric>span {
@@ -327,8 +323,7 @@ a {
   border:1px solid var(--border);
   border-radius:14px;
   background:var(--surface);
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(12px)
+  box-shadow:var(--shadow)
 }
 
 .chart-wide {
@@ -779,7 +774,7 @@ td a:hover {
 }
 
 .button.primary {
-  background:linear-gradient(135deg, var(--accent), #ff7060);
+  background:var(--accent);
   border-color:var(--accent);
   color:#fff;
   box-shadow:0 4px 14px rgba(255, 81, 72, 0.3)
@@ -1438,7 +1433,7 @@ td a:hover {
   border-radius:99px;
   background:var(--surface-2);
   color:var(--muted);
-  font-size:10px;
+  font-size:11px;
   font-style:normal
 }
 

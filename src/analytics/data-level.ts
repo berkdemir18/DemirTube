@@ -9,12 +9,12 @@ export type DataLevel = {
 };
 
 const LEVELS: Array<{ min: number; label: string; tagline: string }> = [
-  { min: 0, label: "Isınma Turu", tagline: "İlk videoların; sistem seni izlemeye başladı." },
-  { min: 5, label: "Öğreniyor", tagline: "Tercih profilin şekillenmeye başladı." },
-  { min: 20, label: "Seni Çözüyor", tagline: "Skorlar artık kişisel geçmişine dayanıyor." },
-  { min: 50, label: "Seni Tanıyor", tagline: "Kanal, konu ve süre kalıpların netleşti." },
-  { min: 120, label: "İçli Dışlı", tagline: "Tahminler gerçek davranışınla kalibre ediliyor." },
-  { min: 300, label: "Ruh İkizi", tagline: "DemirTube seni senden iyi tanıyor." }
+  { min: 0, label: "Yeni başladı", tagline: "İlk videoların kaydediliyor; tahmin için henüz erken." },
+  { min: 5, label: "Öğreniyor", tagline: "Kaba karşılaştırmalar yapılabiliyor, tahminler oynak." },
+  { min: 20, label: "Şekilleniyor", tagline: "Puanlar artık kendi geçmişine dayanıyor." },
+  { min: 50, label: "Oturdu", tagline: "Kanal, konu ve süre kalıpların netleşti." },
+  { min: 120, label: "Güvenilir", tagline: "Tahminler gerçek davranışınla düzeltiliyor." },
+  { min: 300, label: "Olgun", tagline: "300+ video: model ağırlıklarını kendi geçmişinden öğreniyor." }
 ];
 
 /** Toplam izlenen video sayısından veri olgunluk seviyesini üretir. */

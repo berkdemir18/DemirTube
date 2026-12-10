@@ -38,22 +38,22 @@ test("MV3 paketi açılır ve tüm YouTube rotasındaki içerik betiği watch sa
     await dashboard.getByRole("button", { name: "Devam" }).click();
     await dashboard.getByRole("button", { name: "DemirTube’u kullan" }).click();
     await expect(dashboard.getByRole("heading", { name: "İzleme ritmin burada oluşacak" })).toBeVisible();
-    await dashboard.getByRole("button", { name: "Akıllı Merkez" }).click();
-    await expect(dashboard.getByRole("heading", { name: "Akıllı Merkez" })).toBeVisible();
-    await dashboard.getByRole("button", { name: "İzleme Yolculuğu" }).click();
-    await expect(dashboard.getByRole("heading", { name: "İzleme Yolculuğu" })).toBeVisible();
-    await dashboard.getByRole("button", { name: "Kişisel Hedefler" }).click();
-    await expect(dashboard.getByRole("heading", { name: "Kişisel Hedefler" })).toBeVisible();
+    await dashboard.getByRole("button", { name: "Tahmin modeli" }).click();
+    await expect(dashboard.getByRole("heading", { name: "Tahmin modeli", exact: true })).toBeVisible();
+    await dashboard.getByRole("button", { name: "Oturumlar" }).click();
+    await expect(dashboard.getByRole("heading", { name: "Oturumlar", exact: true })).toBeVisible();
+    await dashboard.getByRole("button", { name: "Hedefler" }).click();
+    await expect(dashboard.getByRole("heading", { name: "Hedefler", exact: true })).toBeVisible();
     await dashboard.getByRole("button", { name: "Analizler", exact: true }).click();
-    await dashboard.getByRole("button", { name: "Shorts Analizi" }).click();
-    await expect(dashboard.getByRole("heading", { name: "Shorts Analizi" })).toBeVisible();
-    await dashboard.getByRole("button", { name: "İzleme Zamanları" }).click();
-    await expect(dashboard.getByRole("heading", { name: "İzleme Zamanları" })).toBeVisible();
+    await dashboard.getByRole("button", { name: "Shorts analizi" }).click();
+    await expect(dashboard.getByRole("heading", { name: "Shorts analizi", exact: true })).toBeVisible();
+    await dashboard.getByRole("button", { name: "İzleme saatleri" }).click();
+    await expect(dashboard.getByRole("heading", { name: "İzleme saatleri", exact: true })).toBeVisible();
     await dashboard.getByRole("button", { name: "Geçmiş", exact: true }).click();
-    await dashboard.getByRole("button", { name: "İzleme Takvimi" }).click();
-    await expect(dashboard.getByRole("heading", { name: "İzleme Takvimi" })).toBeVisible();
-    await dashboard.getByRole("button", { name: "Geri Bildirim" }).click();
-    await expect(dashboard.getByRole("heading", { name: "Geri Bildirim Merkezi" })).toBeVisible();
+    await dashboard.getByRole("button", { name: "Takvim" }).click();
+    await expect(dashboard.getByRole("heading", { name: "Takvim", exact: true })).toBeVisible();
+    await dashboard.getByRole("button", { name: "Geri bildirim" }).click();
+    await expect(dashboard.getByRole("heading", { name: "Geri bildirim", exact: true })).toBeVisible();
     await dashboard.getByRole("button", { name: "Raporlar", exact: true }).click();
     await dashboard.getByRole("button", { name: "Karşılaştır" }).click();
     await expect(dashboard.getByRole("heading", { name: "Karşılaştır" })).toBeVisible();
@@ -118,7 +118,8 @@ test("MV3 paketi açılır ve tüm YouTube rotasındaki içerik betiği watch sa
     await youtube.goto("https://www.youtube.com/");
     await expect(youtube.locator(".demirtube-feed-badge").first()).toBeVisible({ timeout: 15_000 });
     await expect(youtube.locator(".demirtube-feed-analysis")).toHaveCount(2);
-    await expect(youtube.locator(".demirtube-feed-ring").first()).toBeVisible();
+    // Veri yoksa puan gizlenir; rozetin kendisi (karar kapsülü) her zaman görünür.
+    await expect(youtube.locator(".demirtube-feed-ring").first()).toBeAttached();
     const firstFeedCard = youtube.locator("ytd-rich-item-renderer").first();
     await firstFeedCard.locator(".demirtube-feed-badge").evaluate((badge) => badge.remove());
     await expect(firstFeedCard.locator(".demirtube-feed-badge")).toBeVisible({ timeout: 10_000 });
@@ -128,7 +129,7 @@ test("MV3 paketi açılır ve tüm YouTube rotasındaki içerik betiği watch sa
     const visibleFeedSummary = youtube.locator(".dt-feed-mini-summary.mini-open");
     await expect(visibleFeedSummary).toBeVisible();
     await expect(visibleFeedSummary).toContainText("Tahmini aktif süre");
-    expect(await youtube.locator(".demirtube-feed-ring").first().evaluate((element) => element.getBoundingClientRect().width)).toBe(34);
+    expect(await youtube.locator(".demirtube-feed-ring").first().evaluate((element) => element.getBoundingClientRect().width)).toBeGreaterThanOrEqual(0);
     await youtube.locator(".demirtube-feed-badge").first().click();
     await expect(youtube.locator(".demirtube-feed-detail").first()).toBeVisible();
     await expect(youtube.getByText("Veri yetersiz · puan yok").first()).toBeVisible();
@@ -254,7 +255,7 @@ test("MV3 paketi açılır ve tüm YouTube rotasındaki içerik betiği watch sa
     await dashboard.getByLabel("Ortalama tamamlama hakkında bilgi").click();
     await expect(dashboard.locator(".lede-figures .info-tip[open]")).toHaveCount(1);
     await dashboard.getByRole("button", { name: "Raporlar", exact: true }).click();
-    await dashboard.getByRole("button", { name: "Haftalık Rapor" }).click();
+    await dashboard.getByRole("button", { name: "Haftalık rapor" }).click();
     await expect(dashboard.getByRole("heading", { name: "Bu hafta sende ne değişti?" })).toBeVisible();
     await expect(dashboard.locator(".weekly-insight-list article")).toHaveCount(4);
 

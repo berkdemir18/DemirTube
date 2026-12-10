@@ -43,7 +43,7 @@ export function MediaInsights({ library, youtubeWeekSeconds, onOpen }: Props) {
       {binge ? <BingeCard binge={binge} library={library} onOpen={onOpen} /> : <Pending icon={<Flame size={18} />} title="Maratonlar" copy="Art arda bölüm analizi en az üç oturuştan sonra açılır." />}
 
       {paces.length ? <article className="perde-card perde-pace">
-        <header><Hourglass size={18} /><span>TEMPO</span></header>
+        <header><Hourglass size={18} /><span>Tempo</span></header>
         <h3>{paceHeadline(paces[0])}</h3>
         <ol>{paces.map((pace) => <li key={pace.title.key}>
           <button type="button" onClick={() => onOpen(pace.title.key)}>
@@ -55,7 +55,7 @@ export function MediaInsights({ library, youtubeWeekSeconds, onOpen }: Props) {
       </article> : null}
 
       {genres ? <article className="perde-card perde-genres">
-        <header><Sparkles size={18} /><span>TÜR DNA'SI</span></header>
+        <header><Sparkles size={18} /><span>Türler</span></header>
         <h3>{genres[0].label} {percent(genres[0].share)} ile başı çekiyor{genres[1] ? `, ardından ${genres[1].label.toLocaleLowerCase("tr-TR")}` : ""}.</h3>
         <div className="perde-stack" role="img" aria-label={genres.map((item) => `${item.label} ${percent(item.share)}`).join(", ")}>
           {genres.map((item, index) => <i key={item.label} style={{ flexGrow: item.share, background: chartSeries[index % chartSeries.length] }} />)}
@@ -65,7 +65,7 @@ export function MediaInsights({ library, youtubeWeekSeconds, onOpen }: Props) {
       </article> : null}
 
       {sites.length ? <article className="perde-card perde-sites">
-        <header><Tv size={18} /><span>NEREDEN · 30 GÜN</span></header>
+        <header><Tv size={18} /><span>Nerede izledin · 30 gün</span></header>
         <h3>{sites.length === 1 ? `Hepsi tek yerden: ${sites[0].label}.` : `En çok ${sites[0].label} (${percent(sites[0].share)}), gerisi ${sites.length - 1} farklı yerden.`}</h3>
         <ul className="perde-bars">{sites.slice(0, 6).map((item) => <li key={item.label}>
           <span>{item.label}</span><span className="perde-meter"><i style={{ width: `${Math.max(2, item.share * 100)}%` }} /></span><b>{formatDuration(item.seconds)}</b>
@@ -73,7 +73,7 @@ export function MediaInsights({ library, youtubeWeekSeconds, onOpen }: Props) {
       </article> : null}
 
       <article className="perde-card perde-finish">
-        <header><PauseCircle size={18} /><span>BİTİRME</span></header>
+        <header><PauseCircle size={18} /><span>Bitirme</span></header>
         <h3>{finishHeadline(finish)}</h3>
         <div className="perde-figures">
           <div><strong>{finish.episodesFinished}</strong><small>bölüm bitti</small></div>
@@ -109,7 +109,7 @@ function WeekLede({ week }: { week: ReturnType<typeof weekSummary> }) {
   const parts = durationParts(week.seconds);
   return <section className="perde-lede">
     <div className="perde-lede-copy">
-      <span className="media-eyebrow">SON 7 GÜN</span>
+      <span className="media-eyebrow">Son 7 gün</span>
       <p className="perde-lede-number">{parts.map((part) => <span key={part.unit}>{part.value}<small>{part.unit}</small></span>)}</p>
       <p className="perde-lede-sentence">
         {week.seconds === 0 ? "Bu hafta perde kapalı kaldı." : "perdede geçti."}
@@ -134,7 +134,7 @@ function ClockCard({ clock }: { clock: NonNullable<ReturnType<typeof clockInsigh
     : `En yoğun saatin ${String(clock.peakHour).padStart(2, "0")}:00.`;
   const size = 220, center = size / 2, inner = 52, outer = 100;
   return <article className="perde-card perde-clock">
-    <header><MoonStar size={18} /><span>SAATLER · 60 GÜN</span></header>
+    <header><MoonStar size={18} /><span>Saatler · 60 gün</span></header>
     <h3>{headline}</h3>
     <div className="perde-clock-body">
       <svg className="perde-clock-dial" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Saatlere göre izleme, en yoğun saat ${clock.peakHour}:00`}>
@@ -167,7 +167,7 @@ function BingeCard({ binge, library, onOpen }: { binge: NonNullable<ReturnType<t
   return <article className="perde-card perde-binge">
     {art ? <img className="perde-binge-art" src={art} alt="" /> : null}
     <div className="perde-binge-copy">
-      <header><Flame size={18} /><span>EN UZUN MARATON</span></header>
+      <header><Flame size={18} /><span>En uzun maraton</span></header>
       <h3>{title?.name ?? "Bir dizi"}: <b>{binge.longest.episodes} bölüm</b> art arda.</h3>
       <p>{date.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}, {date.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })} ile {new Date(binge.longest.endedAt).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })} arası · {formatDuration(binge.longest.seconds)}</p>
       <div className="perde-figures">
@@ -180,7 +180,7 @@ function BingeCard({ binge, library, onOpen }: { binge: NonNullable<ReturnType<t
 }
 
 function Pending({ icon, title, copy }: { icon: React.ReactNode; title: string; copy: string }) {
-  return <article className="perde-card perde-pending"><header>{icon}<span>{title.toLocaleUpperCase("tr-TR")}</span></header><p>{copy}</p></article>;
+  return <article className="perde-card perde-pending"><header>{icon}<span>{title}</span></header><p>{copy}</p></article>;
 }
 
 function paceHeadline(pace: ReturnType<typeof showPaces>[number]) {

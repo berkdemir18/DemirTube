@@ -172,7 +172,7 @@ function MediaSettings({ status, onChanged }: { status: MediaStatus; onChanged: 
 
 function Intro({ status }: { status?: MediaStatus }) {
   return <header className="media-intro">
-    <span className="media-eyebrow"><Clapperboard size={14} />PERDE</span>
+    <span className="media-eyebrow"><Clapperboard size={14} />Perde</span>
     <h1>İzlediğin her şey,<br />nerede kaldığınla birlikte.</h1>
     <p>Netflix, HBO Max, Prime, Disney+, Apple TV+ ya da başka herhangi bir sitede 15 dakikadan uzun bir video oynattığında DemirTube bunu fark eder, hangi dizinin kaçıncı bölümü olduğunu sayfadan çıkarır ve buraya yazar. Veri bilgisayarından çıkmaz.</p>
     {status && !status.trackingEnabled ? <p className="media-error">Takip şu an kapalı.</p> : null}
@@ -196,7 +196,7 @@ function HeroStage({ items, onOpen }: { items: ContinueItem[]; onOpen: (key: str
     {backdrop ? <img key={item.title.key} className="media-hero-art perde-stage-art" src={backdrop} alt="" /> : <div className="media-hero-art media-hero-blank" />}
     <div className="media-hero-shade" />
     <div className="media-hero-copy" key={`copy-${item.title.key}`}>
-      <span className="media-eyebrow"><Play size={13} />KALDIĞIN YER{items.length > 1 ? ` · ${safeIndex + 1}/${items.length}` : ""}</span>
+      <span className="media-eyebrow"><Play size={13} />Kaldığın yer{items.length > 1 ? ` · ${safeIndex + 1}/${items.length}` : ""}</span>
       <h1>{item.title.name}</h1>
       <p className="media-hero-next">{nextLabel(item.next)}</p>
       <div className="media-hero-bar"><i style={{ width: `${percent}%` }} /></div>
@@ -401,7 +401,7 @@ function Detail({ title, library, hasKey, onClose, onChanged, onMoved }: { title
       <header className="media-detail-head">
         {backdrop ? <img src={backdrop} alt="" /> : null}
         <div>
-          <span className="media-eyebrow">{title.kind === "tv" ? "DİZİ" : title.kind === "movie" ? "FİLM" : "EŞLEŞMEDİ"}{title.year ? ` · ${title.year}` : ""}</span>
+          <span className="media-eyebrow">{title.kind === "tv" ? "Dizi" : title.kind === "movie" ? "Film" : "Eşleşmedi"}{title.year ? ` · ${title.year}` : ""}</span>
           <h2>{title.name}</h2>
           {next ? <p className="media-hero-next">{nextLabel(next)}</p> : null}
         </div>

@@ -6,17 +6,15 @@ import { DEMIR_ENABLED, DemirArt, DemirEmptyArt, type DemirPose } from "../demir
 type PageHeadingProps = {
   title: string;
   copy: string;
-  eyebrow?: string;
   action?: ReactNode;
   /** Demir maskotu başlığın sağında durur (deneme). */
   demir?: DemirPose;
 };
 
-export function PageHeading({ title, copy, eyebrow = "DEMIRTUBE INTELLIGENCE", action, demir }: PageHeadingProps) {
+export function PageHeading({ title, copy, action, demir }: PageHeadingProps) {
   const art = DEMIR_ENABLED && demir ? <DemirArt pose={demir} className="demir-heading" /> : null;
   return <header className={`page-heading ${art ? "has-demir" : ""}`}>
     <div className="page-heading-copy">
-      <span className="page-eyebrow"><i />{eyebrow}</span>
       <h1>{title}</h1>
       <p>{copy}</p>
     </div>

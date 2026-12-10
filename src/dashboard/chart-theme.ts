@@ -1,21 +1,34 @@
 // DemirTube · grafik paleti
 //
-// Recharts renkleri CSS değişkeni okuyamaz; grafiklerde kullanılan her renk
-// buradan gelir ki palet tek yerden değişsin. Sıra, kategorik serilerde
-// ayırt edilebilirliğe göre seçildi: önce vurgu, sonra sıcak/nötr tonlar.
+// Recharts SVG öznitelikleri CSS değişkeni okuyabiliyor (fill="var(--x)"),
+// bu yüzden renkler doğrudan görünüm sistemindeki token'lara bağlı: açık/koyu
+// temada kendiliğinden değişiyor. Değerler styles/12-system.css → --series-*.
+//
+// Tek vurgu kuralı: kategorik seriler vurgunun tonları ve grilerden oluşur.
+// Ayırt edilebilirlik renk tonundan değil açıklıktan gelir; ilk seri hep vurgu.
 export const chartSeries = [
-  "#C0522F", // oksit · vurgu
-  "#D9963C", // kor
-  "#7A9A6B", // yosun
-  "#8B9095", // çelik
-  "#A8735A", // solmuş bakır
-  "#5E7A6B", // koyu yosun
+  "var(--series-1)",
+  "var(--series-2)",
+  "var(--series-3)",
+  "var(--series-4)",
+  "var(--series-5)",
+  "var(--series-6)",
 ];
 
 /** Tek serili grafiklerin ana rengi. */
 export const chartAccent = chartSeries[0];
-/** İkincil seri (karşılaştırma, önceki dönem). */
-export const chartMuted = "#8B9095";
+/** İkincil seri (karşılaştırma, önceki dönem, ortalama çizgisi). */
+export const chartMuted = "var(--series-muted)";
 /** Izgara çizgisi ve eksen; zeminden ayrılır ama okumayı bölmez. */
-export const chartGrid = "#26292B";
-export const chartAxis = "#8B9095";
+export const chartGrid = "var(--chart-grid)";
+export const chartAxis = "var(--ink-muted)";
+/** Grafik ipucu balonu: sistemdeki açılır pencerelerle aynı. */
+export const chartTooltipStyle = {
+  background: "var(--surface-raised)",
+  border: "0",
+  borderRadius: 10,
+  boxShadow: "var(--shadow-float)",
+  color: "var(--ink)",
+  fontSize: 12,
+};
+export const chartCursor = { fill: "var(--fill)" };

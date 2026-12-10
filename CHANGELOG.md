@@ -2,6 +2,23 @@
 
 ## Yayınlanmadı
 
+### Görünüm
+
+- **Bütün arayüz tek görünüm sistemine geçti** (dashboard, popup, YouTube içindeki panel, rozetler, oynatıcı rozeti, bütçe şeridi, kanal karnesi, arama çubuğu, çıkış sorusu, Shorts kutusu). Dil Apple estetiği: gri zemin üstünde gruplu yüzeyler, büyük başlık, segment seçici, iOS anahtarı, tek turuncu vurgu (kırmızı ve yeşil yalnızca anlamlı durumda), sistem fontu. Parıltı, bulanıklık, süs gradyanı ve büyük harf mono etiket kalktı. Oksit 2 katmanı silindi; yerine `src/styles/12-system.css`, YouTube tarafı için `src/content/ui-tokens.ts`.
+- YouTube içindeki arayüzler artık YouTube'un açık/koyu temasını izliyor (`html[dark]`).
+- Grafik paleti CSS değişkenlerine bağlandı (`--series-*`): vurgu, tonları ve griler; temayla birlikte değişiyor.
+- Ayarlar iOS Ayarlar listesi gibi: art arda gelen satırlar tek grup, aralarında ayırıcı.
+- Video paneli tek yüzey: bölümler yalnızca ince çizgiyle ayrılıyor, niyet seçimi segment kontrolü, karar başlığı mürekkep rengi (durumu puan halkası taşıyor), geri bildirim düğmeleri sade.
+- Keşfet rozetleri YouTube'un alt bilgi satırı gibi tek satır: küçük renkli puan kapsülü + karar + noktayla ayrılmış ek bilgiler. Çerçeve, ikinci kutu ve sol şerit yok.
+- Kanal karnesi sayfadaki gruplu bir bölüm: sol şerit, iç kutular ve çipler kalktı; dönem seçimi segment kontrolü.
+- Analizler sayfası kart ızgarası yerine iOS Ayarlar gibi soru başlığı + gruplu liste.
+- Renkli sol kenar şeritleri her yerden kaldırıldı.
+- YouTube içindeki panel ve kanal karnesi gri bir blok değil, sayfanın kendi zemininde ince bir çerçeve. Nötr tonlar hafif sıcak; seçili segment ve "Sonra izle" turuncunun açık tonunda.
+- Sayı yığını yerine cümle: panelde "%16 ± 41" ve "0 dk · %0" yerine "Kabaca tahminim: başını izleyip bırakırsın.", "Daha önce 12 dk izlemiş, yarısına gelmişsin."; açıklamalarda "kişisel kanal uyumu 70.2/100" yerine "bu kanal sende iyi gidiyor". Hız satırı yalnızca hızlandırmak işe yarıyorsa görünüyor.
+- Video altındaki rozet tek kapsül: puan durum renginde dolu küçük bir hapta beyaz yazıyla, yanında karar; kapsülün zemini aynı rengin açık tonu. Yüzde ve kanal geçmişi satırda yok, tıklayınca açılan ayrıntıda. Veri yoksa gri "Veri yetersiz" kapsülü, sayı yok.
+- En küçük yazı 11 px. Sayfa içeriği 1240 px ile sınırlı.
+- Menü ve başlıklar cümle düzeninde ve düz Türkçe: Akıllı Merkez → Tahmin modeli, İzleme Yolculuğu → Oturumlar, İzleme Takvimi → Takvim, Başlık Analizi → Başlıklar; ayarlarda Analiz zekâsı → Analiz modu, Akıllı izleme pusulası → İzleme tercihleri. Sayfa başlıklarının üstündeki büyük harf etiketler kaldırıldı. Veri seviyesi adları ("Ruh İkizi" vb.) ne anlama geldiğini söyleyen düz adlarla değişti.
+
 ### Eklenenler
 
 - **Yarıda kaldı.** Popup, son iki haftada yarıda bıraktığın uzun videoları (8 dk+) kaldığın saniyenin 5 sn öncesinden açan bağlantıyla gösteriyor; kalan süre ve nerede kaldığın çubukta. Bilerek önerilmeyenler: Shorts, canlı yayın, müzik, pişmanlık puanı 60+ olanlar, ayrılırken "ilgimi çekmedi / yanıltıcı başlık / cevabı buldum" gibi yargı bildirdiklerin, YouTube geçmişinden içe aktarılanlar (konumları bilinmiyor) ve sonuna 3 dakikadan az kalanlar. "Sonra izlerim" ya da "vaktim yoktu" diyerek kapattıkların öne geçiyor. Hesap saf bir modülde (`src/analytics/resume.ts`), günlük nabızla aynı istekte geliyor.
@@ -9,6 +26,10 @@
 
 ### Düzeltmeler
 
+- **Keşfet rozetleri sürekli "Yeni keşif" diyordu.** Etiket başlık kelimelerine bakıyordu; başlıklar zaten hep farklı olduğu için akışın çoğuna düşüyordu. Üstelik puandan önce kontrol edildiği için 90 puanlık video da "Güçlü eşleşme" yerine "Yeni keşif" oluyordu. Artık "Yeni keşif" yalnızca kanalı (neredeyse) hiç izlemediğin ve konusu geçmişinde nadir olan videolarda, puan 45–71 arasındaysa çıkıyor; 72 ve üstü her zaman "Güçlü eşleşme" (`tests/decision-assistant.test.ts`).
+- **Kanal sayfasında karne iki kez çıkıyordu.** YouTube'un gezinme olayı ile sayfa yüklenmesi üst üste gelince iki yerleştirme de veri beklerken "karne yok" görüp ikisi de ekliyordu. Artık her deneme sıra numarası alıyor, bayat olan vazgeçiyor; ekleme öncesi sayfadaki bütün karneler siliniyor (`tests/channel-badge-mount.test.ts`).
+- **Eklenti güncellenince açık YouTube sekmelerinde eski parçalar kalıyordu.** Yeniden enjeksiyon öncesi temizlik listesi eksikti; eski `<style>` etiketleri kaldığı için yeni betik yeni tasarımı da uygulamıyordu. Liste tek yerde: `src/shared/injected-elements.ts`.
+- **Video panelindeki "Ayrıntılar" bölümü stilsizdi.** Panel CSS'inde seçicisi silinmiş bir kural gövdesi kalmıştı; tarayıcı onu çöp sayıp arkasındaki `.dt-details` kuralını da atıyordu.
 - **İzlerken kişisel model boşuna sürekli baştan hesaplanıyordu.** Tracker her 5 saniyede ara kayıt (SAVE_SESSION) gönderiyor, service worker da her yazımda önbelleğin tamamını siliyordu. İzleme sayfasındaki keşfet taraması model istediği için en pahalı hesap (geçmişin tamamından model + konu hafızası) video boyunca ~5 sn'de bir yeniden yapılıyordu; sonucu değişmeyen bir iş. Ayrıca keşfet her taramada 40 karar yazdığından 200 kayıtlık önbellek dolunca tamamen boşaltılıyor, model de gidiyordu. Model ve konu hafızası artık ayrı tutuluyor: süren oturumun ara kaydı yalnızca o videonun yanıtlarını düşürüyor, oturum bitince ya da başka bir veri yazımında model yenileniyor, bir yazım kaçarsa en geç 10 dakikada kendiliğinden tazeleniyor. Taşmada en eski yanıt atılıyor. (`src/background/response-cache.ts`)
 - **Listeden çıkardığın video bulut senkronunda geri geliyordu.** Birleştirme iki listenin düz birleşimini alıyordu; buluttaki eski kopyada duran video her senkronda geri ekleniyordu. Arşivdeki çıkarılma zamanı artık silme işareti sayılıyor: çıkarılma, son eklenmeden yeniyse video listeye girmiyor; sonradan yeniden eklenen video kalıyor. Listeye ekleme/çıkarma da artık senkron tetikliyor (eskiden yalnızca not/durum güncellemesi tetikliyordu).
 - YouTube geçmişinden içe aktarma önbelleği temizlemiyordu; içe aktarılan kanıt modele en geç 30 sn sonra, panel açıksa daha da geç yansıyordu.

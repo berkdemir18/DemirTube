@@ -1,5 +1,5 @@
 import { AnalysisGuide } from "./AnalysisGuide";
-// DemirTube · Zaman Maliyeti
+// DemirTube · Zaman maliyeti
 //
 // Tek soruya cevap verir: bu dönemde ne kadar süre pişman olduğun içeriğe gitti
 // ve nereye yığılmış? Hesap analytics/time-cost.ts içinde; burada yalnızca sunum
@@ -65,11 +65,10 @@ export function CostPage({
   return (
     <>
       <PageHeading
-        eyebrow="ZAMAN MALİYETİ"
-        title="Zaman Maliyeti"
+        title="Zaman maliyeti"
         copy="İzleme sürenin hangi bölümünü yeniden değerlendirmek isteyebilirsin?"
       />
-      <AnalysisGuide takeaway="Erken çıkış gibi sinyallerden hareketle, yeniden değerlendirmek isteyebileceğin izleme süresini tahmin eder." definitions={[["Tahmini süre","Örnek: 10 dakika izlenen ve pişmanlık puanı 40 olan bir video bu hesaba 4 dakika ekler."],["Pay","Bu kanalın veya konunun, hesaplanan toplam tahmini süre içindeki yüzdesi."],["Belirsizlik","Bu değer gerçekten boşa giden zamanı ölçmez. Davranış ve geri bildirimlerden türetilir."]]} hint="Yanlış yorumlanan videoları Geri Bildirim ekranından düzelterek sonucu iyileştirebilirsin." />
+      <AnalysisGuide takeaway="Erken çıkış gibi sinyallerden hareketle, yeniden değerlendirmek isteyebileceğin izleme süresini tahmin eder." definitions={[["Tahmini süre","Örnek: 10 dakika izlenen ve pişmanlık puanı 40 olan bir video bu hesaba 4 dakika ekler."],["Pay","Bu kanalın veya konunun, hesaplanan toplam tahmini süre içindeki yüzdesi."],["Belirsizlik","Bu değer gerçekten boşa giden zamanı ölçmez. Davranış ve geri bildirimlerden türetilir."]]} hint="Yanlış yorumlanan videoları Geri bildirim ekranından düzelterek sonucu iyileştirebilirsin." />
       <DataMaturity count={report.measuredVideoCount} />
 
       {report.measuredVideoCount ? (

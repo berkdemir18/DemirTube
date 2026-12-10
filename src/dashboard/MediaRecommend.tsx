@@ -52,7 +52,7 @@ export function MediaRecommend({ library, status, pool, poolError, refreshing, o
   return <div className="perde-recs">
     <section className="perde-taste">
       <div className="perde-taste-copy">
-        <span className="media-eyebrow"><Sparkles size={13} />NEYE GÖRE ÖNERİYORUM</span>
+        <span className="media-eyebrow"><Sparkles size={13} />Neye göre öneriyorum</span>
         <h2>{profile.loved.length} sevdiğin yapımın etrafından {all.length} öneri.</h2>
         <p>Sevgiyi davranışından çıkarıyorum: bitirdiğin ve art arda izlediğin artı, ilk bölümlerde bıraktığın eksi. Açıkça "beğendim" ya da "beğenmedim" dediğin her şey bunu ezer.</p>
       </div>
@@ -150,7 +150,7 @@ function TopPick({ item, busy, onAct }: ActProps) {
       <div className="perde-top-head">
         <ScoreRing score={item.score} size={76} />
         <div>
-          <span className="media-eyebrow">EN İYİ EŞLEŞME</span>
+          <span className="media-eyebrow">En iyi eşleşme</span>
           <h2>{item.candidate.name}</h2>
           <p className="perde-top-meta">{[item.candidate.kind === "tv" ? "Dizi" : "Film", item.candidate.year, item.candidate.voteAverage ? `★ ${decimal(item.candidate.voteAverage)}` : undefined, item.genres.slice(0, 3).join(", ")].filter(Boolean).join(" · ")}</p>
         </div>

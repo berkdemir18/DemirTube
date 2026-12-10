@@ -21,10 +21,10 @@ const session = (id: string, videoId: string, startedAt: string, watchSeconds: n
 describe("veri seviyesi", () => {
   it("eşiklerde doğru seviyeyi verir", () => {
     expect(dataLevel(0).level).toBe(1);
-    expect(dataLevel(4).label).toBe("Isınma Turu");
+    expect(dataLevel(4).label).toBe("Yeni başladı");
     expect(dataLevel(5).label).toBe("Öğreniyor");
     expect(dataLevel(49).nextAt).toBe(50);
-    expect(dataLevel(300).label).toBe("Ruh İkizi");
+    expect(dataLevel(300).label).toBe("Olgun");
     expect(dataLevel(300).progress).toBe(100);
   });
 

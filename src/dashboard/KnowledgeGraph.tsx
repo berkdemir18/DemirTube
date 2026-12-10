@@ -152,7 +152,7 @@ export function KnowledgeGraph({ map }: { map: KnowledgeMap }) {
       <aside className="kg-side">
         {active ? (
           <div className="kg-detail" key={active.topic}>
-            <small>{selected ? "SEÇİLİ KONU" : "EN BÜYÜK KONU"}</small>
+            <small>{selected ? "Seçili konu" : "En büyük konu"}</small>
             <h3>{active.topic}</h3>
             <div className="kg-detail-stats">
               <div><b>{active.videoCount}</b><span>video</span></div>
@@ -177,7 +177,7 @@ export function KnowledgeGraph({ map }: { map: KnowledgeMap }) {
         ) : null}
 
         <div className="kg-rank">
-          <small>DERİNLİK SIRALAMASI</small>
+          <small>Derinlik sıralaması</small>
           {byDepth.slice(0, 6).map((node, index) => (
             <button
               type="button"

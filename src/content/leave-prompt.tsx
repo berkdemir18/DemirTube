@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { sendMessage } from "../shared/messages";
 import type { LeaveReason } from "../shared/types";
 import { DEMIR_ENABLED, demirPose } from "../demir/assets";
+import { shadowTokens } from "./ui-tokens";
 
 const reasons: Array<[LeaveReason, string]> = [
   ["answer_found", "Aradığım cevabı buldum"],
@@ -31,9 +32,9 @@ export function LeavePrompt({ sessionId, onClose }: { sessionId: string; onClose
   </aside>;
 }
 
-export const leavePromptCss = `
+export const leavePromptCss = `${shadowTokens}
   :host{all:initial;position:fixed;right:18px;bottom:18px;z-index:2147483647}
-  *{box-sizing:border-box}.dt-leave{width:min(340px,calc(100vw - 24px));padding:14px;border:1px solid rgba(231,230,227,.14);border-radius:12px;background:#1b1a18;color:#f7f5f2;font:13px/1.4 Inter,Roboto,Arial,sans-serif;box-shadow:0 16px 50px #0008}
-  header{display:flex;justify-content:space-between;align-items:center}header strong{font-size:15px}button{border:1px solid rgba(231,230,227,.14);border-radius:7px;background:#1d1d1c;color:#E7E6E3;padding:7px 9px;cursor:pointer}header button{padding:5px;display:grid}.dt-leave p{color:rgba(231,230,227,.55);margin:6px 0 10px}.dt-leave>div{display:flex;flex-wrap:wrap;gap:6px}.dt-leave>div button:hover,.dt-leave>div button:focus{border-color:#C0522F;background:rgba(192,82,47,.1);outline:none}.dismiss{display:block;margin:9px 0 0 auto;background:transparent;border:0;color:rgba(231,230,227,.55)}
+  *{box-sizing:border-box}.dt-leave{width:min(340px,calc(100vw - 24px));padding:14px;border:1px solid var(--dt-border);border-radius:12px;background:var(--dt-surface);color:var(--dt-text);font:13px/1.4 var(--dt-font);box-shadow:0 16px 50px #0008}
+  header{display:flex;justify-content:space-between;align-items:center}header strong{font-size:15px}button{border:1px solid var(--dt-border);border-radius:7px;background:var(--dt-surface);color:var(--dt-text);padding:7px 9px;cursor:pointer}header button{padding:5px;display:grid}.dt-leave p{color:var(--dt-muted);margin:6px 0 10px}.dt-leave>div{display:flex;flex-wrap:wrap;gap:6px}.dt-leave>div button:hover,.dt-leave>div button:focus{border-color:var(--dt-tint);background:color-mix(in srgb,var(--dt-tint) 11%,transparent);outline:none}.dismiss{display:block;margin:9px 0 0 auto;background:transparent;border:0;color:var(--dt-muted)}
   .dt-leave.has-demir{position:relative;margin-top:44px}.dt-demir-peek{position:absolute;left:18px;bottom:calc(100% - 8px);width:76px;height:auto;pointer-events:none}
 `;

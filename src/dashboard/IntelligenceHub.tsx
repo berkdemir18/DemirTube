@@ -58,8 +58,8 @@ export function IntelligenceHub({
 
   return (
     <>
-      <PageHeading eyebrow="KİŞİSEL YAPAY ZEKÂ"
-        title="Akıllı Merkez"
+      <PageHeading
+        title="Tahmin modeli"
         copy="DemirTube'un öğrendikleri, mevcut oturumun ve içerik zekâsı tek yerde."
       />
 

@@ -85,3 +85,30 @@ describe("karar asistanı serbest izleme amaç uyumu", () => {
     expect(learn.decisionLabel).not.toBe("Veri yetersiz");
   });
 });
+
+describe("karar etiketi: Yeni keşif", () => {
+  // Sık izlenen bir kanal + konu; her başlık farklı kelimelerden oluşur ki
+  // eski "başlık yeniliği" kuralı tetiklenirdi.
+  const titles = ["Kahve demleme teknikleri", "Bahçede domates yetiştirmek", "Eski arabaların bakımı", "Dağ bisikleti rotaları", "Ekmek mayalama sırları", "Balkon bitkileri rehberi", "Kamp ateşi kurmak", "Ahşap oyma başlangıç", "Akvaryum kurulumu", "Origami kuş katlama", "Seramik çark denemesi", "Arıcılık ilk yıl"];
+  const loved: VideoRecord[] = titles.map((title, index) => ({
+    ...baseVideo, videoId: `loved-${index}`, title, channelName: "Hobi Atölyesi", topics: ["Programlama"],
+    durationSeconds: 600, completionRate: .95, completed: true, engagementScore: 85, regretScore: 0,
+  }));
+
+  it("çok izlenen kanalın yeni başlıklı videosu Yeni keşif sayılmaz", () => {
+    const decision = makeVideoDecision({ ...learningMetadata, title: "Tamamen farklı sözcüklerle uzun başlık", channelName: "Hobi Atölyesi" }, loved, [], DEFAULT_SETTINGS, []);
+    expect(decision.novelty.score).toBeGreaterThanOrEqual(75); // başlık gerçekten yeni
+    expect(decision.decisionLabel).not.toBe("Yeni keşif");
+  });
+
+  it("tanıdık konuda yeni kanal Yeni keşif sayılmaz", () => {
+    const decision = makeVideoDecision({ ...learningMetadata, title: "TypeScript ile yepyeni API denemesi", channelName: "Bambaşka Kanal" }, loved, [], DEFAULT_SETTINGS, []);
+    expect(decision.decisionLabel).not.toBe("Yeni keşif");
+  });
+
+  it("hem kanalı hem konusu yeni olan video Yeni keşif ya da puana göre etiket alır", () => {
+    const decision = makeVideoDecision({ ...learningMetadata, title: "Futbol taktik analizi", channelName: "Bambaşka Kanal", topics: ["Spor"] }, loved, [], DEFAULT_SETTINGS, []);
+    const expected = decision.score! >= 72 ? "Güçlü eşleşme" : decision.score! >= 45 ? "Yeni keşif" : "Dikkatli seç";
+    expect(decision.decisionLabel).toBe(expected);
+  });
+});

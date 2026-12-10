@@ -20,7 +20,7 @@ export function PeriodComparisonStrip({ currentVideos, currentSessions, previous
     { label: "Shorts payı", ...comparison.shortsShare, render: (value: number) => `%${value}` }
   ];
   return <section className="comparison-strip" aria-label="Önceki dönem karşılaştırması">
-    <div className="comparison-title"><small>DÖNEM KARŞILAŞTIRMASI</small><strong>Önceki döneme göre</strong></div>
+    <div className="comparison-title"><small>Dönem karşılaştırması</small><strong>Önceki döneme göre</strong></div>
     {rows.map((row) => {
       const change = row.percent;
       const Icon = change === undefined || change === 0 ? ArrowRight : change > 0 ? ArrowUpRight : ArrowDownRight;

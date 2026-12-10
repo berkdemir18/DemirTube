@@ -74,7 +74,7 @@ export function WatchHistory({
     downloadFile(JSON.stringify(filtered, null, 2), datedFileName("demirtube-filtreli", "json"), "application/json");
 
   return <>
-    <PageHeading eyebrow="DETAYLI KAYITLAR" title="İzleme Geçmişi" copy="Kayıtlarını ara, filtrele, sırala veya ayrıntılı oturum hareketlerini incele."/>
+    <PageHeading title="İzleme geçmişi" copy="Kayıtlarını ara, filtrele, sırala veya ayrıntılı oturum hareketlerini incele."/>
     <div className="filters premium-controls">
       <label className="search"><Search size={16}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Video veya kanal ara…"/></label>
       <select value={topic} onChange={(event) => setTopic(event.target.value)}><option value="">Tüm konular</option>{topics.map((item) => <option key={item}>{item}</option>)}</select>

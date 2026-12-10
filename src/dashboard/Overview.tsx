@@ -9,7 +9,7 @@ import {
   ResponsiveContainer, Tooltip, XAxis, YAxis,
   ReferenceLine,
 } from "recharts";
-import { chartAccent, chartAxis, chartGrid, chartMuted, chartSeries } from "./chart-theme";
+import { chartAccent, chartAxis, chartCursor, chartGrid, chartMuted, chartSeries, chartTooltipStyle } from "./chart-theme";
 import type { Settings, VideoRecord, WatchSession } from "../shared/types";
 import { formatDuration, round } from "../shared/utils";
 import { isEarlyAbandonment } from "../analytics/completion";
@@ -130,7 +130,7 @@ export function Overview({
   const metrics = [
     {
       icon: Clock3,
-      label: "İzleme Süresi",
+      label: "İzleme süresi",
       value: formatDuration(watch),
       help: "Seçili dönemde videolar gerçekten oynarken, sekme görünürken veya video Picture-in-Picture/Opera Video Popout penceresindeyken ve video hazırken sayılan aktif sürelerin toplamıdır.",
       change: summaryDelta?.watchSeconds.percent,
@@ -138,7 +138,7 @@ export function Overview({
     },
     {
       icon: Gauge,
-      label: "Ortalama Tamamlama",
+      label: "Ortalama tamamlama",
       value: `%${round(average)}`,
       help: "Her videoda benzersiz izlenen saniye video süresine bölünür. Aynı bölümün tekrar izlenmesi oranı şişirmez; videoların ortalaması gösterilir.",
       change: summaryDelta?.averageCompletion.percent,
@@ -146,7 +146,7 @@ export function Overview({
     },
     {
       icon: Zap,
-      label: "Odak Puanı",
+      label: "Odak puanı",
       value: `%${focusScore}`,
       help: "Ortalama tamamlama %70 ağırlıkla, 60 ve üzeri etkileşim puanı alan videoların oranı %30 ağırlıkla birleştirilir.",
       change: hasPrevious ? percentChange(focusScore, focusOf(previousVideos!)) : undefined,
@@ -192,7 +192,7 @@ export function Overview({
           <details className="overview-more"><summary>Son izlemeleri göster</summary><RecentHistoryTable videos={videos} /></details>
           <details className="overview-more">
             <summary>
-              <span>Derin içgörüleri aç</span>
+              <span>Daha fazla ayrıntı</span>
               <small>Veri seviyesi, çeşitlilik, konu performansı ve kişisel örüntüler</small>
             </summary>
             <div className="overview-more-body">
@@ -265,7 +265,7 @@ function PeriodLede({
     <section className="lede">
       <header className="lede-top">
         <p className="lede-meta">
-          <span className="lede-period">{analyticsPeriodLabels[period].toLocaleUpperCase("tr-TR")}</span>
+          <span className="lede-period">{analyticsPeriodLabels[period]}</span>
           <span>{dateLabel}</span>
           <span><b className="num">{videoCount}</b> video</span>
           <span>baskın konu: {dominantTopic}</span>
@@ -347,7 +347,7 @@ function TodayRecommendation({
   return (
     <aside className="surface overview-recommendation">
       <div className="recommendation-icon"><Sparkles size={24} /></div>
-      <small>BUGÜNÜN ÖNERİSİ</small>
+      <small>Bugünün önerisi</small>
       <h2>{recommendation}</h2>
       <strong>{latest.title}</strong>
       <p>{primaryReason}</p>
@@ -366,7 +366,7 @@ function DataLevelCard({ count }: { count: number }) {
       <div className="duo-card-head">
         <span className="duo-chip level-chip"><Trophy size={15} /></span>
         <div>
-          <small>VERİ SEVİYESİ</small>
+          <small>Veri seviyesi</small>
           <strong>Seviye {level.level} · {level.label}</strong>
         </div>
         <span className="duo-count">{count} video</span>
@@ -386,7 +386,7 @@ function DiversityCard({ videos }: { videos: VideoRecord[] }) {
       <div className="duo-card-head">
         <span className="duo-chip diversity-chip"><Users size={15} /></span>
         <div>
-          <small>KANAL ÇEŞİTLİLİĞİ</small>
+          <small>Kanal çeşitliliği</small>
           <strong>{diversity.channelCount} farklı kanal</strong>
         </div>
         <span className="duo-count">{diversity.topChannel ? `%${diversity.topShare} ${diversity.topChannel}` : "—"}</span>
@@ -502,8 +502,8 @@ function WatchTrendChart({
           <XAxis dataKey="label" stroke={chartAxis} tickLine={false} axisLine={false} fontSize={11} />
           <YAxis domain={[0, "auto"]} allowDecimals={false} stroke={chartAxis} tickLine={false} axisLine={false} fontSize={11} width={34} />
           <Tooltip
-            contentStyle={{ background: "#141617", border: "1px solid rgba(231,230,227,.14)", borderRadius: 4, boxShadow: "none", fontSize: 12 }}
-            cursor={{ fill: "rgba(231,230,227,.05)" }}
+            contentStyle={chartTooltipStyle}
+            cursor={chartCursor}
           />
           {median > 0 ? (
             <ReferenceLine

@@ -10,6 +10,7 @@
 import { isExtensionContextInvalidated, sendMessage } from "../shared/messages";
 import type { ImportedHistoryEntry } from "../shared/types";
 import { collectHistoryEntries, reachedCutoff, withinDays } from "./history-parser";
+import { shadowTokens } from "./ui-tokens";
 
 export const HISTORY_REQUEST_KEY = "historyImportRequest";
 
@@ -66,14 +67,14 @@ function showReport(message: string, tone: "ok" | "warn" = "ok") {
   host.style.cssText = "position:fixed;top:70px;right:18px;z-index:2147483000;";
   const shadow = host.attachShadow({ mode: "open" });
   const style = document.createElement("style");
-  style.textContent = `
-    .card { width:300px; padding:14px 15px; border:1px solid rgba(231,230,227,.16);
-      border-left:3px solid ${tone === "ok" ? "#5FD35A" : "#FFB02E"}; border-radius:6px;
-      background:rgba(11,12,13,.96); color:#E7E6E3; font:500 13px/1.5 Inter,system-ui,sans-serif; }
+  style.textContent = `${shadowTokens}
+    .card { width:300px; padding:14px 15px; border:1px solid var(--dt-border);
+      border-left:0; border-radius:6px;
+      background:var(--dt-bg); color:var(--dt-text); font:500 13px/1.5 var(--dt-font); }
     strong { display:block; margin-bottom:5px; font-size:13px; }
-    p { margin:0; color:rgba(231,230,227,.62); font-size:12px; }
-    button { margin-top:11px; padding:6px 10px; border:1px solid rgba(231,230,227,.18); border-radius:4px;
-      background:none; color:#E7E6E3; font:600 12px Inter,sans-serif; cursor:pointer; }
+    p { margin:0; color:var(--dt-muted); font-size:12px; }
+    button { margin-top:11px; padding:6px 10px; border:1px solid var(--dt-border); border-radius:4px;
+      background:none; color:var(--dt-text); font:600 12px var(--dt-font); cursor:pointer; }
   `;
   const card = document.createElement("div");
   card.className = "card";

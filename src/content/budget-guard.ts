@@ -11,6 +11,7 @@ import { isExtensionContextInvalidated, sendMessage } from "../shared/messages";
 import type { BudgetState } from "../shared/types";
 import { BRAND_MARK_DATA_URI } from "../shared/brand-assets";
 import { DEMIR_ENABLED, demirPose } from "../demir/assets";
+import { shadowTokens } from "./ui-tokens";
 
 const CHECK_INTERVAL_MS = 60_000;
 
@@ -63,22 +64,22 @@ function renderNotice(state: BudgetState) {
   const shadow = host.attachShadow({ mode: "open" });
 
   const style = document.createElement("style");
-  style.textContent = `
-    .card { width:288px; padding:14px 15px; border:1px solid rgba(255,81,72,.35); border-radius:14px;
-      background:rgba(23,22,21,.96); color:#E7E6E3; font:500 13px/1.45 Inter,system-ui,sans-serif;
-      box-shadow:0 22px 48px rgba(9,9,9,.5); backdrop-filter:blur(8px); }
+  style.textContent = `${shadowTokens}
+    .card { width:288px; padding:14px 15px; border:1px solid var(--dt-negative); border-radius:14px;
+      background:var(--dt-bg); color:var(--dt-text); font:500 13px/1.45 var(--dt-font);
+      box-shadow:0 22px 48px rgba(9,9,9,.5); }
     .head { display:flex; align-items:center; gap:8px; }
     .head img { width:20px; height:20px; border-radius:6px; }
     .head strong { flex:1; font-size:12.5px; }
-    .head button { border:0; background:none; color:rgba(246,246,246,.5); font-size:16px; line-height:1; cursor:pointer; }
-    p { margin:9px 0 0; color:rgba(246,246,246,.62); font-size:11.5px; }
+    .head button { border:0; background:none; color:var(--dt-muted); font-size:16px; line-height:1; cursor:pointer; }
+    p { margin:9px 0 0; color:var(--dt-muted); font-size:11.5px; }
     .actions { display:flex; gap:7px; margin-top:12px; }
-    .actions button { flex:1; padding:7px 8px; border:1px solid rgba(169,166,163,.24); border-radius:9px;
-      background:rgba(255,255,255,.04); color:#E7E6E3; font:600 12px/1.3 Inter,sans-serif; cursor:pointer; }
-    .actions button.primary { border-color:transparent; background:#C0522F; color:#0c0c0c; }
-    .done { margin:12px 0 0; color:#5FD35A; font-size:11.5px; }
+    .actions button { flex:1; padding:7px 8px; border:1px solid var(--dt-border); border-radius:9px;
+      background:var(--dt-fill); color:var(--dt-text); font:600 12px/1.3 var(--dt-font); cursor:pointer; }
+    .actions button.primary { border-color:transparent; background:var(--dt-tint); color:var(--dt-text); }
+    .done { margin:12px 0 0; color:var(--dt-positive); font-size:11.5px; }
     .card.has-demir { position:relative; margin-top:58px; }
-    .demir { position:absolute; right:14px; bottom:calc(100% - 14px); width:66px; height:auto; pointer-events:none; filter:drop-shadow(0 8px 12px rgba(0,0,0,.45)); }
+    .demir { position:absolute; right:14px; bottom:calc(100% - 14px); width:66px; height:auto; pointer-events:none; }
   `;
 
   const card = document.createElement("div");

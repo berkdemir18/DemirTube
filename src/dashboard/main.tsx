@@ -8,7 +8,7 @@ import "../styles/09-media.css";
 import "../styles/10-perde.css";
 import "../styles/11-perde-home.css";
 // Oksit 2 son söz: Perde katmanlarından sonra da en üstte kalsın.
-import "../styles/12-oksit.css";
+import "../styles/12-system.css";
 
 document.documentElement.classList.add("demirtube-ui");
 document.documentElement.style.setProperty("--app-vh", `${window.innerHeight * 0.01}px`);

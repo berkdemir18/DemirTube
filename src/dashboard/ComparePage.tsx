@@ -11,7 +11,7 @@ export function ComparePage({ videos }: { videos: VideoRecord[] }) {
   const [left, setLeft] = useState("");
   const [right, setRight] = useState("");
   const groups = [left, right].map((value) => ({ value, videos: videos.filter((video) => dimension === "topic" ? video.topics.includes(value) : dimension === "channel" ? video.channelName === value : video.contentType === value) }));
-  return <><PageHeading eyebrow="KARŞILAŞTIRMALI ANALİZ" title="Karşılaştır" copy="İki konu, kanal veya içerik türünü aynı metriklerle yan yana incele."/>
+  return <><PageHeading title="Karşılaştır" copy="İki konu, kanal veya içerik türünü aynı metriklerle yan yana incele."/>
     <div className="compare-controls premium-controls"><select value={dimension} onChange={(event) => { setDimension(event.target.value as Dimension); setLeft(""); setRight(""); }}><option value="topic">Konu</option><option value="channel">Kanal</option><option value="contentType">İçerik türü</option></select><select value={left} onChange={(event) => setLeft(event.target.value)}><option value="">Birinci seçimi yap</option>{options.map((option) => <option key={option}>{option}</option>)}</select><select value={right} onChange={(event) => setRight(event.target.value)}><option value="">İkinci seçimi yap</option>{options.filter((option) => option !== left).map((option) => <option key={option}>{option}</option>)}</select></div>
     {left && right ? <div className="compare-grid">{groups.map((group) => <ComparisonCard key={group.value} label={group.value} videos={group.videos}/>)}</div> : <Empty>Karşılaştırmak için iki farklı grup seç.</Empty>}
   </>;

@@ -9,7 +9,7 @@ import { ChartFrame, Empty, PageHeading } from "./ui";
 
 export function ShortsAnalytics({ videos, sessions }: { videos: VideoRecord[]; sessions: WatchSession[] }) {
   const stats = shortsAnalytics(videos, sessions);
-  return <><PageHeading eyebrow="KISA İÇERİK" title="Shorts Analizi" copy="Kısa video tüketimini standart videolardan ayrı değerlendirir."/>
+  return <><PageHeading title="Shorts analizi" copy="Kısa video tüketimini standart videolardan ayrı değerlendirir."/>
       <AnalysisGuide takeaway="Kısa videolara toplam ne kadar zaman ayırdığını ve onları nasıl izlediğini gösterir." definitions={[["Ortalama izleme","Bir Shorts videosuna ayırdığın ortalama aktif süre; tekrar oynatmalar dahil olabilir."],["Etkileşim puanı","0–100 arasında tamamlama ve tekrar izleme gibi davranışlardan hesaplanır; beğeni sayısı değildir."],["Pişmanlık sinyali","Pişmanlık puanı 60 ve üzeri olan Shorts videolarının yüzdesi."]]} hint="Bir kısa videoyu bitirmek kolay olabilir. Alışkanlığını anlamak için toplam süreye de bak." />
     {!stats.count ? <Empty>Henüz sınıflandırılmış bir Short kaydı yok.</Empty> : <>
       <div className="metric-grid shorts-metrics"><Metric label="Short sayısı" value={String(stats.count)}/><Metric label="Toplam süre" value={formatDuration(stats.totalWatchSeconds)}/><Metric label="Ortalama izleme" value={formatDuration(stats.averageWatchSeconds)}/><Metric label="Ortalama tamamlama" value={`%${stats.averageCompletion}`}/><Metric label="Etkileşim puanı" value={`${stats.averageEngagement}/100`}/><Metric label="Pişmanlık oranı" value={`%${stats.regretRate}`}/></div>

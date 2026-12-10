@@ -28,9 +28,9 @@
 .perde-tonight-art { position:relative; display:block; aspect-ratio:16/10; border-radius:14px; overflow:hidden; background:color-mix(in srgb, var(--text) 7%, transparent); }
 .perde-tonight-art img { width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.2,.8,.2,1); }
 .perde-tonight-card:hover img { transform:scale(1.05); }
-.perde-tonight-art em { position:absolute; right:8px; top:8px; font:700 13px/1 "IBM Plex Mono",monospace; font-style:normal; padding:6px 8px; border-radius:8px; color:#fff; background:var(--accent); }
+.perde-tonight-art em { position:absolute; right:8px; top:8px; font:700 13px/1 var(--font-sans); font-style:normal; padding:6px 8px; border-radius:8px; color:#fff; background:var(--accent); }
 .perde-tonight-copy { display:grid; gap:3px; min-width:0; }
-.perde-tonight-copy small { color:var(--ember-text, #FFB02E); font:600 10.5px/1.3 "IBM Plex Mono",monospace; letter-spacing:.06em; text-transform:uppercase; }
+.perde-tonight-copy small { color:var(--ember-text, #FFB02E); font:600 11px/1.3 var(--font-sans); }
 .perde-tonight-copy b { font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .perde-tonight-copy > span { color:var(--muted); font-size:13px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .perde-tonight-card:focus-visible { outline:2px solid var(--focus-ring, #FFB02E); outline-offset:4px; border-radius:14px; }
@@ -40,8 +40,8 @@
 .perde-upcoming button:hover { background:color-mix(in srgb, var(--text) 4%, transparent); }
 .perde-upcoming button:focus-visible { outline:2px solid var(--focus-ring, #FFB02E); outline-offset:2px; }
 .perde-upcoming-date { display:grid; justify-items:center; line-height:1; padding:6px 0; border-radius:10px; background:color-mix(in srgb, var(--text) 6%, transparent); }
-.perde-upcoming-date b { font:700 20px/1 Archivo,Inter,sans-serif; }
-.perde-upcoming-date small { font-size:11px; color:var(--muted); text-transform:uppercase; margin-top:3px; }
+.perde-upcoming-date b { font:700 20px/1 var(--font-display); }
+.perde-upcoming-date small { font-size:11px; color:var(--muted); margin-top:3px; }
 .perde-upcoming-copy { display:grid; gap:3px; min-width:0; }
 .perde-upcoming-copy b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; }
 .perde-upcoming-copy small { color:var(--muted); font-size:12.5px; }
@@ -51,7 +51,7 @@
 /* === zaman çizelgesi ===================================================== */
 .perde-timeline-day { display:grid; grid-template-columns:110px minmax(0, 1fr); gap:8px 20px; padding:6px 0; border-top:1px solid var(--border); }
 .perde-timeline-day:first-of-type { border-top:0; }
-.perde-timeline-day h3 { margin:14px 0 0; font:600 13px/1 "IBM Plex Mono",monospace; letter-spacing:.04em; color:var(--muted); }
+.perde-timeline-day h3 { margin:14px 0 0; font:600 13px/1 var(--font-sans); letter-spacing:.04em; color:var(--muted); }
 .perde-timeline-progress { width:72px; flex:none; display:grid; justify-items:end; color:var(--green, #7FE07A); }
 .perde-timeline-progress .perde-meter { width:72px; }
 
@@ -63,12 +63,12 @@
 /* === öneri =============================================================== */
 .perde-recs { display:grid; gap:24px; animation:media-fade .35s ease-out; }
 .perde-taste { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.4fr); gap:28px; padding:clamp(22px, 3vw, 36px); border-radius:24px; border:1px solid var(--border);
-  background:radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--brand-amber, #FFB02E) 12%, transparent), transparent 60%), color-mix(in srgb, var(--text) 3%, transparent); }
+  background:transparent; }
 .perde-taste-copy { display:grid; align-content:start; gap:12px; }
 .perde-taste-copy h2 { margin:0 !important; font-size:clamp(24px, 2.4vw, 34px) !important; line-height:1.1; letter-spacing:-.03em; text-wrap:balance; }
 .perde-taste-copy p { margin:0; color:var(--muted); line-height:1.6; }
 .perde-taste-lists { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:20px; }
-.perde-taste-lists small { display:block; margin-bottom:10px; color:var(--muted); font:600 11px/1 "IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+.perde-taste-lists small { display:block; margin-bottom:10px; color:var(--muted); font:600 11px/1 var(--font-sans); }
 .perde-taste-lists ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
 .perde-taste-lists li { display:flex; align-items:center; gap:10px; min-width:0; }
 .perde-taste-lists li img { width:30px; height:45px; border-radius:5px; object-fit:cover; flex:none; }
@@ -91,7 +91,7 @@
 .perde-ring circle { fill:none; stroke-width:5; }
 .perde-ring .track { stroke:color-mix(in srgb, currentColor 18%, transparent); }
 .perde-ring .value { stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1); }
-.perde-ring b { position:relative; font:700 clamp(15px, 1.3vw, 20px)/1 Archivo,Inter,sans-serif; letter-spacing:-.02em; }
+.perde-ring b { position:relative; font:700 clamp(15px, 1.3vw, 20px)/1 var(--font-display); letter-spacing:-.02em; }
 
 .perde-top-pick { position:relative; display:flex; align-items:flex-end; min-height:clamp(440px, 58vh, 600px); border-radius:24px; overflow:hidden; isolation:isolate; background:#0b0a09; color:#F4F2EF; }
 .perde-top-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; animation:media-drift 26s ease-in-out infinite alternate; }
@@ -165,22 +165,22 @@
 .perde-trakt > header h2 { margin:0 0 4px !important; font-size:20px !important; }
 .perde-trakt > header p { margin:0; color:var(--muted); line-height:1.5; }
 .perde-trakt > header b { color:var(--text); }
-.perde-trakt-logo { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%; background:#ED1C24; color:#fff; font:800 24px/1 Archivo,Inter,sans-serif; letter-spacing:-.05em; padding-bottom:3px; box-sizing:border-box; }
+.perde-trakt-logo { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%; background:#ED1C24; color:#fff; font:800 24px/1 var(--font-display); letter-spacing:-.05em; padding-bottom:3px; box-sizing:border-box; }
 .perde-trakt-setup { display:grid; gap:12px; }
 .perde-trakt-setup ol { margin:0; padding-left:20px; display:grid; gap:8px; color:var(--muted); line-height:1.5; }
 .perde-trakt-setup li b { color:var(--text); }
 .perde-trakt-setup a, .perde-trakt-device a { color:var(--text); font-weight:600; display:inline-flex; align-items:center; gap:3px; }
 .perde-trakt-setup form { display:flex; flex-wrap:wrap; gap:10px; }
-.perde-trakt-setup input { flex:1 1 240px; min-height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text); font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace; }
+.perde-trakt-setup input { flex:1 1 240px; min-height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text); font:500 13px/1 var(--font-sans); }
 .perde-trakt-setup small, .perde-trakt-device small { color:var(--muted); font-size:12.5px; }
 .perde-trakt-device { display:grid; justify-items:start; gap:10px; padding:18px; border-radius:16px; border:1px dashed color-mix(in srgb, #ED1C24 45%, transparent); }
 .perde-trakt-device p { margin:0; }
-.perde-trakt-device strong { font:700 clamp(34px, 5vw, 52px)/1 "IBM Plex Mono",monospace; letter-spacing:.14em; }
+.perde-trakt-device strong { font:700 clamp(34px, 5vw, 52px)/1 var(--font-sans); }
 .perde-trakt-message { margin:0; color:var(--muted); font-size:13.5px; line-height:1.5; }
 .perde-copy { all:unset; display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:7px; border:1px solid var(--border); cursor:pointer; font-size:12.5px; color:var(--text); }
 .perde-copy:hover { background:color-mix(in srgb, var(--text) 6%, transparent); }
 .perde-copy:focus-visible { outline:2px solid var(--focus-ring, #FFB02E); outline-offset:2px; }
-.perde-copy code { font:500 12.5px "IBM Plex Mono",monospace; }
+.perde-copy code { font:500 12.5px var(--font-sans); }
 
 .perde-trakt-drop { display:grid; justify-items:start; gap:12px; padding:18px; border-radius:16px; border:1.5px dashed var(--border); transition:border-color .2s, background .2s; }
 .perde-trakt-drop.over { border-color:#ED1C24; background:color-mix(in srgb, #ED1C24 8%, transparent); }

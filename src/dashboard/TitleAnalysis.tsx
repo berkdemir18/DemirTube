@@ -26,7 +26,7 @@ export function TitleAnalysis({ videos, feedback = [], rules }: { videos: VideoR
     : "Karşılaştırmalı sonuçlarda yalnızca en az iki farklı videoda geçen kelimeler kullanılır.";
 
   return <>
-    <PageHeading eyebrow="BAŞLIK PSİKOLOJİSİ" title="Başlık Analizi" copy={copy} />
+    <PageHeading title="Başlıklar" copy={copy} />
       <AnalysisGuide takeaway="İzlediğin videoların başlıklarında tekrar eden kelimeleri ve bu videoları ne kadar izlediğini karşılaştırır." definitions={[["İzlenen bölüm (%)","Kelimenin geçtiği videoların ortalama tamamlanma yüzdesi."],["Pişmanlık puanı (/100)","O videolardaki ortalama pişmanlık sinyali. Düşük değer daha az olumsuz sinyal demektir."],["Veri güveni","Kelime ne kadar çok farklı videoda görüldüyse çıkarım için o kadar çok örnek vardır."]]} hint="Bir kelimenin sık görünmesi, seni tıklamaya onun ikna ettiğini kanıtlamaz. Açmadığın tüm videolar burada karşılaştırılmaz." />
     {stats.length ? <>
       <div className="keyword-grid premium-grid">{groups.map(({ title, metric, items }) =>

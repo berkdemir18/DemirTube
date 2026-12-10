@@ -10,18 +10,11 @@ import {
 } from "recharts";
 import type { WatchSession } from "../shared/types";
 import { formatDuration, round } from "../shared/utils";
-import { chartAxis, chartGrid, chartSeries } from "./chart-theme";
+import { chartAxis, chartCursor, chartGrid, chartMuted, chartSeries, chartTooltipStyle } from "./chart-theme";
 
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const tooltipStyle: CSSProperties = {
-  background: "var(--surface-2)",
-  border: "1px solid var(--border)",
-  borderRadius: 10,
-  color: "var(--text)",
-  fontSize: 12,
-  boxShadow: "0 12px 30px rgba(0,0,0,.35)",
-};
+const tooltipStyle: CSSProperties = chartTooltipStyle;
 
 // Recharts satır rengini serinin dolgusundan alır; dolgu gradyan (url(#…))
 // olunca metin koyu kalıp koyu zeminde okunmuyordu. Renk sabitlenir.
@@ -107,11 +100,11 @@ export function ActivityTrend({ sessions }: { sessions: WatchSession[] }) {
           <CartesianGrid strokeDasharray="3 6" vertical={false} stroke={chartGrid} />
           <XAxis dataKey="label" tick={{ fill: chartAxis, fontSize: 11 }} tickLine={false} axisLine={false} interval={4} />
           <YAxis tick={{ fill: chartAxis, fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(value) => `${value} dk`} />
-          <Tooltip {...tooltipProps} cursor={{ fill: "rgba(255,255,255,.04)" }} formatter={(value, name) => [formatDuration(Number(value) * 60), name]} />
+          <Tooltip {...tooltipProps} cursor={chartCursor} formatter={(value, name) => [formatDuration(Number(value) * 60), name]} />
           <Bar dataKey="minutes" name="O gün izleme" radius={[5, 5, 1, 1]} animationDuration={1100}>
-            {data.map((row) => <Cell key={row.key} fill={row.key === best.key ? chartSeries[1] : "url(#trend-bar)"} />)}
+            {data.map((row) => <Cell key={row.key} fill={row.key === best.key ? chartSeries[0] : chartSeries[2]} />)}
           </Bar>
-          <Line type="monotone" dataKey="average" name="7 gün ortalaması" stroke="#F4C27A" strokeWidth={2.5} dot={false} animationDuration={1600} />
+          <Line type="monotone" dataKey="average" name="7 gün ortalaması" stroke={chartMuted} strokeWidth={2.5} dot={false} animationDuration={1600} />
         </ComposedChart>
       </ResponsiveContainer>
     </>
@@ -144,9 +137,9 @@ export function HourClock({ sessions }: { sessions: WatchSession[] }) {
         <CartesianGrid strokeDasharray="3 6" vertical={false} stroke={chartGrid} />
         <XAxis dataKey="label" tick={{ fill: chartAxis, fontSize: 10 }} tickLine={false} axisLine={false} interval={2} />
         <YAxis tick={{ fill: chartAxis, fontSize: 10 }} tickLine={false} axisLine={false} tickFormatter={(value) => `${value} dk`} />
-        <Tooltip {...tooltipProps} cursor={{ fill: "rgba(255,255,255,.04)" }} labelFormatter={(label) => `${label}:00 – ${label}:59`} formatter={(value) => [formatDuration(Number(value) * 60), "Aktif izleme"]} />
+        <Tooltip {...tooltipProps} cursor={chartCursor} labelFormatter={(label) => `${label}:00 – ${label}:59`} formatter={(value) => [formatDuration(Number(value) * 60), "Aktif izleme"]} />
         <Bar dataKey="minutes" radius={[6, 6, 2, 2]} animationDuration={1100}>
-          {data.map((row) => <Cell key={row.label} fill={row.minutes === peak && peak > 0 ? chartSeries[0] : "url(#hour-bar)"} />)}
+          {data.map((row) => <Cell key={row.label} fill={row.minutes === peak && peak > 0 ? chartSeries[0] : chartSeries[0]} />)}
         </Bar>
       </BarChart>
     </ResponsiveContainer>

@@ -203,7 +203,7 @@ export function Dashboard() {
           {DEMIR_ENABLED ? <DemirSidebarBuddy firstLine={demirTodayLine} /> : null}
           <span><BarChart3 size={18} /></span>
           <p>
-            <strong>Yerel-first çalışır</strong>
+            <strong>Veriler bu cihazda</strong>
             <small>Bulut yalnızca sen açarsan kullanılır.</small>
           </p>
         </div>
@@ -211,7 +211,7 @@ export function Dashboard() {
 
       <main className="app-main" tabIndex={-1}>
         <header className="topbar">
-          <div className="topbar-context"><small>{activeSection.label.toLocaleUpperCase("tr-TR")}</small><strong>{activePageLabel}</strong></div>
+          <div className="topbar-context"><small>{activeSection.label}</small><strong>{activePageLabel}</strong></div>
           {periodPages.has(page) ? (
             <>
               <div className="period-selector" aria-label="Analiz dönemi">

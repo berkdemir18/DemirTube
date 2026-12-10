@@ -1,6 +1,7 @@
 import { isExtensionContextInvalidated, sendMessage } from "../shared/messages";
 import { formatDuration } from "../shared/utils";
 import { BRAND_MARK_DATA_URI } from "../shared/brand-assets";
+import { pageTokens } from "./ui-tokens";
 
 type ChannelStats = {
   videoCount: number;
@@ -18,6 +19,8 @@ type ChannelStats = {
 let timer = 0;
 let lastKey = "";
 let selectedDays: 30 | 90 | undefined = 90;
+/** Her yerleştirme denemesi bir numara alır; veri gelene kadar yenisi başladıysa eskisi vazgeçer. */
+let mountSeq = 0;
 let headerVisibilityObserver: IntersectionObserver | undefined;
 let headerVisibilityTarget: HTMLElement | undefined;
 let headerScrollHandler: (() => void) | undefined;
@@ -119,11 +122,18 @@ function channelInsight(stats: ChannelStats) {
   };
 }
 
-async function mountChannelBadge() {
+/** Sayfadaki bütün kanal karnelerini kaldırır (eski betik kopyasından kalanlar dahil). */
+function removeAllChannelBadges() {
+  document.querySelectorAll("#demirtube-channel-badge").forEach((element) => element.remove());
+}
+
+/** Testler için dışa açık; sayfada refreshChannelBadge üzerinden çağrılır. */
+export async function mountChannelBadge() {
+  const seq = ++mountSeq;
   const existing = document.querySelector("#demirtube-channel-badge");
   if (!isChannelRoute()) {
     disconnectChannelVisibility();
-    existing?.remove();
+    removeAllChannelBadges();
     lastKey = "";
     return;
   }
@@ -147,10 +157,14 @@ async function mountChannelBadge() {
     return null;
   });
   if (!stats) return;
-  if (key === lastKey && existing) return;
+  // Veri beklenirken başka bir yerleştirme başladıysa (YouTube gezinme olayı,
+  // 30/90 gün düğmesi) bu sonuç bayattır. Eskiden iki çağrı da yanıttan önce
+  // "karne yok" görüp ikisi de ekliyordu: sayfada iki karne çıkıyordu.
+  if (seq !== mountSeq) return;
+  if (key === lastKey && document.querySelector("#demirtube-channel-badge")) return;
   lastKey = key;
   disconnectChannelVisibility();
-  existing?.remove();
+  removeAllChannelBadges();
   injectChannelBadgeStyles();
 
   const strip = document.createElement("section");
@@ -200,7 +214,7 @@ async function mountChannelBadge() {
   memoryIcon.setAttribute("aria-hidden", "true");
   const memoryCopy = document.createElement("div");
   const memoryLabel = document.createElement("span");
-  memoryLabel.textContent = "KİŞİSEL OKUMA";
+  memoryLabel.textContent = "Senin için";
   const memoryTitle = document.createElement("strong");
   memoryTitle.textContent = insight.title;
   const narrative = stats.videoCount < 3
@@ -309,54 +323,54 @@ function injectChannelBadgeStyles() {
   if (document.querySelector("#demirtube-channel-badge-styles")) return;
   const style = document.createElement("style");
   style.id = "demirtube-channel-badge-styles";
-  style.textContent = `
+  style.textContent = `${pageTokens}
     #demirtube-channel-badge {
       width:min(1040px,calc(100% - 24px)); margin-top:14px; overflow:hidden;
-      border:1px solid rgba(174,170,166,.24); border-radius:18px;
-      background:linear-gradient(135deg,#161514 0%,#1a1917 58%,#1e1d1c 100%); color:#f5f4f3;
+      border:1px solid var(--dt-border); border-radius:18px;
+      background:linear-gradient(135deg,var(--dt-bg) 0%,var(--dt-surface) 58%,var(--dt-surface) 100%); color:var(--dt-text);
       box-shadow:0 16px 40px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.025);
-      font:500 13px/1.45 Inter,Roboto,Arial,sans-serif; box-sizing:border-box; position:relative; z-index:10;
+      font:500 13px/1.45 var(--dt-font); box-sizing:border-box; position:relative; z-index:10;
       max-height:440px; opacity:1; transform:translateY(0);
       transition:max-height .22s ease,margin-top .22s ease,opacity .16s ease,transform .22s ease,border-width .22s ease;
     }
-    #demirtube-channel-badge::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:#C0522F; z-index:2; }
+    #demirtube-channel-badge::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--dt-tint); z-index:2; }
     #demirtube-channel-badge.dt-channel-hidden { max-height:0; margin-top:0; border-width:0; opacity:0; transform:translateY(-8px); pointer-events:none; }
     #demirtube-channel-badge * { box-sizing:border-box; }
-    #demirtube-channel-badge header { min-height:66px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:13px 18px; border-bottom:1px solid rgba(169,166,163,.13); }
+    #demirtube-channel-badge header { min-height:66px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:13px 18px; border-bottom:1px solid var(--dt-border); }
     #demirtube-channel-badge .dt-channel-identity { display:flex; align-items:center; gap:11px; min-width:0; }
-    #demirtube-channel-badge .dt-channel-brand { flex:0 0 38px; height:38px; border-radius:10px; background:url("${BRAND_MARK_DATA_URI}") center/contain no-repeat; box-shadow:0 9px 22px rgba(192,82,47,.22); }
-    #demirtube-channel-badge header strong { display:block; color:#fff; font-size:17px; font-weight:850; letter-spacing:-.02em; }
-    #demirtube-channel-badge header small { display:block; margin-top:2px; color:#a6a3a0; font-size:12px; }
-    #demirtube-channel-badge .dt-channel-range { display:flex; align-items:center; gap:4px; padding:3px; border:1px solid rgba(169,166,163,.16); border-radius:999px; background:#171614; }
-    #demirtube-channel-badge .dt-channel-range button { min-height:30px; padding:0 11px; border:0; border-radius:999px; background:transparent; color:#a6a3a0; cursor:pointer; font:750 12px Inter,Roboto,sans-serif; }
-    #demirtube-channel-badge .dt-channel-range button:hover { color:#f5f5f4; }
-    #demirtube-channel-badge .dt-channel-range button[aria-pressed="true"] { background:linear-gradient(120deg,rgba(192,82,47,.16),rgba(217,150,60,.12)); color:#FFB02E; box-shadow:inset 0 0 0 1px rgba(192,82,47,.18); }
-    #demirtube-channel-badge .dt-channel-range button:focus-visible { outline:2px solid #D9963C; outline-offset:1px; }
-    #demirtube-channel-badge .dt-channel-memory { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid rgba(169,166,163,.12); background:rgba(13,12,11,.22); }
-    #demirtube-channel-badge .dt-channel-memory-icon { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:rgba(188,185,181,.13); color:#d7d5d2; font-size:14px; font-weight:900; }
-    #demirtube-channel-badge .dt-channel-memory-positive .dt-channel-memory-icon { background:rgba(52,211,153,.12); color:#7FE07A; }
-    #demirtube-channel-badge .dt-channel-memory-caution .dt-channel-memory-icon { background:rgba(246,189,104,.12); color:#f6bd68; }
-    #demirtube-channel-badge .dt-channel-memory > div > span { display:block; color:#bbb7b3; font-size:8px; font-weight:900; letter-spacing:.13em; }
-    #demirtube-channel-badge .dt-channel-memory > div > strong { display:block; margin-top:2px; color:#f8f8f7; font-size:14px; font-weight:800; }
-    #demirtube-channel-badge .dt-channel-memory p { margin:3px 0 0; color:#b2afac; font-size:11px; line-height:1.45; }
-    #demirtube-channel-badge .dt-channel-sample { padding:5px 9px; border:1px solid rgba(169,166,163,.16); border-radius:999px; background:rgba(255,255,255,.03); color:#bbb9b6; font-size:10px; font-weight:800; white-space:nowrap; }
+    #demirtube-channel-badge .dt-channel-brand { flex:0 0 38px; height:38px; border-radius:10px; background:url("${BRAND_MARK_DATA_URI}") center/contain no-repeat; box-shadow:0 9px 22px color-mix(in srgb,var(--dt-tint-text) 22%,transparent); }
+    #demirtube-channel-badge header strong { display:block; color:var(--dt-text); font-size:17px; font-weight: 600; letter-spacing:-.02em; }
+    #demirtube-channel-badge header small { display:block; margin-top:2px; color:var(--dt-text); font-size:12px; }
+    #demirtube-channel-badge .dt-channel-range { display:flex; align-items:center; gap:4px; padding:3px; border:1px solid var(--dt-border); border-radius:999px; background:var(--dt-bg); }
+    #demirtube-channel-badge .dt-channel-range button { min-height:30px; padding:0 11px; border:0; border-radius:999px; background:transparent; color:var(--dt-text); cursor:pointer; font: 600 12px var(--dt-font); }
+    #demirtube-channel-badge .dt-channel-range button:hover { color:var(--dt-text); }
+    #demirtube-channel-badge .dt-channel-range button[aria-pressed="true"] { background:var(--dt-tint-soft); color:var(--dt-tint-text); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dt-tint-text) 18%,transparent); }
+    #demirtube-channel-badge .dt-channel-range button:focus-visible { outline:2px solid var(--dt-tint); outline-offset:1px; }
+    #demirtube-channel-badge .dt-channel-memory { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--dt-border); background:var(--dt-fill); }
+    #demirtube-channel-badge .dt-channel-memory-icon { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:var(--dt-fill); color:var(--dt-text); font-size:14px; font-weight: 700; }
+    #demirtube-channel-badge .dt-channel-memory-positive .dt-channel-memory-icon { background:color-mix(in srgb,var(--dt-positive) 12%,transparent); color:var(--dt-positive); }
+    #demirtube-channel-badge .dt-channel-memory-caution .dt-channel-memory-icon { background:color-mix(in srgb,var(--dt-tint) 13%,transparent); color:var(--dt-tint-text); }
+    #demirtube-channel-badge .dt-channel-memory > div > span { display:block; color:var(--dt-text); font-size: 11px; font-weight: 700; }
+    #demirtube-channel-badge .dt-channel-memory > div > strong { display:block; margin-top:2px; color:var(--dt-text); font-size:14px; font-weight: 600; }
+    #demirtube-channel-badge .dt-channel-memory p { margin:3px 0 0; color:var(--dt-text); font-size:11px; line-height:1.45; }
+    #demirtube-channel-badge .dt-channel-sample { padding:5px 9px; border:1px solid var(--dt-border); border-radius:999px; background:var(--dt-fill); color:var(--dt-text); font-size: 11px; font-weight: 600; white-space:nowrap; }
     #demirtube-channel-badge .dt-channel-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
-    #demirtube-channel-badge .dt-channel-metric { min-width:0; padding:14px 18px 13px; border-left:1px solid rgba(169,166,163,.12); }
+    #demirtube-channel-badge .dt-channel-metric { min-width:0; padding:14px 18px 13px; border-left:1px solid var(--dt-border); }
     #demirtube-channel-badge .dt-channel-metric:first-child { border-left:0; }
-    #demirtube-channel-badge .dt-channel-metric > span:first-child { display:block; color:#a8a6a3; font-size:10px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; }
-    #demirtube-channel-badge .dt-channel-metric strong { display:block; margin:4px 0 2px; color:#fcfcfb; font-size:21px; font-weight:880; letter-spacing:-.04em; }
-    #demirtube-channel-badge .dt-channel-metric small { display:block; overflow:hidden; color:#a6a3a0; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
-    #demirtube-channel-badge .dt-channel-progress { display:block; height:3px; margin-top:9px; overflow:hidden; border-radius:999px; background:rgba(169,166,163,.12); }
-    #demirtube-channel-badge .dt-channel-progress i { display:block; height:100%; border-radius:inherit; background:#C0522F; }
+    #demirtube-channel-badge .dt-channel-metric > span:first-child { display:block; color:var(--dt-text); font-size: 11px; font-weight: 600; letter-spacing:.03em; }
+    #demirtube-channel-badge .dt-channel-metric strong { display:block; margin:4px 0 2px; color:var(--dt-text); font-size:21px; font-weight:880; letter-spacing:-.04em; }
+    #demirtube-channel-badge .dt-channel-metric small { display:block; overflow:hidden; color:var(--dt-text); font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+    #demirtube-channel-badge .dt-channel-progress { display:block; height:3px; margin-top:9px; overflow:hidden; border-radius:999px; background:var(--dt-fill); }
+    #demirtube-channel-badge .dt-channel-progress i { display:block; height:100%; border-radius:inherit; background:var(--dt-tint); }
     #demirtube-channel-badge .dt-channel-evidence { display:flex; align-items:center; gap:7px; flex-wrap:wrap; padding:0 18px 12px; }
-    #demirtube-channel-badge .dt-channel-evidence > span { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border:1px solid rgba(169,166,163,.13); border-radius:999px; background:rgba(255,255,255,.025); color:#a8a5a1; font-size:10px; font-weight:700; }
-    #demirtube-channel-badge .dt-channel-evidence i { color:#FFB02E; font-style:normal; }
-    #demirtube-channel-badge footer { display:flex; justify-content:space-between; gap:16px; padding:9px 18px; border-top:1px solid rgba(169,166,163,.12); color:#96938f; font-size:11px; }
-    #demirtube-channel-badge footer span:first-child { color:#c4c2bf; }
+    #demirtube-channel-badge .dt-channel-evidence > span { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border:1px solid var(--dt-border); border-radius:999px; background:var(--dt-fill); color:var(--dt-text); font-size: 11px; font-weight:700; }
+    #demirtube-channel-badge .dt-channel-evidence i { color:var(--dt-tint-text); font-style:normal; }
+    #demirtube-channel-badge footer { display:flex; justify-content:space-between; gap:16px; padding:9px 18px; border-top:1px solid var(--dt-border); color:var(--dt-text); font-size:11px; }
+    #demirtube-channel-badge footer span:first-child { color:var(--dt-text); }
     @media(max-width:900px) {
       #demirtube-channel-badge .dt-channel-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      #demirtube-channel-badge .dt-channel-metric:nth-child(3) { border-left:0; border-top:1px solid rgba(169,166,163,.13); }
-      #demirtube-channel-badge .dt-channel-metric:nth-child(4) { border-top:1px solid rgba(169,166,163,.13); }
+      #demirtube-channel-badge .dt-channel-metric:nth-child(3) { border-left:0; border-top:1px solid var(--dt-border); }
+      #demirtube-channel-badge .dt-channel-metric:nth-child(4) { border-top:1px solid var(--dt-border); }
     }
     @media(max-width:620px) {
       #demirtube-channel-badge header { align-items:flex-start; flex-direction:column; gap:8px; }
@@ -364,6 +378,42 @@ function injectChannelBadgeStyles() {
       #demirtube-channel-badge .dt-channel-sample { grid-column:2; justify-self:start; }
       #demirtube-channel-badge footer { flex-direction:column; gap:3px; }
     }
-  `;
+  
+    /* === Apple dili v2 (2026-12-11) =====================================
+       Kart değil, sayfadaki gruplu bir bölüm: sol şerit, iç kutu ve çipler
+       yok. Bölümleri ince çizgi ayırıyor; dönem seçimi segment kontrolü;
+       ek sinyaller noktayla ayrılmış tek satır metin. */
+    #demirtube-channel-badge { border:0 !important; border-radius:14px !important; background:var(--dt-surface) !important; box-shadow:var(--dt-shadow) !important; }
+    #demirtube-channel-badge::before { display:none !important; }
+    #demirtube-channel-badge header { min-height:0; padding:16px 20px 12px; border-bottom:0; }
+    #demirtube-channel-badge .dt-channel-brand { flex-basis:30px; height:30px; border-radius:8px; box-shadow:none; }
+    #demirtube-channel-badge header strong { font-size:17px; font-weight:600; }
+    #demirtube-channel-badge header small { color:var(--dt-muted); font-size:12px; }
+    #demirtube-channel-badge .dt-channel-range { gap:2px; padding:2px; border:0; border-radius:9px; background:var(--dt-fill); }
+    #demirtube-channel-badge .dt-channel-range button { min-height:26px; padding:0 12px; border-radius:7px; font:500 12px var(--dt-font); }
+    #demirtube-channel-badge .dt-channel-range button[aria-pressed="true"] { background:var(--dt-segment); color:var(--dt-text); box-shadow:0 1px 3px rgba(0,0,0,.12); font-weight:600; }
+    #demirtube-channel-badge .dt-channel-memory { margin:0 20px; padding:12px 0; border-top:1px solid var(--dt-border); border-bottom:0; background:transparent; }
+    #demirtube-channel-badge .dt-channel-memory-icon { display:none; }
+    #demirtube-channel-badge .dt-channel-memory { grid-template-columns:minmax(0,1fr) auto; }
+    #demirtube-channel-badge .dt-channel-memory > div > span { color:var(--dt-muted); font-size:11px; font-weight:500; }
+    #demirtube-channel-badge .dt-channel-memory > div > strong { font-size:15px; }
+    #demirtube-channel-badge .dt-channel-memory-caution > div > strong { color:var(--dt-tint-text); }
+    #demirtube-channel-badge .dt-channel-memory-positive > div > strong { color:var(--dt-positive); }
+    #demirtube-channel-badge .dt-channel-memory p { color:var(--dt-muted); font-size:12px; }
+    #demirtube-channel-badge .dt-channel-sample { border:0; background:var(--dt-fill); color:var(--dt-text); font-weight:500; }
+    #demirtube-channel-badge .dt-channel-grid { margin:0 20px; border-top:1px solid var(--dt-border); }
+    #demirtube-channel-badge .dt-channel-metric { padding:14px 16px 14px 0; border-left:0 !important; border-top:0 !important; }
+    #demirtube-channel-badge .dt-channel-metric > span:first-child { color:var(--dt-muted); font-weight:500; letter-spacing:0; }
+    #demirtube-channel-badge .dt-channel-metric strong { font-size:22px; font-weight:600; letter-spacing:-.03em; }
+    #demirtube-channel-badge .dt-channel-metric small { color:var(--dt-muted); }
+    #demirtube-channel-badge .dt-channel-evidence { gap:0; padding:0 20px 14px; }
+    #demirtube-channel-badge .dt-channel-evidence > span { padding:0; border:0; border-radius:0; background:transparent; color:var(--dt-muted); font-size:12px; font-weight:400; }
+    #demirtube-channel-badge .dt-channel-evidence > span + span::before { content:"·"; margin:0 8px; }
+    #demirtube-channel-badge .dt-channel-evidence i { display:none; }
+    #demirtube-channel-badge footer { margin:0 20px; padding:10px 0 14px; color:var(--dt-muted); }
+    #demirtube-channel-badge footer span:first-child { color:var(--dt-muted); }
+    #demirtube-channel-badge { background:var(--dt-page) !important; box-shadow:none !important; border:1px solid var(--dt-border) !important; }
+    #demirtube-channel-badge .dt-channel-range button[aria-pressed="true"] { background:var(--dt-tint-soft); color:var(--dt-tint-text); box-shadow:none; }
+`;
   document.documentElement.append(style);
 }

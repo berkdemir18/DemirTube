@@ -28,7 +28,7 @@ export function Topics({
 
   return (
     <>
-      <PageHeading eyebrow="İÇERİK DNA’SI" title="Konular" copy="Tıklama sayısından çok, ne kadar süre kaldığını ölçer." />
+      <PageHeading title="Konular" copy="Tıklama sayısından çok, ne kadar süre kaldığını ölçer." />
       <AnalysisGuide takeaway="Aynı konudaki videoları birlikte değerlendirerek hangi konulara zaman ayırdığını gösterir." definitions={[["İzlenen bölüm","%60, videoların ortalama %60’ını izlediğin anlamına gelir. Aynı bölümü tekrar izlemek oranı artırmaz."],["İlgi puanı","0–100 arasında davranıştan hesaplanan bir tahmin. Konuyu sevdiğinin kesin kanıtı değildir."],["Erken ayrılma","Kısa izleyip çıktığın videoların oranı. Cevabı bulup çıkmış da olabilirsin."]]} hint="Bir konuya tıklayarak bu sonuca hangi videoların katkıda bulunduğunu görebilirsin. Bir video birden fazla konuda sayılabilir." />
       <DataMaturity count={videos.length} />
 
@@ -111,7 +111,6 @@ function TopicDetail({ topic, videos, onBack }: { topic: string; videos: VideoRe
     <>
       <button className="button" type="button" onClick={onBack}><ArrowLeft size={15} />Konulara dön</button>
       <PageHeading
-        eyebrow="KONU ODAĞI"
         title={topic}
         copy={row
           ? `${row.videoCount} video · ${formatDuration(row.watchSeconds)} · ortalama tamamlama %${row.averageCompletion}`

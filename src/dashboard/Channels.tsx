@@ -28,7 +28,7 @@ export function Channels({
   if (selected && !records.has(selected)) {
     return (
       <>
-        <PageHeading eyebrow="KANAL UYUMU" title={selected} copy="Bu kanalın seçili dönemde kaydı yok." />
+        <PageHeading title={selected} copy="Bu kanalın seçili dönemde kaydı yok." />
         <Empty>Seçili dönemde bu kanaldan izleme yok. Dönemi genişlet veya listeye dön.</Empty>
         <button className="button" type="button" onClick={() => onSelect(undefined)}><ArrowLeft size={15} />Kanallara dön</button>
       </>
@@ -41,7 +41,7 @@ export function Channels({
 
   return (
     <>
-      <PageHeading eyebrow="KANAL UYUMU" title="Kanallar" copy="Bir kanala tıklayarak seçili gün, hafta, ay veya tüm zamanlardaki ayrıntılı istatistiklerini aç." />
+      <PageHeading title="Kanallar" copy="Bir kanala tıklayarak seçili gün, hafta, ay veya tüm zamanlardaki ayrıntılı istatistiklerini aç." />
       {rows.length ? (
         <section className="channel-gallery premium-grid">
           {rows.map((row) => {
@@ -53,7 +53,7 @@ export function Channels({
                 <div className="channel-card-top">
                   <div className="channel-avatar">{avatar ? <img src={avatar} alt="" referrerPolicy="no-referrer" /> : <span>{row.channelName.slice(0, 1).toLocaleUpperCase("tr-TR")}</span>}</div>
                   <div>
-                    <small>KANAL PROFİLİ</small>
+                    <small>Kanal profili</small>
                     <h2>{row.channelName}</h2>
                     <p><span className="num">{row.videoCount}</span> video · <span className="num">{formatDuration(row.watchSeconds)}</span></p>
                   </div>
@@ -99,8 +99,8 @@ function ChannelDetail({ name, videos, sessions, onBack }: { name: string; video
   return (
     <>
       <button className="button channel-back" type="button" onClick={onBack}><ArrowLeft size={15}/> Tüm kanallar</button>
-      <PageHeading eyebrow="KANAL DETAYI" title={name} copy={`${channelSessions.length} oturum · ${row ? `%${row.averageCompletion} ortalama tamamlama` : "Bu dönemde veri yok"}`} />
-      <section className={`surface channel-decision ${decision.tone}`}><Lightbulb size={21}/><div><small>DEMIRTUBE KANAL KARARI</small><strong>{decision.label}</strong><p>{decision.detail}</p></div></section>
+      <PageHeading title={name} copy={`${channelSessions.length} oturum · ${row ? `%${row.averageCompletion} ortalama tamamlama` : "Bu dönemde veri yok"}`} />
+      <section className={`surface channel-decision ${decision.tone}`}><Lightbulb size={21}/><div><small>Bu kanal için kararım</small><strong>{decision.label}</strong><p>{decision.detail}</p></div></section>
       <section className="channel-detail-metrics">{metrics.map(([Icon, label, value]) => <article className="surface" key={label}><Icon size={18}/><small>{label}</small><strong>{value}</strong></article>)}</section>
       <div className="channel-detail-grid">
         <section className="surface chart-block">

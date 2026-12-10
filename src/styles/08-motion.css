@@ -27,8 +27,7 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .knowledge-map { grid-column:1/-1 }
 .kg { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:18px; align-items:stretch }
 .kg-canvas { position:relative; min-width:0; border-radius:14px; background:
-  radial-gradient(ellipse at 50% 50%, color-mix(in srgb,var(--accent) 7%,transparent), transparent 65%),
-  repeating-radial-gradient(circle at 50% 50%, transparent 0 38px, color-mix(in srgb,var(--text) 3%,transparent) 38px 39px) }
+  transparent }
 .kg-canvas svg { display:block; width:100%; height:auto; overflow:visible }
 .kg-orbit { fill:none; stroke:var(--border); stroke-dasharray:2 6 }
 .kg-pulse { transform-box:fill-box; transform-origin:center; animation:dt-breathe 6s ease-in-out infinite }
@@ -52,7 +51,7 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .kg-node text { text-anchor:middle; pointer-events:none; user-select:none }
 .kg-label { fill:#fff; font-size:12px; font-weight:650; paint-order:stroke; stroke:rgba(0,0,0,.35); stroke-width:3px }
 .kg-label.outside { fill:var(--text); stroke:var(--bg, #0e0d0c); font-size:11px }
-.kg-count { fill:rgba(255,255,255,.85); font:500 11px "IBM Plex Mono", ui-monospace, monospace }
+.kg-count { fill:rgba(255,255,255,.85); font:500 11px var(--font-sans) }
 .kg-node.dim { opacity:.22; transition:opacity .25s }
 .kg-node { transition:opacity .25s }
 
@@ -67,21 +66,21 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .kg-detail, .kg-rank { padding:14px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2) }
 .kg-detail { animation:dt-rise .35s ease both; position:relative; overflow:hidden }
 .kg-detail::before { content:""; position:absolute; inset:0 0 auto; height:2px;
-  background:linear-gradient(90deg,transparent,var(--accent),transparent); background-size:200% 100%; animation:dt-shine 3s linear infinite }
-.kg-side small { color:var(--muted); font-size:10px; letter-spacing:.08em }
+  background:var(--accent); background-size:200% 100% }
+.kg-side small { color:var(--muted); font-size:11px }
 .kg-detail h3 { margin:4px 0 10px; font-size:20px }
 .kg-detail-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px }
 .kg-detail-stats div { display:grid; padding:8px; border-radius:8px; background:color-mix(in srgb,var(--accent) 9%,transparent) }
 .kg-detail-stats b { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.kg-detail-stats span { color:var(--muted); font-size:10px }
+.kg-detail-stats span { color:var(--muted); font-size:11px }
 .kg-detail ul { display:grid; gap:6px; margin:0; padding:0; list-style:none }
 .kg-detail li { display:grid; grid-template-columns:88px 1fr 26px; gap:8px; align-items:center; font-size:12px }
 .kg-detail li button { all:unset; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .kg-detail li button:hover { color:var(--accent-text) }
 .kg-detail li span, .kg-rank em { height:5px; border-radius:3px; background:var(--border); overflow:hidden }
-.kg-detail li i, .kg-rank em i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--accent),#F4C27A);
+.kg-detail li i, .kg-rank em i { display:block; height:100%; border-radius:inherit; background:var(--accent);
   transform-origin:left; animation:dt-grow .7s cubic-bezier(.2,.8,.2,1) both }
-.kg-detail li b, .kg-rank b { text-align:right; color:var(--muted); font:500 11px "IBM Plex Mono", ui-monospace, monospace }
+.kg-detail li b, .kg-rank b { text-align:right; color:var(--muted); font:500 11px var(--font-sans) }
 .kg-detail p { margin:0; color:var(--muted); font-size:12px }
 .kg-rank { display:grid; gap:4px }
 .kg-rank button { all:unset; display:grid; grid-template-columns:84px 1fr 34px; gap:8px; align-items:center; padding:5px 6px; border-radius:7px;
@@ -93,7 +92,7 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .stats-metric { position:relative; overflow:hidden; animation:dt-rise .5s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 60ms);
   transition:transform .25s, border-color .25s, box-shadow .25s }
 .stats-metric::after { content:""; position:absolute; inset:auto -30% -60% auto; width:120px; height:120px; border-radius:50%;
-  background:radial-gradient(circle,var(--accent-soft),transparent 70%); transition:transform .4s }
+  background:transparent; transition:transform .4s }
 .stats-metric:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--accent) 45%,var(--border)) }
 .stats-metric:hover::after { transform:scale(1.6) }
 .stats-metric strong { font-variant-numeric:tabular-nums }
@@ -101,7 +100,7 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .stats-trend { padding:22px; margin-bottom:16px }
 .trend-chips { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 12px }
 .trend-chips span { display:grid; padding:8px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2) }
-.trend-chips small { color:var(--muted); font-size:10px }
+.trend-chips small { color:var(--muted); font-size:11px }
 .trend-chips b { font-size:14px; font-variant-numeric:tabular-nums }
 .trend-chips .up b { color:var(--moss) }
 .trend-chips .down b { color:var(--alarm-text) }
@@ -117,7 +116,7 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .chart-legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 0 10px; color:var(--muted); font-size:12px }
 .chart-legend span { display:inline-flex; align-items:center; gap:7px }
 .chart-legend i { display:inline-block }
-.lg-bar { width:10px; height:14px; border-radius:3px 3px 1px 1px; background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 40%,transparent)) }
+.lg-bar { width:10px; height:14px; border-radius:3px 3px 1px 1px; background:var(--accent) }
 .lg-line { width:20px; height:3px; border-radius:2px; background:#F4C27A }
 .lg-zero { width:14px; height:2px; background:var(--border) }
 
@@ -126,7 +125,7 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .week-heatmap { display:grid; gap:5px; overflow-x:auto; padding-bottom:4px }
 .wh-row { display:grid; grid-template-columns:92px repeat(6,minmax(64px,1fr)) minmax(120px,1.3fr); gap:5px; align-items:center; min-width:640px }
 .wh-row > span { color:var(--text); font-size:12px; font-weight:500 }
-.wh-head small { display:grid; gap:1px; color:var(--muted); font-size:10px; text-align:center }
+.wh-head small { display:grid; gap:1px; color:var(--muted); font-size:11px; text-align:center }
 .wh-head small b { color:var(--text); font-size:11px; font-weight:600 }
 .wh-row > i { display:grid; place-items:center; height:38px; border-radius:8px; font-style:normal; font-size:11px; font-variant-numeric:tabular-nums;
   color:color-mix(in srgb,var(--text) 80%,transparent);
@@ -139,7 +138,7 @@ main .surface:nth-of-type(n+5) { animation-delay:.2s }
 .wh-row > em i { position:absolute; inset:0 auto 0 0; background:color-mix(in srgb,#F4C27A 22%,transparent); transform-origin:left; animation:dt-grow .8s cubic-bezier(.2,.8,.2,1) both }
 .wh-row > em b { position:relative; font-size:12px; font-variant-numeric:tabular-nums }
 .wh-scale { display:flex; align-items:center; justify-content:flex-end; gap:4px; margin-top:10px }
-.wh-scale small { color:var(--muted); font-size:10px }
+.wh-scale small { color:var(--muted); font-size:11px }
 .wh-scale i { width:16px; height:12px; border-radius:3px; background:color-mix(in srgb,var(--accent) calc(var(--level) * 100%),var(--surface-2)) }
 
 .stats-formats > .stats-formats-body { display:grid; grid-template-columns:240px minmax(0,1fr); gap:22px; align-items:center }

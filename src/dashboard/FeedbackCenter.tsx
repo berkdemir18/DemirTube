@@ -16,7 +16,7 @@ export function FeedbackCenter({ videos, feedback, onSave, onReset }: {
   const queue = useMemo(() => feedbackQueue(videos, feedback), [videos, feedback]);
   const completed = videos.filter((video) => feedback.some((item) => item.videoId === video.videoId));
   const items = showCompleted ? completed.map((video) => ({ video, reason: "Daha önce düzeltildi", priority: 0 })) : queue;
-  return <><PageHeading eyebrow="MODEL EĞİTİMİ" title="Geri Bildirim Merkezi" copy="DemirTube’un emin olmadığı kayıtları hızlıca düzelt; açık geri bildirimin davranış tahminlerinden önce gelir."/>
+  return <><PageHeading title="Geri bildirim" copy="DemirTube’un emin olmadığı kayıtları hızlıca düzelt; açık geri bildirimin davranış tahminlerinden önce gelir."/>
     <div className="feedback-toolbar premium-toolbar"><span>{queue.length} kayıt doğrulama bekliyor</span><button className="button" onClick={() => setShowCompleted((value) => !value)}>{showCompleted ? "Bekleyenleri göster" : "Düzeltilenleri göster"}</button></div>
     {items.length ? <div className="feedback-queue">{items.map(({ video, reason }) => <FeedbackCard key={video.videoId} video={video} reason={reason} current={feedback.find((item) => item.videoId === video.videoId)} onSave={onSave} onReset={onReset}/>)}</div> : <Empty><span><CheckCircle2/> Şimdilik doğrulama bekleyen kayıt yok.</span></Empty>}
   </>;

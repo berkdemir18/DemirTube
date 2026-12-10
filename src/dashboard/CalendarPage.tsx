@@ -14,7 +14,7 @@ export function CalendarPage({ videos, sessions }: { videos: VideoRecord[]; sess
   const detail = days.find((day) => day.date === selected);
   const maximum = Math.max(1, ...days.map((day) => day.watchSeconds));
   const videoMap = new Map(videos.map((video) => [video.videoId, video]));
-  return <><PageHeading eyebrow="AKTİVİTE TAKVİMİ" title="İzleme Takvimi" copy="Son 13 haftadaki günlük YouTube süreni ve konu dağılımını gösterir."/>
+  return <><PageHeading title="Takvim" copy="Son 13 haftadaki günlük YouTube süreni ve konu dağılımını gösterir."/>
     {flash ? (
       <p className="nostalgia-card"><History size={15} /> <span>📅 Geçen ay bugün ({flash.dateLabel}): <strong>{formatDuration(flash.watchSeconds)} · {flash.videoCount} video</strong>{flash.topTopic ? ` — en çok ${flash.topTopic}` : ""}</span></p>
     ) : null}

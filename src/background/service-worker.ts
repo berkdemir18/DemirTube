@@ -31,6 +31,7 @@ import { isAllowedCaptionUrl } from "../content/caption-tracks";
 import { dayKey, deriveBudgetState, endOfDayIso } from "../shared/budget";
 import { notificationIcon, updateDemirToolbar } from "../demir/toolbar";
 import { createDerivedCache, createResponseCache, invalidationScope } from "./response-cache";
+import { INJECTED_ELEMENT_SELECTORS } from "../shared/injected-elements";
 
 // ── Önbellekler ──────────────────────────────────────────────────────────────
 // Ayrıntı ve gerekçe: ./response-cache.ts. Kısaca: video başına yanıtlar 30 sn
@@ -113,13 +114,11 @@ async function recoverOpenYouTubeTabs() {
   await Promise.allSettled(tabs.map(async (tab) => {
     if (!tab.id) return;
     await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
-        func: () => {
-          document.querySelectorAll([
-            "#demirtube-panel-host", "#demirtube-player-hud", "#demirtube-shorts-dock",
-            "#demirtube-budget-guard", ".demirtube-feed-analysis", ".dt-feed-mini-summary",
-          ].join(",")).forEach((element) => element.remove());
-        },
+      target: { tabId: tab.id },
+      func: (selectors: string[]) => {
+        document.querySelectorAll(selectors.join(",")).forEach((element) => element.remove());
+      },
+      args: [INJECTED_ELEMENT_SELECTORS],
     });
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["assets/content.js"] });
   }));

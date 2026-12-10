@@ -76,7 +76,7 @@ function PulseCard({ pulse }: { pulse: DailyPulse }) {
       <div className={`popup-pulse-head ${DEMIR_ENABLED ? "has-demir" : ""}`}>
         {DEMIR_ENABLED ? <DemirAvatar {...popupMood(pulse.activeSeconds, pulse.budgetState)} /> : null}
         <div>
-          <small>BUGÜN</small>
+          <small>Bugün</small>
           <strong>{pulse.activeSeconds ? formatDuration(pulse.activeSeconds) : "Henüz izleme yok"}</strong>
         </div>
         {delta !== undefined && pulse.activeSeconds > 0 ? (
@@ -186,7 +186,7 @@ export function Popup() {
         <span><BrandMark size={34} /></span>
         <div>
           <strong><BrandName /></strong>
-          <small>Yerel-first izleme analizi · v{extensionVersion}</small>
+          <small>Veriler bu cihazda kalır · v{extensionVersion}</small>
         </div>
         <b className={`popup-status ${settings.trackingEnabled ? "active" : ""}`}>
           {settings.trackingEnabled ? "Aktif" : "Kapalı"}

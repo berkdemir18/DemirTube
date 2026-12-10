@@ -78,7 +78,7 @@ body {
 /* Dekoratif parıltı katmanları kaldırıldı; yerlerini yapı ve tipografi alır. */
 .ambient { display:none !important; }
 
-h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.popup strong { font-family:Archivo,Inter,ui-sans-serif,system-ui,sans-serif; }
+h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.popup strong { font-family:var(--font-display); }
 .brand-name { color:var(--text); font-weight:700; letter-spacing:-.025em; }
 .brand-name>span { color:var(--accent-text); }
 
@@ -123,7 +123,7 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 :root[data-theme=light] .sidebar .nav-secondary button.active { color:var(--text); }
 :root[data-theme=light] .sidebar .nav-primary-button.active { border-color:color-mix(in srgb,var(--accent) 34%,transparent)!important; }
 :root[data-theme=light] .topbar { border-color:var(--border); background:var(--side); }
-:root[data-theme=light] .page-heading h1 { background:none; color:var(--text); -webkit-text-fill-color:var(--text); }
+:root[data-theme=light] .page-heading h1 { background:none; color:var(--text); }
 :root[data-theme=light] .page-eyebrow { color:var(--accent-text); }
 :root[data-theme=light] .dashboard-pulse { border-color:var(--border); background:var(--surface); color:var(--text); }
 :root[data-theme=light] .dashboard-pulse :is(h2,strong) { color:var(--text); }
@@ -139,8 +139,8 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .popup header { gap:10px; margin-bottom:18px; }
 .popup header>div:nth-child(2) { min-width:0; }
 .popup header div strong { font-size:16px; }
-.popup header div small { color:var(--muted); font:400 11px/1.4 "IBM Plex Mono",monospace; }
-.popup-status { margin-left:auto; padding:3px 8px; border-radius:3px; background:var(--surface-2); color:var(--muted); font:500 11px/1.4 "IBM Plex Mono",ui-monospace,monospace!important; letter-spacing:.06em; text-transform:uppercase; }
+.popup header div small { color:var(--muted); font:400 11px/1.4 var(--font-sans); }
+.popup-status { margin-left:auto; padding:3px 8px; border-radius:3px; background:var(--surface-2); color:var(--muted); font:500 11px/1.4 var(--font-sans)!important; }
 .popup-status.active { background:color-mix(in srgb,var(--brand-emerald) 16%,transparent); color:var(--brand-emerald); }
 .popup section { border-radius:var(--radius-md,14px); border-color:var(--border); background:var(--surface); }
 .popup>.button { min-height:40px; border-radius:var(--radius-sm,8px); }
@@ -152,9 +152,9 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
   background:var(--surface);
 }
 .popup-pulse-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.popup-pulse-head small { display:block; color:var(--accent-text); font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.14em; }
-.popup-pulse-head strong { display:block; margin-top:5px; font:600 28px/1.05 Archivo,Inter,sans-serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-.popup-pulse-delta { display:inline-flex; align-items:center; gap:3px; padding:3px 0; font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace; color:var(--muted); }
+.popup-pulse-head small { display:block; color:var(--accent-text); font:500 11px/1.4 var(--font-sans); }
+.popup-pulse-head strong { display:block; margin-top:5px; font:600 28px/1.05 var(--font-display); letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.popup-pulse-delta { display:inline-flex; align-items:center; gap:3px; padding:3px 0; font:500 12px/1.4 var(--font-sans); color:var(--muted); }
 .popup-pulse-delta.up { background:transparent; color:var(--ember-text); }
 .popup-pulse-delta.down { background:transparent; color:var(--brand-emerald); }
 .popup-pulse-budget { margin-top:12px; }
@@ -165,13 +165,13 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .popup-pulse-budget small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
 .popup-pulse-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:13px; }
 .popup-pulse-metrics div { padding:7px 8px; border-radius:9px; background:var(--surface-2); text-align:center; }
-.popup-pulse-metrics strong { display:block; font:600 17px/1.2 Archivo,Inter,sans-serif; font-variant-numeric:tabular-nums; }
-.popup-pulse-metrics small { display:block; margin-top:1px; color:var(--muted); font-size:10px; }
+.popup-pulse-metrics strong { display:block; font:600 17px/1.2 var(--font-display); font-variant-numeric:tabular-nums; }
+.popup-pulse-metrics small { display:block; margin-top:1px; color:var(--muted); font-size:11px; }
 .popup-pulse-bars { display:grid; grid-template-columns:repeat(7,1fr); align-items:end; gap:5px; height:46px; margin-top:13px; }
 .popup-pulse-bars span { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:4px; }
 .popup-pulse-bars i { display:block; width:100%; border-radius:4px; background:color-mix(in srgb,var(--accent) 34%,transparent); }
 .popup-pulse-bars .today i { background:var(--accent); }
-.popup-pulse-bars em { color:var(--muted); font:500 8px/1 Inter,sans-serif; font-style:normal; }
+.popup-pulse-bars em { color:var(--muted); font:500 11px/1 Inter,sans-serif; font-style:normal; }
 .popup-pulse-bars .today em { color:var(--ember-text); }
 .popup-pulse-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
 .popup-pulse-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:999px; background:var(--surface-2); color:var(--muted); font:600 11px/1.5 Inter,sans-serif; }
@@ -182,8 +182,8 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 /* ── Komut paleti (Ctrl/Cmd+K) ───────────────────────────────────────────── */
 .palette-button { display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--muted); cursor:pointer; }
 .palette-button:hover { border-color:var(--brand-violet); color:var(--text); }
-.palette-button kbd { padding:1px 5px; border-radius:5px; background:rgba(231,230,227,.16); font:600 10px/1.6 Inter,sans-serif; }
-.palette-backdrop { position:fixed; inset:0; z-index:80; display:flex; justify-content:center; padding:12vh 16px 16px; background:rgba(9,9,9,.62); backdrop-filter:blur(6px); }
+.palette-button kbd { padding:1px 5px; border-radius:5px; background:rgba(231,230,227,.16); font:600 11px/1.6 Inter,sans-serif; }
+.palette-backdrop { position:fixed; inset:0; z-index:80; display:flex; justify-content:center; padding:12vh 16px 16px; background:rgba(9,9,9,.62); }
 .palette { display:flex; flex-direction:column; width:min(620px,100%); max-height:64vh; overflow:hidden; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:0 30px 80px rgba(9,9,9,.55); }
 .palette-input { padding:16px 18px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--text); font:500 16px/1.4 Inter,sans-serif; outline:none; }
 .palette-input::placeholder { color:var(--muted); }
@@ -195,7 +195,7 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .palette-results button small { flex:none; max-width:34%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:11px; }
 .palette-empty { margin:0; padding:22px; color:var(--muted); font-size:13px; text-align:center; }
 .palette-footer { display:flex; gap:14px; padding:9px 16px; border-top:1px solid var(--border); color:var(--muted); font-size:11px; }
-.palette-footer kbd { margin-right:3px; padding:1px 5px; border-radius:5px; background:rgba(231,230,227,.16); font:600 10px/1.6 Inter,sans-serif; }
+.palette-footer kbd { margin-right:3px; padding:1px 5px; border-radius:5px; background:rgba(231,230,227,.16); font:600 11px/1.6 Inter,sans-serif; }
 /* Dar ekranda Ctrl+K zaten yok ve üst çubuk dönem seçici, tarih gezinmesi ve
    karşılaştırma düğmesiyle dolu; palet düğmesi burada yer kaplamamalı. */
 @media (max-width:820px) { .palette-button { display:none; } .palette-backdrop { padding:8vh 12px 12px; } }
@@ -214,7 +214,7 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 
 /* ── Zaman maliyeti ekranı ───────────────────────────────────────────────── */
 .cost-hero { display:grid; grid-template-columns:1.4fr 1fr; gap:22px; padding:22px; margin-bottom:18px; }
-.cost-hero-main small { display:flex; align-items:center; gap:6px; color:var(--brand-coral); font:700 11px/1.4 Inter,sans-serif; letter-spacing:.14em; }
+.cost-hero-main small { display:flex; align-items:center; gap:6px; color:var(--brand-coral); font:700 11px/1.4 Inter,sans-serif; }
 .cost-hero-main>strong { display:block; margin:8px 0 10px; font-size:34px; line-height:1.1; }
 .cost-hero-main p { margin:0; color:var(--muted); font-size:14px; }
 .cost-hero-side>div { margin-bottom:14px; }
@@ -243,26 +243,26 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
    yalnızca mikro etiketlerde ve tablo başlıklarında kalır; büyük figürleri
    monoya sokmak onları hantallaştırıyordu. */
 .num { font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
-.mono { font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace; font-variant-numeric:tabular-nums; }
+.mono { font-family:var(--font-sans); font-variant-numeric:tabular-nums; }
 
 /* ── Dönem künyesi ─────────────────────────────────────────────────────────── */
 .lede { display:flex; flex-direction:column; margin-bottom:26px; border:1px solid var(--border); border-radius:var(--radius-lg,18px); background:var(--surface); }
 .lede-top { padding:18px 22px 16px; border-bottom:1px solid var(--border); }
 .lede-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0 0 10px; color:var(--muted); font:400 13px/1.4 Inter,sans-serif; }
 .lede-meta>span+span::before { content:"·"; margin-right:10px; opacity:.5; }
-.lede-period { color:var(--accent-text); font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
+.lede-period { color:var(--accent-text); font:500 11px/1.4 var(--font-sans); }
 .lede-meta b { color:var(--text); font-weight:600; }
-.lede-top h1 { margin:0; font:600 23px/1.25 Archivo,Inter,sans-serif; letter-spacing:-.02em; color:var(--text); text-wrap:balance; }
+.lede-top h1 { margin:0; font:600 23px/1.25 var(--font-display); letter-spacing:-.02em; color:var(--text); text-wrap:balance; }
 
 .lede-figures { display:grid; grid-template-columns:minmax(210px,.9fr) 2fr; }
 .lede-lead { padding:20px 22px; border-right:1px solid var(--border); }
-.lede-lead>strong { display:block; margin:8px 0 8px; font:600 46px/1 Archivo,Inter,sans-serif; letter-spacing:-.035em; font-variant-numeric:tabular-nums; color:var(--text); }
+.lede-lead>strong { display:block; margin:8px 0 8px; font:600 46px/1 var(--font-display); letter-spacing:-.035em; font-variant-numeric:tabular-nums; color:var(--text); }
 .lede-support { display:grid; grid-template-columns:repeat(3,1fr); }
 .lede-support>div { padding:20px 22px; border-right:1px solid var(--border); }
 .lede-support>div:last-child { border-right:0; }
-.lede-support b { display:block; margin:8px 0 8px; font:600 25px/1 Archivo,Inter,sans-serif; letter-spacing:-.025em; font-variant-numeric:tabular-nums; color:var(--text); }
+.lede-support b { display:block; margin:8px 0 8px; font:600 25px/1 var(--font-display); letter-spacing:-.025em; font-variant-numeric:tabular-nums; color:var(--text); }
 .lede-label { display:flex; align-items:center; gap:5px; }
-.lede-label small { color:var(--muted); font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+.lede-label small { color:var(--muted); font:500 11px/1.4 var(--font-sans); }
 
 /* İmza: ölçü çubuğu bir tarama çubuğudur — playhead işaretiyle. Bu üründe her
    sayı zaten bir zaman çizgisindeki konum. */
@@ -296,33 +296,33 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
    okunan değil taranan bir yüzeydir. Künye artık Genel Bakış'takiyle aynı dili
    konuşuyor: mono etiket, ölçülü başlık, tek satır bağlam. */
 .page-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; padding-bottom:16px; margin-bottom:22px; border-bottom:1px solid var(--border); }
-.page-heading h1 { margin:0 0 6px; font:600 24px/1.2 Archivo,Inter,sans-serif!important; letter-spacing:-.02em!important; background:none!important; color:var(--text)!important; -webkit-text-fill-color:var(--text)!important; }
+.page-heading h1 { margin:0 0 6px; font:600 24px/1.2 var(--font-display)!important; letter-spacing:-.02em!important; background:none!important; color:var(--text)!important; }
 .page-heading p { margin:0; max-width:70ch; color:var(--muted); font-size:14px; }
-.page-eyebrow { display:inline-flex; align-items:center; gap:7px; margin-bottom:9px; color:var(--accent-text); font:500 11px/1 "IBM Plex Mono",monospace; letter-spacing:.14em; }
+.page-eyebrow { display:inline-flex; align-items:center; gap:7px; margin-bottom:9px; color:var(--accent-text); font:500 11px/1 var(--font-sans); }
 .page-eyebrow::before { width:14px; height:1px; }
 
 /* Yüzeyler: kart yığını yerine düz panel. Gölge yok, yarıçap küçük, ayırıcı çizgi. */
-.surface,.metric,.chart-wide,.table-wrap,.history-preview,.weekly-discovery,.capsule-report { border-radius:var(--radius-lg,18px)!important; box-shadow:none!important; backdrop-filter:none!important; }
+.surface,.metric,.chart-wide,.table-wrap,.history-preview,.weekly-discovery,.capsule-report { border-radius:var(--radius-lg,18px)!important; box-shadow:none!important; }
 .surface:hover,.metric:hover { transform:none!important; box-shadow:none!important; }
-.section-head h2 { font:600 16px/1.3 Archivo,Inter,sans-serif; letter-spacing:-.01em; }
+.section-head h2 { font:600 16px/1.3 var(--font-display); letter-spacing:-.01em; }
 .section-head p { color:var(--muted); font-size:13px; }
 
 /* Tablolar ölçüm cetveli gibi: hizalı rakam, sakin başlık, ince ayırıcı. */
 table { font-variant-numeric:tabular-nums; }
-th { font:500 11px/1.4 "IBM Plex Mono",monospace!important; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+th { font:500 11px/1.4 var(--font-sans)!important; color:var(--muted); }
 td { font-size:14px; font-variant-numeric:tabular-nums; }
 
 /* Sidebar: dolu hap yerine kenar çubuğu. Aktif olan, boyanan değil işaretlenendir. */
 .sidebar .nav-primary-button.active { position:relative; background:transparent!important; border-color:transparent!important; }
 .sidebar .nav-primary-button.active::before { content:""; position:absolute; left:-10px; top:6px; bottom:6px; width:2px; background:var(--accent); }
 .sidebar .nav-secondary button.active { background:transparent!important; color:var(--text)!important; font-weight:600; }
-.sidebar .nav-primary-button { font:600 14px/1.3 Archivo,Inter,sans-serif; }
+.sidebar .nav-primary-button { font:600 14px/1.3 var(--font-display); }
 .sidebar .nav-secondary button { font-size:13px; }
 
 /* Üst çubuk: dönem seçici bir ölçek, dolu bir hap değil. */
-.period-selector button { font:500 12px/1 "IBM Plex Mono",monospace; letter-spacing:.04em; }
-.topbar-context small { font:500 11px/1 "IBM Plex Mono",monospace; letter-spacing:.14em; }
-.topbar-context strong { font:600 15px/1.2 Archivo,Inter,sans-serif; }
+.period-selector button { font:500 12px/1 var(--font-sans); letter-spacing:.04em; }
+.topbar-context small { font:500 11px/1 var(--font-sans); }
+.topbar-context strong { font:600 15px/1.2 var(--font-display); }
 
 /* Izgara çocukları varsayılan olarak min-width:auto alır; içindeki geniş tablo
    kolonu taşırıyor ve tüm sayfayı yana kaydırıyordu. Taşan içerik kendi
@@ -377,8 +377,8 @@ tbody tr:hover { background:color-mix(in srgb,var(--accent) 6%,transparent); }
 
 /* Kanal kartları: büyük profil görünümü korunuyor, yalnızca tipografi ve
    yüzey dili yeni sisteme çekildi. */
-.channel-card h2 { font:600 17px/1.25 Archivo,Inter,sans-serif; letter-spacing:-.015em; }
-.channel-card small { font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.1em; color:var(--muted); }
+.channel-card h2 { font:600 17px/1.25 var(--font-display); letter-spacing:-.015em; }
+.channel-card small { font:500 11px/1.4 var(--font-sans); color:var(--muted); }
 .channel-card p { font-size:13px; color:var(--muted); }
 .channel-card .num { color:var(--text); font-weight:600; }
 .channel-card-foot b { color:var(--text); }

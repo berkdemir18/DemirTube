@@ -115,7 +115,7 @@
 
 .sidebar .nav-secondary button.active i {
   background:var(--focus-cyan);
-  box-shadow:0 0 8px rgba(255,176,46,.45)
+  box-shadow:none
 }
 
 .overview-focus-grid {
@@ -130,8 +130,7 @@
   padding:22px;
   border-radius:var(--focus-radius);
   background:var(--focus-surface);
-  box-shadow:0 12px 32px rgba(0,0,0,.16);
-  backdrop-filter:none
+  box-shadow:0 12px 32px rgba(0,0,0,.16)
 }
 
 .overview-recommendation {
@@ -143,8 +142,7 @@
   border-radius:var(--focus-radius);
   border-color:rgba(198,195,191,.22);
   background:var(--focus-surface);
-  box-shadow:0 12px 32px rgba(0,0,0,.16);
-  backdrop-filter:none
+  box-shadow:0 12px 32px rgba(0,0,0,.16)
 }
 
 .overview-recommendation:before {
@@ -171,8 +169,7 @@
 .overview-recommendation>small {
   color:var(--accent-text);
   font-size:11px;
-  font-weight:850;
-  letter-spacing:.13em
+  font-weight:850
 }
 
 .overview-recommendation h2 {
@@ -219,8 +216,7 @@
   margin-bottom:16px;
   border-radius:var(--focus-radius);
   background:var(--focus-surface);
-  box-shadow:0 12px 32px rgba(0,0,0,.16);
-  backdrop-filter:none
+  box-shadow:0 12px 32px rgba(0,0,0,.16)
 }
 
 .history-preview:before {
@@ -302,9 +298,8 @@
   min-height:148px;
   border-radius:20px;
   border-color:rgba(255,176,46,.14);
-  background:linear-gradient(115deg,#242321,#161615 58%,#272624);
-  box-shadow:0 14px 36px rgba(0,0,0,.2);
-  backdrop-filter:none
+  background:var(--surface);
+  box-shadow:0 14px 36px rgba(0,0,0,.2)
 }
 
 .dashboard-pulse:after {
@@ -364,7 +359,6 @@
     z-index:29;
     border:0;
     background:rgba(9,9,9,.62);
-    backdrop-filter:blur(2px);
     cursor:pointer
   }
   .sidebar .nav-primary-button {
@@ -532,9 +526,8 @@
 
 .weekly-discovery>header>div>small {
   color:var(--accent-text);
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:.13em
+  font-size:11px;
+  font-weight:850
 }
 
 .prediction-accuracy {
@@ -720,10 +713,8 @@
   color:var(--focus-muted);
   text-overflow:ellipsis;
   white-space:nowrap;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.1em;
-  text-transform:uppercase
+  font-size:11px;
+  font-weight:800
 }
 
 .date-nav-display strong {
@@ -772,12 +763,12 @@
   margin:0 0 18px;
   border:1px solid var(--focus-border);
   border-radius:20px;
-  background:linear-gradient(115deg,rgba(37,35,33,.97),rgba(29,28,27,.96));
+  background:var(--surface);
   box-shadow:0 16px 38px rgba(0,0,0,.19)
 }
 
 .capsule-report-wrapped {
-  background:linear-gradient(115deg,rgba(41,39,37,.98),rgba(32,30,28,.97))
+  background:var(--surface)
 }
 
 .capsule-report-head {
@@ -847,9 +838,7 @@
 
 .capsule-stat-label>span {
   font-size:11px;
-  font-weight:850;
-  letter-spacing:.08em;
-  text-transform:uppercase
+  font-weight:850
 }
 
 .capsule-stat-label>svg {
@@ -1003,9 +992,8 @@
 
 .comparison-title small {
   color:var(--ember-text);
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:.09em
+  font-size:11px;
+  font-weight:850
 }
 
 .comparison-title strong {
@@ -1021,7 +1009,7 @@
 
 .comparison-strip article span {
   color:var(--muted);
-  font-size:10px
+  font-size:11px
 }
 
 .comparison-strip article strong {
@@ -1034,7 +1022,7 @@
   align-items:center;
   gap:3px;
   color:var(--muted);
-  font-size:10px
+  font-size:11px
 }
 
 .journey-alerts {
@@ -1091,7 +1079,7 @@
   gap:12px;
   padding:16px 18px;
   border-bottom:1px solid var(--border);
-  background:linear-gradient(90deg,var(--surface-2),transparent)
+  background:var(--surface)
 }
 
 .journey-card>header>span {
@@ -1111,7 +1099,7 @@
 
 .journey-card>header small {
   color:var(--muted);
-  font-size:10px
+  font-size:11px
 }
 
 .journey-card>header strong {
@@ -1185,7 +1173,7 @@
 
 .journey-item em small {
   color:var(--muted);
-  font-size:8px
+  font-size:11px
 }
 
 .journey-item em strong {
@@ -1198,7 +1186,7 @@
 
 .journey-item em b {
   color:var(--ember-text);
-  font-size:8px;
+  font-size:11px;
   font-weight:600
 }
 
@@ -1239,7 +1227,7 @@
 
 .goal-progress small {
   color:var(--muted);
-  font-size:10px
+  font-size:11px
 }
 
 .goal-progress strong {
@@ -1286,7 +1274,7 @@
   gap:12px;
   margin:-10px 0 16px;
   padding:16px 18px;
-  border-left:3px solid var(--cyan)
+  border-left:0
 }
 
 .channel-decision.warning {
@@ -1317,8 +1305,7 @@
 
 .channel-decision small {
   color:var(--muted);
-  font-size:10px;
-  letter-spacing:.08em
+  font-size:11px
 }
 
 .channel-decision strong {
@@ -1350,7 +1337,7 @@
 
 .attention-timeline>header small {
   color:var(--muted);
-  font-size:10px
+  font-size:11px
 }
 
 .attention-timeline>div {
@@ -1363,7 +1350,7 @@
   grid-template-columns:1fr auto;
   gap:7px;
   padding:9px 10px;
-  border-left:3px solid var(--muted);
+  border-left:0;
   border-radius:8px;
   background:var(--surface-2)
 }
@@ -1386,7 +1373,7 @@
 
 .attention-timeline article>span b {
   color:var(--ember-text);
-  font-size:10px
+  font-size:11px
 }
 
 .attention-timeline article>span strong {
@@ -1398,11 +1385,11 @@
 
 .attention-timeline article>span small {
   color:var(--muted);
-  font-size:10px
+  font-size:11px
 }
 
 .attention-timeline article>em {
-  font-size:10px;
+  font-size:11px;
   font-style:normal
 }
 
@@ -1422,7 +1409,7 @@
 .stats-metric>em {
   grid-column:2;
   color:var(--muted);
-  font-size:8px;
+  font-size:11px;
   font-style:normal
 }
 
@@ -1452,8 +1439,7 @@
 
 .metric-evidence header small {
   color:var(--ember-text);
-  font-size:10px;
-  letter-spacing:.08em
+  font-size:11px
 }
 
 .metric-evidence header p {
@@ -1504,7 +1490,7 @@
 .metric-evidence article small {
   margin-top:3px;
   color:var(--muted);
-  font-size:10px
+  font-size:11px
 }
 
 .metric-evidence article>b {

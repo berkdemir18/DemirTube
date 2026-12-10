@@ -19,6 +19,14 @@ import { NEUTRAL_CALIBRATION, evidenceWeight, predictCompletionDetailed } from "
  */
 export { predictCompletion, type CompletionEvidence } from "./model-calibration";
 
+/** Ekranda 0–100 uyum puanı yerine okunur bir kelime: sayı yığını yerine anlam. */
+function fitWord(value: number) {
+  if (value >= 75) return "çok iyi gidiyor";
+  if (value >= 60) return "iyi gidiyor";
+  if (value >= 45) return "ortalama gidiyor";
+  return "zayıf kalıyor";
+}
+
 export type PreferenceResult = {
   enoughData: boolean;
   score?: number;
@@ -327,21 +335,21 @@ export function calculatePreference(
     else if (regretPenalty > 0) explanations.push("Bu kanaldaki önceki videolarda sık pişmanlık kaydetmişsin. İzlemeden önce başlık ve süreyi yeniden değerlendir.");
   }
   if (channel !== undefined) {
-    explanations.push(`${metadata.channelName} kanalındaki ${channelVideos.length} geçmiş videoya göre kişisel kanal uyumu ${round(channel)}/100.`);
+    explanations.push(`${metadata.channelName} kanalından ${channelVideos.length} video izledin; bu kanal sende ${fitWord(channel)}.`);
   }
   if (topicVideos.length) {
     explanations.push(isLivestream
-      ? `${metadata.topics.slice(0, 2).join(", ")} konularındaki geçmiş canlı yayın uyumu ${round(topic)}/100.`
-      : `${metadata.topics.slice(0, 2).join(", ")} konularındaki kişisel uyum ${round(topic)}/100; ${topicVideos.length} videoya dayanıyor.`);
+      ? `${metadata.topics.slice(0, 2).join(", ")} konulu canlı yayınlar sende ${fitWord(topic)}.`
+      : `${metadata.topics.slice(0, 2).join(", ")} konusunda ${topicVideos.length} videon var; bu konu sende ${fitWord(topic)}.`);
   }
   if (formatVideos.length) {
-    explanations.push(`${intelligence.formatLabel} formatındaki ${formatVideos.length} geçmiş videoya göre uyum %${round(format)}.`);
+    explanations.push(`${intelligence.formatLabel} biçiminde ${formatVideos.length} videon var; bu biçim sende ${fitWord(format)}.`);
   }
   if (regretPenalty > 0) {
-    explanations.push("⚠️ Bu kanaldaki geçmiş videolarınızda yüksek pişmanlık oranı tespit edildi.");
+    explanations.push("Bu kanalın videolarından sonra sık sık \"keşke izlemeseydim\" demişsin.");
   }
   if (explorationBonus >= 2) {
-    explanations.push(`Bu kanal ve konu senin için yeni; ${explorationBonus} puanlık keşif payı eklendi.`);
+    explanations.push("Bu kanal ve konu senin için yeni; puana küçük bir keşif payı eklendi.");
   }
   if (!hasSkill) {
     explanations.push("Model şu an geçmiş ortalamandan daha iyi tahmin edemiyor; bu tahmini temkinli değerlendir.");
