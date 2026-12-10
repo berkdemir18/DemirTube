@@ -10,6 +10,7 @@
 import { isExtensionContextInvalidated, sendMessage } from "../shared/messages";
 import type { BudgetState } from "../shared/types";
 import { BRAND_MARK_DATA_URI } from "../shared/brand-assets";
+import { DEMIR_ENABLED, demirPose } from "../demir/assets";
 
 const CHECK_INTERVAL_MS = 60_000;
 
@@ -76,10 +77,12 @@ function renderNotice(state: BudgetState) {
       background:rgba(255,255,255,.04); color:#E7E6E3; font:600 12px/1.3 Inter,sans-serif; cursor:pointer; }
     .actions button.primary { border-color:transparent; background:#C0522F; color:#0c0c0c; }
     .done { margin:12px 0 0; color:#5FD35A; font-size:11.5px; }
+    .card.has-demir { position:relative; margin-top:58px; }
+    .demir { position:absolute; right:14px; bottom:calc(100% - 14px); width:66px; height:auto; pointer-events:none; filter:drop-shadow(0 8px 12px rgba(0,0,0,.45)); }
   `;
 
   const card = document.createElement("div");
-  card.className = "card";
+  card.className = DEMIR_ENABLED ? "card has-demir" : "card";
 
   const head = document.createElement("div");
   head.className = "head";
@@ -123,6 +126,13 @@ function renderNotice(state: BudgetState) {
   actions.append(hideShorts, dismiss);
 
   card.append(head, copy, actions);
+  if (DEMIR_ENABLED) {
+    const demir = document.createElement("img");
+    demir.className = "demir";
+    demir.src = demirPose("arms-crossed");
+    demir.alt = "";
+    card.append(demir);
+  }
   shadow.append(style, card);
   document.body.append(host);
 }

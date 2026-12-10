@@ -22,7 +22,12 @@
    02-features  · insight kartları, onboarding, kanal/istatistik ekranları
    03-premium   · premium görsel override katmanı
    04-aurora    · Aurora tasarım sistemi v2
-   05-focus     · Focus UI v4 (yürürlükteki görünüm)
+   05-focus     · Focus UI v4
+   06-brand     · Oksit paleti (ilk hali)
+   08-motion    · hareket
+   12-oksit     · Oksit 2 tasarım sistemi (yürürlükteki görünüm). Buradan
+                  değil, dashboard/popup main.tsx'ten en son import edilir ki
+                  Perde katmanlarının da üstünde kalsın.
    ========================================================================== */
 
 @import "./01-base.css";

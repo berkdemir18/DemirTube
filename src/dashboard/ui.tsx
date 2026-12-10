@@ -1,22 +1,27 @@
 // DemirTube Aurora UI v2 · unified dashboard visual system
 import { Info } from "lucide-react";
 import type { ReactNode } from "react";
+import { DEMIR_ENABLED, DemirArt, DemirEmptyArt, type DemirPose } from "../demir/Demir";
 
 type PageHeadingProps = {
   title: string;
   copy: string;
   eyebrow?: string;
   action?: ReactNode;
+  /** Demir maskotu başlığın sağında durur (deneme). */
+  demir?: DemirPose;
 };
 
-export function PageHeading({ title, copy, eyebrow = "DEMIRTUBE INTELLIGENCE", action }: PageHeadingProps) {
-  return <header className="page-heading">
+export function PageHeading({ title, copy, eyebrow = "DEMIRTUBE INTELLIGENCE", action, demir }: PageHeadingProps) {
+  const art = DEMIR_ENABLED && demir ? <DemirArt pose={demir} className="demir-heading" /> : null;
+  return <header className={`page-heading ${art ? "has-demir" : ""}`}>
     <div className="page-heading-copy">
       <span className="page-eyebrow"><i />{eyebrow}</span>
       <h1>{title}</h1>
       <p>{copy}</p>
     </div>
     {action ? <div className="page-heading-action">{action}</div> : null}
+    {art}
   </header>;
 }
 
@@ -47,6 +52,10 @@ export function ChartFrame({
 }
 
 export function Empty({ children = "Henüz yeterli veri yok." }: { children?: ReactNode }) {
+  if (DEMIR_ENABLED) {
+    const seed = typeof children === "string" ? children : "empty";
+    return <div className="empty has-demir" role="status"><DemirEmptyArt seed={seed} /><div>{children}</div></div>;
+  }
   return <div className="empty" role="status"><span className="empty-orbit"><i /></span><div>{children}</div></div>;
 }
 

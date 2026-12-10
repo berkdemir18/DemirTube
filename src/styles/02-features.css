@@ -13,7 +13,7 @@
   border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));
   border-radius:7px;
   background:var(--accent-soft);
-  color:var(--accent);
+  color:var(--accent-text);
   font-size:12px
 }
 
@@ -44,7 +44,7 @@
 .fatal-state>svg {
   width:46px;
   height:46px;
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .fatal-state h1,
@@ -95,7 +95,7 @@
 }
 
 .evidence-medium strong {
-  color:#FFB02E
+  color:var(--ember-text)
 }
 
 .evidence-low strong {
@@ -414,7 +414,7 @@
   height:34px;
   border-radius:9px;
   background:var(--accent-soft);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .channel-detail-metrics small,
@@ -528,7 +528,7 @@
 .channel-video-list>a b {
   flex:0 0 auto;
   font-size:13px;
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .stats-metric-grid {
@@ -633,7 +633,7 @@
   height:38px;
   border-radius:9px;
   background:var(--accent-soft);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .watchlist-grid h2 {
@@ -661,7 +661,7 @@
 }
 
 .watchlist-grid button:hover {
-  color:var(--accent);
+  color:var(--accent-text);
   border-color:var(--accent)
 }
 
@@ -704,7 +704,7 @@
 }
 
 .selection-reasons article b {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .selection-reasons article p {
@@ -750,7 +750,7 @@
 }
 
 .feedback-card-copy>span {
-  color:#FFB02E;
+  color:var(--ember-text);
   font-size:11px
 }
 
@@ -809,7 +809,7 @@
 
 .feedback-card-actions button.selected.danger {
   border-color:var(--accent);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .feedback-card-actions .reset-link {
@@ -834,7 +834,7 @@
 }
 
 .chart-block .section-head>strong {
-  color:var(--accent);
+  color:var(--accent-text);
   font-size:13px
 }
 
@@ -1083,7 +1083,7 @@
   margin:0 auto 14px;
   border-radius:15px;
   background:var(--accent-soft);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .onboarding-card>small {
@@ -1180,7 +1180,7 @@
 }
 
 .autonomous-insights .section-head h2 svg {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .autonomous-grid {
@@ -1205,7 +1205,7 @@
 }
 
 .autonomous-grid article>small {
-  color:var(--accent);
+  color:var(--accent-text);
   font-size:11px;
   font-weight:750;
   letter-spacing:.05em;
@@ -1234,11 +1234,11 @@
 }
 
 .confidence-dot.high {
-  color:#6BD966
+  color:var(--moss)
 }
 
 .confidence-dot.medium {
-  color:#e8bd5d
+  color:var(--ember-text)
 }
 
 @media(max-width:900px) {
@@ -1288,7 +1288,7 @@
   height:52px;
   border-radius:14px;
   background:var(--accent-soft);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .session-intelligence h2 {
@@ -1356,7 +1356,7 @@
 }
 
 .intelligence-metrics article.metric-warn strong {
-  color:var(--amber,#FFB02E)
+  color:var(--ember-text,#FFB02E)
 }
 
 .intelligence-metrics article:hover {
@@ -1365,7 +1365,7 @@
 }
 
 .intelligence-metrics svg {
-  color:var(--accent);
+  color:var(--accent-text);
   width:18px;
   margin-bottom:12px
 }
@@ -1513,7 +1513,7 @@
 
 .semantic-results>a>b,
 .revisit-list>a>b {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .intelligence-columns {
@@ -1628,7 +1628,7 @@
 }
 
 .transcript-library .promise-weak {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .transcript-library article>strong {
@@ -1745,7 +1745,7 @@
 
 .model-accuracy.mid {
   background:#ffd16618;
-  color:#ffd166
+  color:var(--ember-text)
 }
 
 .model-accuracy.low {
@@ -1826,7 +1826,7 @@
    gösterilecek bir şey — kullanıcı tahmine ne kadar güveneceğini bilmeli. */
 .model-notice.warn {
   background:color-mix(in srgb,var(--amber,#FFB02E) 9%,transparent);
-  color:var(--amber,#FFB02E)
+  color:var(--ember-text,#FFB02E)
 }
 
 @media(max-width:760px) {
@@ -1850,7 +1850,7 @@
 
 .data-loss-banner>span {
   display:flex;
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .data-loss-banner strong {
@@ -1946,7 +1946,7 @@
 }
 
 .bias-summary strong.good { color:var(--green) }
-.bias-summary strong.warn { color:var(--amber,#FFB02E) }
+.bias-summary strong.warn { color:var(--ember-text,#FFB02E) }
 
 .bias-summary p {
   margin:0;

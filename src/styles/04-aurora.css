@@ -79,7 +79,7 @@ body:before {
 .topbar-context small {
   font-size:10px;
   letter-spacing:.18em;
-  color:var(--accent);
+  color:var(--accent-text);
   font-weight:800
 }
 
@@ -104,7 +104,7 @@ body:before {
   display:inline-flex;
   align-items:center;
   gap:8px;
-  color:#b6b3b0;
+  color:var(--muted);
   font-size:11px;
   font-weight:800;
   letter-spacing:.18em;
@@ -220,9 +220,7 @@ body:before {
 .premium-controls,
 .premium-toolbar {
   border:1px solid var(--hairline);
-  background:rgba(27,26,25,.62);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
-  backdrop-filter:blur(18px);
+  background:var(--surface);
   border-radius:var(--radius-lg);
   padding:12px
 }
@@ -277,10 +275,11 @@ body:before {
   min-width:48px;
   height:34px;
   border-radius:999px;
-  color:#fff;
-  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 22%,transparent),rgba(255,176,46,.12));
+  color:var(--accent-text);
+  background:var(--accent-soft);
   border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
-  box-shadow:0 0 24px color-mix(in srgb,var(--accent) 13%,transparent)
+  font-family:var(--font-mono);
+  font-variant-numeric:tabular-nums
 }
 
 .empty {
@@ -405,7 +404,7 @@ table tbody tr:hover {
 /* Native select açılır listeleri koyu temada okunaklı tutar (Windows'ta beyaz zemin + açık yazı hatası). */
 select option {
   background:#181715;
-  color:#f0efee
+  color:var(--text)
 }
 
 select option:checked {
@@ -418,13 +417,13 @@ select option:checked {
   border:1px solid rgba(251,146,60,.4);
   border-radius:12px;
   background:rgba(251,146,60,.08);
-  color:#fdba74;
+  color:var(--ember-text);
   font-size:14px;
   margin-bottom:14px
 }
 
 .watchlist-stale-badge {
-  color:#fdba74;
+  color:var(--ember-text);
   font-style:normal;
   font-size:12px
 }
@@ -478,12 +477,12 @@ select option:checked {
   border:1px solid rgba(52,211,153,.35);
   border-radius:11px;
   background:rgba(52,211,153,.07);
-  color:#B6ECB2;
+  color:var(--moss);
   font-size:14px
 }
 
 .capsule-prep strong {
-  color:#7FE07A
+  color:var(--moss)
 }
 
 /* ==========================================================================
@@ -526,7 +525,7 @@ p {
 }
 
 th {
-  color:#a4a19d
+  color:var(--muted)
 }
 
 .page-heading h1 {
@@ -627,13 +626,13 @@ th {
 
 .level-chip {
   background:rgba(245,158,11,.13);
-  color:var(--amber);
+  color:var(--ember-text);
   box-shadow:0 0 18px rgba(245,158,11,.12)
 }
 
 .diversity-chip {
   background:var(--cyan-soft);
-  color:var(--cyan);
+  color:var(--ember-text);
   box-shadow:0 0 18px rgba(255,176,46,.1)
 }
 
@@ -692,7 +691,7 @@ th {
 }
 
 .nostalgia-card svg {
-  color:var(--violet);
+  color:var(--accent-text);
   flex:0 0 auto
 }
 
@@ -767,7 +766,7 @@ th {
   font-size:10px;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:#95928e;
+  color:var(--muted);
   font-weight:700;
   padding:12px 14px!important;
   background:rgba(255,255,255,.018)
@@ -805,7 +804,7 @@ tbody tr:hover {
 }
 
 .button.danger-button {
-  color:var(--accent);
+  color:var(--accent-text);
   border-color:rgba(255,81,72,.25)
 }
 

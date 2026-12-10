@@ -44,7 +44,7 @@
   border:1px solid transparent;
   border-radius:12px;
   gap:12px;
-  color:#c2bfbc;
+  color:var(--muted);
   font-size:15px;
   font-weight:650
 }
@@ -56,7 +56,7 @@
 .sidebar .nav-primary-button:hover {
   transform:none;
   background:rgba(255,255,255,.045);
-  color:#E7E6E3
+  color:var(--text)
 }
 
 .sidebar .nav-primary-button.active {
@@ -67,7 +67,7 @@
 }
 
 .sidebar .nav-primary-button.active svg {
-  color:var(--focus-coral);
+  color:var(--alarm-text);
   filter:none
 }
 
@@ -85,7 +85,7 @@
   border:0;
   border-radius:8px;
   gap:9px;
-  color:#9e9b97;
+  color:var(--muted);
   font-size:13px
 }
 
@@ -104,12 +104,12 @@
 .sidebar .nav-secondary button:hover {
   transform:none;
   background:rgba(255,255,255,.035);
-  color:#E7E6E3
+  color:var(--text)
 }
 
 .sidebar .nav-secondary button.active {
   background:rgba(255,176,46,.07);
-  color:var(--focus-cyan);
+  color:var(--ember-text);
   box-shadow:none
 }
 
@@ -229,11 +229,11 @@
   margin-bottom:28px;
   border-radius:18px;
   background:rgba(198,195,191,.1);
-  color:var(--focus-violet)
+  color:var(--accent-text)
 }
 
 .overview-recommendation>small {
-  color:var(--focus-violet);
+  color:var(--accent-text);
   font-size:11px;
   font-weight:850;
   letter-spacing:.13em
@@ -525,7 +525,7 @@
   border:1px solid rgba(255,176,46,.28);
   border-radius:50%;
   background:rgba(255,176,46,.07);
-  color:var(--focus-cyan);
+  color:var(--ember-text);
   cursor:pointer;
   list-style:none;
   transition:.18s ease
@@ -613,7 +613,7 @@
 }
 
 .weekly-discovery>header>div>small {
-  color:var(--accent);
+  color:var(--accent-text);
   font-size:10px;
   font-weight:850;
   letter-spacing:.13em
@@ -626,7 +626,7 @@
   min-width:280px;
   padding-left:18px;
   border-left:1px solid var(--hairline);
-  color:#FFB02E
+  color:var(--ember-text)
 }
 
 .prediction-accuracy span,
@@ -687,19 +687,19 @@
 }
 
 .weekly-insight-list .insight-interest svg {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .weekly-insight-list .insight-time svg {
-  color:var(--brand-amber)
+  color:var(--ember-text)
 }
 
 .weekly-insight-list .insight-risk svg {
-  color:#FF5233
+  color:var(--alarm)
 }
 
 .weekly-insight-list .insight-return svg {
-  color:#7ed889
+  color:var(--moss)
 }
 
 @media(max-width:760px) {
@@ -755,7 +755,7 @@
 .date-nav-arrow:hover:not(:disabled) {
   border-color:rgba(255,176,46,.35);
   background:rgba(255,176,46,.08);
-  color:var(--focus-cyan);
+  color:var(--ember-text);
   transform:translateY(-1px)
 }
 
@@ -793,7 +793,7 @@
   border-radius:13px;
   background:rgba(30,29,28,.78);
   box-shadow:0 8px 22px rgba(0,0,0,.13);
-  color:var(--focus-cyan)
+  color:var(--ember-text)
 }
 
 .date-nav-display>span {
@@ -846,7 +846,7 @@
   border:1px solid rgba(255,176,46,.22);
   border-radius:9px;
   background:rgba(255,176,46,.07);
-  color:var(--focus-cyan);
+  color:var(--ember-text);
   cursor:pointer;
   font-size:12px;
   font-weight:800
@@ -883,12 +883,12 @@
   flex:0 0 auto;
   border-radius:12px;
   background:rgba(255,176,46,.1);
-  color:var(--focus-cyan)
+  color:var(--ember-text)
 }
 
 .capsule-report-wrapped .capsule-report-head>span {
   background:rgba(198,195,191,.11);
-  color:var(--focus-violet)
+  color:var(--accent-text)
 }
 
 .capsule-report-head h2 {
@@ -940,20 +940,20 @@
 }
 
 .capsule-stat-label>svg {
-  color:var(--focus-violet)
+  color:var(--accent-text)
 }
 
 .capsule-stat>strong {
   display:block;
   overflow-wrap:anywhere;
-  color:#E7E6E3;
+  color:var(--text);
   font-size:clamp(26px,2.2vw,38px);
   line-height:1.05;
   letter-spacing:-.045em
 }
 
 .capsule-stat-lead>strong {
-  color:var(--focus-cyan)
+  color:var(--ember-text)
 }
 
 .capsule-stat-text>strong {
@@ -1089,7 +1089,7 @@
 }
 
 .comparison-title small {
-  color:var(--cyan);
+  color:var(--ember-text);
   font-size:10px;
   font-weight:850;
   letter-spacing:.09em
@@ -1147,7 +1147,7 @@
 }
 
 .journey-alerts .warning svg {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .journey-alerts strong {
@@ -1188,7 +1188,7 @@
 }
 
 .journey-card>header>span>svg {
-  color:var(--cyan)
+  color:var(--ember-text)
 }
 
 .journey-card>header small,
@@ -1284,7 +1284,7 @@
 }
 
 .journey-item em b {
-  color:var(--cyan);
+  color:var(--ember-text);
   font-size:8px;
   font-weight:600
 }
@@ -1311,7 +1311,7 @@
   height:38px;
   border-radius:10px;
   background:var(--accent-soft);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .goal-progress.met>span {
@@ -1386,11 +1386,11 @@
 
 .channel-decision>svg {
   flex:0 0 auto;
-  color:var(--cyan)
+  color:var(--ember-text)
 }
 
 .channel-decision.warning>svg {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .channel-decision.positive>svg {
@@ -1472,7 +1472,7 @@
 }
 
 .attention-timeline article>span b {
-  color:var(--cyan);
+  color:var(--ember-text);
   font-size:10px
 }
 
@@ -1538,7 +1538,7 @@
 }
 
 .metric-evidence header small {
-  color:var(--cyan);
+  color:var(--ember-text);
   font-size:10px;
   letter-spacing:.08em
 }
@@ -1597,7 +1597,7 @@
 .metric-evidence article>b {
   flex:0 0 auto;
   font-size:11px;
-  color:var(--cyan)
+  color:var(--ember-text)
 }
 
 @media(max-width:1180px) {

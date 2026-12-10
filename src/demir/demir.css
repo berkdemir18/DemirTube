@@ -1,0 +1,42 @@
+/* DemirTube · Demir maskotu (deneme). Kaldırmak için bkz. Demir.tsx başlığı. */
+
+.empty.has-demir { gap:10px; padding:18px 16px; }
+.demir-empty-art { width:auto; height:118px; max-width:60%; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); user-select:none; }
+.demir-empty-art.pose-asleep { height:72px; }
+.demir-empty-art.pose-shrug { height:96px; }
+
+.page-error.has-demir { grid-template-columns:auto 1fr; align-items:center; }
+.demir-error-art { width:92px; height:auto; grid-row:span 2; align-self:end; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); user-select:none; }
+
+.privacy.has-demir { position:relative; margin-top:64px; }
+.demir-buddy { position:absolute; right:10px; bottom:calc(100% - 18px); width:62px; padding:0; border:0; background:none; cursor:pointer; line-height:0; }
+.demir-buddy img { width:100%; height:auto; transition:transform .18s ease; user-select:none; }
+.demir-buddy:hover img { transform:translateY(-3px) rotate(-2deg); }
+.demir-buddy:focus-visible { outline:2px solid var(--oxide, #d9542b); outline-offset:3px; border-radius:6px; }
+.demir-bubble { position:absolute; right:calc(100% + 6px); top:6px; width:max-content; max-width:150px; padding:6px 9px; border:1px solid var(--line-strong, rgba(231,230,227,.2)); border-radius:8px; background:var(--surface-raised, #1d1d1c); color:var(--ink, #e7e6e3); font-size:12px; line-height:1.3; text-align:left; white-space:normal; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+
+.demir-avatar { width:40px; height:40px; flex:none; border-radius:50%; object-fit:contain; padding:5px 4px 3px; box-sizing:border-box; background:var(--surface-raised, #1d1d1c); border:1px solid var(--line-strong, rgba(231,230,227,.2)); }
+.popup-pulse-head.has-demir { display:flex; align-items:center; gap:10px; }
+.popup-pulse-head.has-demir > div { flex:1; min-width:0; }
+
+@media (prefers-reduced-motion:reduce) { .demir-buddy img { transition:none; } }
+
+/* Tek pozlu görseller: tanıtım, açılış, hata, sayfa başlıkları, plan kartı */
+.demir-art { height:auto; user-select:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.38)); }
+.demir-onboarding { width:96px; margin:0 auto 4px; display:block; }
+.loading.has-demir { display:grid; place-items:center; align-content:center; gap:14px; }
+.demir-loading { width:92px; }
+.demir-fatal { width:110px; }
+.page-heading.has-demir { position:relative; }
+.demir-heading { width:auto; height:104px; flex:none; align-self:flex-end; margin-left:auto; margin-bottom:-6px; }
+.demir-heading.pose-shrug, .demir-heading.pose-goal { height:96px; }
+.watch-planner.has-demir { position:relative; padding-right:150px; min-height:132px; }
+.demir-planner { position:absolute; right:22px; bottom:12px; width:auto; height:108px; }
+@media (max-width:720px) {
+  .demir-heading { height:72px; }
+  .watch-planner.has-demir { padding-right:20px; }
+  .demir-planner { display:none; }
+}
+
+/* Demir'in lafı (popup) */
+.demir-says { margin:10px 0 2px; padding:8px 10px; border-left:2px solid var(--oxide, #d9542b); background:var(--oxide-soft, rgba(217,84,43,.12)); border-radius:0 8px 8px 0; color:var(--ink, #e7e6e3); font-size:12.5px; line-height:1.4; }

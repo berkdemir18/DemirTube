@@ -344,7 +344,7 @@ select:focus-visible {
   background:rgba(255,255,255,.035);
   border-radius:999px;
   padding:6px 10px;
-  color:#c9c6c3;
+  color:var(--muted);
   font-size:11px
 }
 
@@ -364,7 +364,7 @@ select:focus-visible {
   height:42px;
   border-radius:13px;
   background:var(--accent-soft);
-  color:var(--accent);
+  color:var(--accent-text);
   box-shadow:0 0 22px rgba(255,81,72,.09)
 }
 
@@ -382,7 +382,7 @@ select:focus-visible {
 
 .metric:nth-child(2)>span {
   background:var(--cyan-soft);
-  color:var(--cyan)
+  color:var(--ember-text)
 }
 
 .metric:nth-child(3)>span {
@@ -392,12 +392,12 @@ select:focus-visible {
 
 .metric:nth-child(4)>span {
   background:var(--violet-soft);
-  color:var(--violet)
+  color:var(--accent-text)
 }
 
 .metric:nth-child(5)>span {
   background:rgba(245,158,11,.11);
-  color:var(--amber)
+  color:var(--ember-text)
 }
 
 .dashboard-pulse {
@@ -507,7 +507,7 @@ select:focus-visible {
 }
 
 .selection-reasons article b {
-  color:var(--cyan)
+  color:var(--ember-text)
 }
 
 .history-preview table {
@@ -527,7 +527,7 @@ th {
   font-size:10px;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:#888582;
+  color:var(--muted);
   background:rgba(255,255,255,.025)
 }
 
@@ -553,15 +553,15 @@ tbody tr:hover {
 }
 
 .insights article svg {
-  color:var(--cyan)
+  color:var(--ember-text)
 }
 
 .insights article:nth-child(2) svg {
-  color:var(--violet)
+  color:var(--accent-text)
 }
 
 .insights article:nth-child(3) svg {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .autonomous-grid {

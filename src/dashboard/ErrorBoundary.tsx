@@ -6,6 +6,7 @@
 // kalır, kullanıcı başka bir ekrana geçebilir.
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
+import { DEMIR_ENABLED, DemirErrorArt } from "../demir/Demir";
 
 type Props = {
   /** Değişince sınır kendini sıfırlar; sayfa kimliği verilir. */
@@ -42,8 +43,8 @@ export class PageErrorBoundary extends Component<Props, State> {
     if (!error) return this.props.children;
 
     return (
-      <section className="page-error" role="alert">
-        <span aria-hidden="true"><AlertTriangle size={22} /></span>
+      <section className={`page-error ${DEMIR_ENABLED ? "has-demir" : ""}`} role="alert">
+        {DEMIR_ENABLED ? <DemirErrorArt /> : <span aria-hidden="true"><AlertTriangle size={22} /></span>}
         <div>
           <strong>Bu ekran açılamadı</strong>
           <p>

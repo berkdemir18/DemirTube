@@ -14,6 +14,8 @@ import { formatDuration } from "../shared/utils";
 import { calculateDailyPulse } from "../analytics/daily-pulse";
 import { seedData } from "../dashboard/seed-data";
 import { BrandMark, BrandName } from "../shared/Brand";
+import { DEMIR_ENABLED, DemirAvatar, popupMood } from "../demir/Demir";
+import { demirLine } from "../demir/lines";
 
 const extensionRuntimeAvailable = typeof chrome !== "undefined" && Boolean(chrome.runtime?.id);
 const extensionVersion = extensionRuntimeAvailable ? chrome.runtime.getManifest().version : "geliştirme";
@@ -32,7 +34,8 @@ function PulseCard({ pulse }: { pulse: DailyPulse }) {
 
   return (
     <section className="popup-pulse">
-      <div className="popup-pulse-head">
+      <div className={`popup-pulse-head ${DEMIR_ENABLED ? "has-demir" : ""}`}>
+        {DEMIR_ENABLED ? <DemirAvatar {...popupMood(pulse.activeSeconds, pulse.budgetState)} /> : null}
         <div>
           <small>BUGÜN</small>
           <strong>{pulse.activeSeconds ? formatDuration(pulse.activeSeconds) : "Henüz izleme yok"}</strong>
@@ -44,6 +47,18 @@ function PulseCard({ pulse }: { pulse: DailyPulse }) {
           </span>
         ) : null}
       </div>
+
+      {DEMIR_ENABLED ? (
+        <p className="demir-says" aria-label="Demir diyor">{demirLine({
+          activeSeconds: pulse.activeSeconds,
+          budgetMinutes: pulse.budgetMinutes,
+          budgetPercent: pulse.budgetPercent,
+          shortsPercent: pulse.shortsPercent,
+          deltaPercent: pulse.deltaPercent,
+          streakDays: pulse.streakDays,
+          topTopic: pulse.topTopic?.topic
+        })}</p>
+      ) : null}
 
       {pulse.budgetMinutes > 0 ? (
         <div className="popup-pulse-budget">

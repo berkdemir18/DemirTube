@@ -13,7 +13,7 @@ export function CapsulePage({ videos, sessions }: { videos: VideoRecord[]; sessi
   if (!sessions.length) {
     return (
       <>
-        <PageHeading eyebrow="ZAMAN KAPSÜLÜ" title="Kapsül" copy="Aylık özet ve yıllık wrapped burada üretilir." />
+        <PageHeading eyebrow="ZAMAN KAPSÜLÜ" demir="shrug" title="Kapsül" copy="Aylık özet ve yıllık wrapped burada üretilir." />
         <Empty>Henüz izleme verisi yok. Biraz YouTube izle, kapsülün dolsun.</Empty>
       </>
     );
@@ -28,6 +28,7 @@ export function CapsulePage({ videos, sessions }: { videos: VideoRecord[]; sessi
     <>
       <PageHeading
         eyebrow="ZAMAN KAPSÜLÜ"
+        demir="goal"
         title="Kapsül"
         copy="Bu ayın özeti ve yılın wrapped kartı; veriler cihazında anlık hesaplanır."
       />

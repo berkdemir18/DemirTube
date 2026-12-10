@@ -19,6 +19,9 @@ import { PageErrorBoundary } from "./ErrorBoundary";
 import type { Command } from "./command-search";
 import { datedFileName, downloadFile } from "./file-download";
 import { BrandMark, BrandName } from "../shared/Brand";
+import { DEMIR_ENABLED, DemirArt, DemirSidebarBuddy } from "../demir/Demir";
+import { demirLine } from "../demir/lines";
+import { calculateDailyPulse } from "../analytics/daily-pulse";
 
 const NARROW_QUERY = "(max-width: 820px)";
 
@@ -66,7 +69,7 @@ export function Dashboard() {
 
   if (app.loadError) return (
     <div className="fatal-state">
-      <BrandMark size={54} />
+      {DEMIR_ENABLED ? <DemirArt pose="facepalm" className="demir-fatal" /> : <BrandMark size={54} />}
       <h1>Dashboard açılamadı</h1>
       <p>{app.loadError}</p>
       <button className="button primary" onClick={() => void app.load()}>Tekrar dene</button>
@@ -74,9 +77,10 @@ export function Dashboard() {
     </div>
   );
 
-  if (!data) return <div className="loading">DemirTube hazırlanıyor…</div>;
+  if (!data) return <div className={`loading ${DEMIR_ENABLED ? "has-demir" : ""}`}>{DEMIR_ENABLED ? <DemirArt pose="tea" className="demir-loading" /> : null}DemirTube hazırlanıyor…</div>;
 
   const filteredSessions = sessionsInPeriod(data.sessions, period, anchor);
+  const demirTodayLine = DEMIR_ENABLED ? todayDemirLine(data) : undefined;
   const filteredVideos = videosInPeriod(data.videos, data.sessions, period, anchor);
   const comparisonAnchor = previousPeriodAnchor(period, anchor);
   const previousSessions = period === "all" ? [] : sessionsInPeriod(data.sessions, period, comparisonAnchor);
@@ -195,7 +199,8 @@ export function Dashboard() {
           })}
         </nav>
 
-        <div className="privacy">
+        <div className={`privacy ${DEMIR_ENABLED ? "has-demir" : ""}`}>
+          {DEMIR_ENABLED ? <DemirSidebarBuddy firstLine={demirTodayLine} /> : null}
           <span><BarChart3 size={18} /></span>
           <p>
             <strong>Yerel-first çalışır</strong>
@@ -271,4 +276,22 @@ export function Dashboard() {
       </main>
     </div>
   );
+}
+
+/** Sidebar Demir'inin açılış cümlesi: bugünkü özetten tek laf. */
+function todayDemirLine(data: { videos: Parameters<typeof calculateDailyPulse>[0]; sessions: Parameters<typeof calculateDailyPulse>[1]; settings: Parameters<typeof calculateDailyPulse>[2] }) {
+  try {
+    const pulse = calculateDailyPulse(data.videos, data.sessions, data.settings);
+    return demirLine({
+      activeSeconds: pulse.activeSeconds,
+      budgetMinutes: pulse.budgetMinutes,
+      budgetPercent: pulse.budgetPercent,
+      shortsPercent: pulse.shortsPercent,
+      deltaPercent: pulse.deltaPercent,
+      streakDays: pulse.streakDays,
+      topTopic: pulse.topTopic?.topic
+    });
+  } catch {
+    return undefined;
+  }
 }

@@ -165,6 +165,8 @@ export const panelCss = `
   }
 
   .dt-logo svg { width: 100%; height: 100%; }
+  .dt-logo.dt-demir { width: 42px; height: 42px; border-radius: 50%; background: #1d1d1c; border: 1px solid rgba(231,230,227,.2); box-shadow: none; padding: 5px 4px 3px; }
+  .dt-logo.dt-demir img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
   .dt-engine,
   .dt-mini-score {

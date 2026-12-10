@@ -74,7 +74,7 @@ export function Watchlist({ items, onRemove, onUpdated }: { items: WatchlistItem
   const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
   const due = current.filter(item => item.reviewOn && item.reviewOn <= today);
 
-  return <><PageHeading eyebrow="SONRA İZLE" title="Kişisel Listem" copy="Keşfet rozetinden veya video içi koçtan kaydettiğin videolar burada durur." />
+  return <><PageHeading eyebrow="SONRA İZLE" demir="laptop" title="Kişisel Listem" copy="Keşfet rozetinden veya video içi koçtan kaydettiğin videolar burada durur." />
     <section className="surface watch-planner"><h2>Şimdi ne izleyeyim?</h2>
       <div className="report-actions"><label>Ayırdığım dakika <input type="number" min="1" max="240" value={minutes} onChange={e => setMinutes(Math.max(1, Math.min(240, Number(e.target.value) || 1)))} /></label>
       <label>Amacım <select value={intent} onChange={e => setIntent(e.target.value as WatchIntent)}>{Object.entries(intentLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>

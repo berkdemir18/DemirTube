@@ -66,5 +66,7 @@
       "all_frames": true
     }
   ],
-  "web_accessible_resources": []
+  "web_accessible_resources": [
+    { "resources": ["demir/*"], "matches": ["https://www.youtube.com/*"] }
+  ]
 }

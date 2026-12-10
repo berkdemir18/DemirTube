@@ -22,6 +22,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { BrandMark, BrandName } from "../shared/Brand";
+import { DEMIR_ENABLED, demirAvatar, scoreMood } from "../demir/assets";
 import type { ReactNode, SyntheticEvent } from "react";
 import type { PreferenceResult } from "../analytics/preference-score";
 import { VIDEO_FORMAT_OPTIONS } from "../analytics/video-intelligence";
@@ -276,7 +277,10 @@ export function RecommendationPanel({ metadata, trackingStatus }: { metadata: Vi
     >
       <header className="dt-header">
         <div className="dt-brand">
-          <span className="dt-logo"><BrandMark size={36} /></span>
+          {DEMIR_ENABLED ? (() => {
+            const face = scoreMood(score, Boolean(loadError));
+            return <span className="dt-logo dt-demir" title={face.label}><img src={demirAvatar(face.mood)} alt={face.label} draggable={false} /></span>;
+          })() : <span className="dt-logo"><BrandMark size={36} /></span>}
           <span className="dt-brand-copy">
             <strong><BrandName /></strong>
             {!collapsed ? <small>Kişisel video rehberi</small> : null}
@@ -343,7 +347,7 @@ export function RecommendationPanel({ metadata, trackingStatus }: { metadata: Vi
                 className={`dt-score-ring ${loading || score === null ? "dt-score-empty" : ""}`}
                 style={{ background: score === null ? undefined : `conic-gradient(var(--dt-score-color) ${score * 3.6}deg, #35322f 0)` }}
               >
-                <span><strong>{loading ? "…" : score === null ? "—" : score}</strong><small>{loading ? "ANALİZ" : loadError ? "HATA" : score === null ? "PUAN YOK" : "/ 100"}</small></span>
+                <span><strong>{loading ? "…" : score === null ? "—" : score}</strong><small>{loading ? "hesaplanıyor" : loadError ? "hata" : score === null ? "puan yok" : "/ 100"}</small></span>
               </div>
               {loadError ? (
                 <button className="dt-score-retry" type="button" onClick={load}>Tekrar dene</button>
@@ -354,7 +358,7 @@ export function RecommendationPanel({ metadata, trackingStatus }: { metadata: Vi
               ) : <span className="dt-confidence">En az 5 geçmiş video gerekli</span>}
             </div>
             <div className="dt-summary-copy">
-              <small>İZLEME KARARI</small>
+              <small>İzleme kararı</small>
               <h3>{recommendationTitle}</h3>
               <p>{primaryReason}</p>
               {/* Tahmin ile gerçekleşen yan yana: karar kartının asıl işi bu ikisini
@@ -387,7 +391,7 @@ export function RecommendationPanel({ metadata, trackingStatus }: { metadata: Vi
           <div className="dt-time-saving">
             <Clock3 size={20} />
             <span>{isLivestream
-              ? <><strong>CANLI</strong> · sabit süre ve tamamlanma hedefi yok</>
+              ? <><strong>Canlı yayın</strong> · sabit süre ve tamamlanma hedefi yok</>
               : metadata.durationSeconds > 0
                 ? <><strong>{recommendedSpeed}x</strong> ile yaklaşık <strong>{adjustedMinutes} dk</strong></>
                 : "Süre bilgisi YouTube’dan bekleniyor"}</span>

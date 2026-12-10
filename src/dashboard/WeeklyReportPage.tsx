@@ -25,7 +25,7 @@ export function WeeklyReportPage({
     const url = URL.createObjectURL(new Blob([JSON.stringify(preview, null, 2)], { type: "application/json" }));
     const link = document.createElement("a"); link.href = url; link.download = `demirtube-haftalik-${preview.id}.json`; link.click(); URL.revokeObjectURL(url);
   };
-  return <><PageHeading eyebrow="HAFTALIK İÇGÖRÜ" title="Haftalık Rapor" copy="Son yedi günün izleme özeti, değişimi ve uygulanabilir önerileri."/>
+  return <><PageHeading eyebrow="HAFTALIK İÇGÖRÜ" demir="card" title="Haftalık Rapor" copy="Son yedi günün izleme özeti, değişimi ve uygulanabilir önerileri."/>
     <div className="report-actions"><button className="button primary" onClick={() => void onGenerate()}><RefreshCw size={15}/>Raporu yenile</button><button className="button" onClick={() => void navigator.clipboard.writeText(preview.text)}><Clipboard size={15}/>Metni kopyala</button><button className="button" onClick={download}><Download size={15}/>Metin indir</button><button className="button" onClick={downloadJson}><FileJson size={15}/>JSON indir</button></div>
     <nav className="report-actions" aria-label="Rapor sonrası adımlar"><a className="button" href="#/goals">Haftalık hedefi düzenle</a><a className="button" href="#/watchlist">İzleme planı yap</a><a className="button" href="#/feedback">Geri bildirimleri düzelt</a></nav>
     <section className="surface weekly-report premium-report">

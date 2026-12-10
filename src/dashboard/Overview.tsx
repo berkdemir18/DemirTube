@@ -23,6 +23,7 @@ import { autonomousInsights } from "../analytics/video-intelligence";
 import { dataLevel } from "../analytics/data-level";
 import { channelDiversity } from "../analytics/diversity";
 import { comparePeriodSummaries, summarizePeriod } from "../analytics/insights-suite";
+import { DEMIR_ENABLED, DemirArt } from "../demir/Demir";
 
 const COLORS = chartSeries;
 
@@ -181,7 +182,7 @@ export function Overview({
           sessions={sessions}
         />
       ) : null}
-      <section className="surface watch-planner"><h2>Sıradaki adımın</h2><p>Ayırabileceğin süreye göre kişisel listenden bir izleme planı oluştur.</p><a className="button primary" href="#/watchlist">İzleme planı yap</a></section>
+      <section className={`surface watch-planner ${DEMIR_ENABLED ? "has-demir" : ""}`}>{DEMIR_ENABLED ? <DemirArt pose="point-left" className="demir-planner" /> : null}<h2>Sıradaki adımın</h2><p>Ayırabileceğin süreye göre kişisel listenden bir izleme planı oluştur.</p><a className="button primary" href="#/watchlist">İzleme planı yap</a></section>
       {videos.length ? (
         <>
           <div className="overview-focus-grid">

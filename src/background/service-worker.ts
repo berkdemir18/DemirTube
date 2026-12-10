@@ -29,6 +29,7 @@ import { migrateTopicRules } from "../storage/data-service";
 import { uid } from "../shared/utils";
 import { isAllowedCaptionUrl } from "../content/caption-tracks";
 import { dayKey, deriveBudgetState, endOfDayIso } from "../shared/budget";
+import { notificationIcon, updateDemirToolbar } from "../demir/toolbar";
 
 // ── Kısa süreli yanıt önbelleği ──────────────────────────────────────────────
 // Panel 5 saniyede bir aynı ağır istekleri gönderir; 30 saniyelik TTL ile
@@ -161,7 +162,12 @@ chrome.runtime.onStartup.addListener(() => {
   void scheduleCloudSync();
 });
 
+// Araç çubuğundaki Demir: service worker her uyandığında ve 15 dakikada bir tazelenir.
+// Modülün geri kalanı (depolar, sabitler) yüklendikten sonra çalışsın diye bir tur ertelenir.
+setTimeout(() => void readBudgetState().catch(() => undefined), 0);
+
 chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name.startsWith("demirtube-cloud-sync")) void readBudgetState().catch(() => undefined);
   // Bulut hiç yapılandırılmadıysa 15 dakikada bir hata loglamak, 100 kayıtlık
   // tanılama halkasını bir günde doldurup gerçek hataları görünmez yapıyordu.
   if (alarm.name.startsWith("demirtube-cloud-sync")) {
@@ -634,12 +640,14 @@ async function readBudgetState() {
     getSettings(),
     chrome.storage.local.get(["shortsPauseUntil", "budgetNoticeDismissedFor"])
   ]);
-  return deriveBudgetState({
+  const state = deriveBudgetState({
     seconds,
     budgetMinutes: settings.dailyWatchBudgetMinutes,
     shortsPauseUntil: stored.shortsPauseUntil as string | undefined,
     noticeDismissedFor: stored.budgetNoticeDismissedFor as string | undefined
   });
+  void updateDemirToolbar(state);
+  return state;
 }
 
 async function logError(errorCode: string, component: string, error: unknown, recovered: boolean) {
@@ -667,7 +675,7 @@ async function notifyWeeklyReport() {
     if (!permission) return;
     await chrome.notifications.create(`demirtube-weekly-${report.id}`, {
       type: "basic",
-      iconUrl: chrome.runtime.getURL("icon-128.png"),
+      iconUrl: notificationIcon(),
       title: "DemirTube haftalık raporun hazır",
       message: summary
     });
@@ -728,7 +736,7 @@ async function notifyLocalBackup() {
     if (Date.now() - last < settings.backupReminderDays * 86_400_000) return;
     await chrome.notifications.create("demirtube-local-backup", {
       type: "basic",
-      iconUrl: chrome.runtime.getURL("icon-128.png"),
+      iconUrl: notificationIcon(),
       title: "DemirTube yerel yedeğini güncelle",
       message: "Ayarlar → Yerel veriler bölümünden güncel JSON yedeğini indirebilirsin."
     });

@@ -178,7 +178,7 @@ a {
 .sidebar nav button.active {
   border-left-color:var(--accent);
   background:var(--accent-soft);
-  color:var(--accent);
+  color:var(--accent-text);
   font-weight:600
 }
 
@@ -304,7 +304,7 @@ a {
   place-items:center;
   border-radius:10px;
   background:var(--accent-soft);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .metric small,
@@ -411,7 +411,7 @@ a {
 }
 
 .insights svg {
-  color:var(--accent);
+  color:var(--accent-text);
   margin-bottom:18px
 }
 
@@ -473,7 +473,7 @@ td a {
 }
 
 td a:hover {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .completion-cell {
@@ -596,7 +596,7 @@ td a:hover {
 
 .keyword-list b {
   text-align:right;
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .empty {
@@ -658,7 +658,7 @@ td a:hover {
 }
 
 .icon-button.danger {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .regret {
@@ -673,7 +673,7 @@ td a:hover {
 .regret-2,
 .regret-3 {
   background:#FF523324;
-  color:#ff746d
+  color:var(--alarm-text)
 }
 
 .settings-stack {
@@ -706,7 +706,7 @@ td a:hover {
   place-items:center;
   border-radius:10px;
   background:var(--accent-soft);
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .setting-icon svg {
@@ -790,7 +790,7 @@ td a:hover {
 }
 
 .danger-button {
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .status {
@@ -1137,7 +1137,7 @@ td a:hover {
 
 .cloud-error {
   grid-column:1/4;
-  color:var(--accent);
+  color:var(--accent-text);
   font-size:12px;
   margin:0
 }
@@ -1633,7 +1633,7 @@ td a:hover {
 }
 
 .confidence-medium {
-  color:#FFB02E
+  color:var(--ember-text)
 }
 
 .time-insights {
@@ -1689,7 +1689,7 @@ td a:hover {
 
 .weekly-report header>strong {
   font-size:20px;
-  color:var(--accent)
+  color:var(--accent-text)
 }
 
 .weekly-report header>strong.positive {

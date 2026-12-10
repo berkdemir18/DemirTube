@@ -80,21 +80,21 @@ body {
 
 h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.popup strong { font-family:Archivo,Inter,ui-sans-serif,system-ui,sans-serif; }
 .brand-name { color:var(--text); font-weight:700; letter-spacing:-.025em; }
-.brand-name>span { color:var(--accent); }
+.brand-name>span { color:var(--accent-text); }
 
 /* Genel arayüz vurgusu violet/cyan'dır; coral yalnızca risk ve tehlikede kalır. */
-.topbar-context small,.page-eyebrow,.keyword-list b,.intelligence-metrics svg { color:var(--brand-violet); }
+.topbar-context small,.page-eyebrow,.keyword-list b,.intelligence-metrics svg { color:var(--accent-text); }
 .page-eyebrow::before { background:var(--accent); }
 .maturity-track i,.meter i { background:var(--accent); box-shadow:none; }
 .toggle.active { border-color:transparent; background:var(--accent); }
 .toggle.active i { box-shadow:none; }
 .setting-row:hover { border-color:color-mix(in srgb,var(--accent) 28%,transparent); }
-.setting-icon { background:var(--accent-soft); color:var(--accent); }
+.setting-icon { background:var(--accent-soft); color:var(--accent-text); }
 .channel-card::before { background:color-mix(in srgb,var(--accent) 14%,transparent); }
 .channel-avatar { border-color:color-mix(in srgb,var(--accent) 55%,transparent); }
 .channel-card:hover { border-color:color-mix(in srgb,var(--brand-amber) 28%,transparent); }
 .overview-recommendation a { background:var(--accent); color:#0c0c0c; box-shadow:none; }
-.stats-metric>svg,.channel-detail-metrics svg { color:var(--brand-violet); }
+.stats-metric>svg,.channel-detail-metrics svg { color:var(--accent-text); }
 .stats-metric:hover,.stats-metric.active { border-color:var(--brand-cyan); }
 .calendar-grid button { border-color:color-mix(in srgb,var(--accent) 18%,transparent); background:color-mix(in srgb,var(--brand-violet) calc(var(--calendar-level) * 88%),var(--surface-2)); }
 .calendar-legend i { background:var(--brand-violet); }
@@ -105,7 +105,7 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 
 .danger-button,.icon-button.danger,.cloud-error,.channel-decision.warning>svg,.weekly-insight-list .insight-risk svg { color:var(--brand-coral); }
 .button.danger-button { border-color:color-mix(in srgb,var(--brand-coral) 40%,transparent); background:color-mix(in srgb,var(--brand-coral) 10%,transparent); }
-.regret-2,.regret-3 { background:color-mix(in srgb,var(--brand-coral) 16%,transparent); color:#E08060; }
+.regret-2,.regret-3 { background:color-mix(in srgb,var(--brand-coral) 16%,transparent); color:var(--alarm-text); }
 .channel-decision.warning { border-left-color:var(--brand-coral); }
 
 .brand>span,.popup header>span { width:34px; height:34px; overflow:hidden; border-radius:4px; background:none; box-shadow:none; }
@@ -115,16 +115,16 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 
 .sidebar { background:var(--side); }
 .sidebar .nav-primary-button.active { border-color:color-mix(in srgb,var(--accent) 34%,transparent); background:var(--accent-soft); color:var(--text); }
-.sidebar .nav-primary-button.active svg { color:var(--accent); }
+.sidebar .nav-primary-button.active svg { color:var(--accent-text); }
 .sidebar .nav-secondary button.active { background:var(--accent-soft); color:var(--text); }
 .sidebar .nav-secondary button.active i { background:var(--accent); box-shadow:none; }
 :root[data-theme=light] .sidebar .nav-primary-button.active { background:var(--accent-soft); color:var(--text); }
-:root[data-theme=light] .sidebar .nav-primary-button.active svg { color:var(--accent); }
+:root[data-theme=light] .sidebar .nav-primary-button.active svg { color:var(--accent-text); }
 :root[data-theme=light] .sidebar .nav-secondary button.active { color:var(--text); }
 :root[data-theme=light] .sidebar .nav-primary-button.active { border-color:color-mix(in srgb,var(--accent) 34%,transparent)!important; }
 :root[data-theme=light] .topbar { border-color:var(--border); background:var(--side); }
 :root[data-theme=light] .page-heading h1 { background:none; color:var(--text); -webkit-text-fill-color:var(--text); }
-:root[data-theme=light] .page-eyebrow { color:var(--accent); }
+:root[data-theme=light] .page-eyebrow { color:var(--accent-text); }
 :root[data-theme=light] .dashboard-pulse { border-color:var(--border); background:var(--surface); color:var(--text); }
 :root[data-theme=light] .dashboard-pulse :is(h2,strong) { color:var(--text); }
 :root[data-theme=light] .dashboard-pulse p { color:var(--muted); }
@@ -142,29 +142,29 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .popup header div small { color:var(--muted); font:400 11px/1.4 "IBM Plex Mono",monospace; }
 .popup-status { margin-left:auto; padding:3px 8px; border-radius:3px; background:var(--surface-2); color:var(--muted); font:500 11px/1.4 "IBM Plex Mono",ui-monospace,monospace!important; letter-spacing:.06em; text-transform:uppercase; }
 .popup-status.active { background:color-mix(in srgb,var(--brand-emerald) 16%,transparent); color:var(--brand-emerald); }
-.popup section { border-radius:6px; border-color:var(--border); background:var(--surface); }
-.popup>.button { min-height:40px; border-radius:6px; }
+.popup section { border-radius:var(--radius-md,14px); border-color:var(--border); background:var(--surface); }
+.popup>.button { min-height:40px; border-radius:var(--radius-sm,8px); }
 
 /* ── Popup · günlük nabız kartı ──────────────────────────────────────────── */
 /* .popup section (01-base) grid düzeni kurar; özgüllük için tür seçicisiyle eziyoruz. */
 .popup section.popup-pulse {
-  display:block; padding:16px; margin-bottom:12px; border:1px solid var(--border); border-radius:6px;
-  background:var(--accent-soft);
+  display:block; padding:16px; margin-bottom:12px; border:1px solid var(--border); border-radius:var(--radius-md,14px);
+  background:var(--surface);
 }
 .popup-pulse-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.popup-pulse-head small { display:block; color:var(--accent); font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.14em; }
+.popup-pulse-head small { display:block; color:var(--accent-text); font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.14em; }
 .popup-pulse-head strong { display:block; margin-top:5px; font:600 28px/1.05 Archivo,Inter,sans-serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
 .popup-pulse-delta { display:inline-flex; align-items:center; gap:3px; padding:3px 0; font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace; color:var(--muted); }
-.popup-pulse-delta.up { background:transparent; color:var(--brand-amber); }
+.popup-pulse-delta.up { background:transparent; color:var(--ember-text); }
 .popup-pulse-delta.down { background:transparent; color:var(--brand-emerald); }
 .popup-pulse-budget { margin-top:12px; }
-.popup-pulse-budget-track { height:5px; border-radius:999px; background:rgba(231,230,227,.16); overflow:hidden; }
+.popup-pulse-budget-track { height:5px; border-radius:999px; background:var(--surface-2); overflow:hidden; }
 .popup-pulse-budget-track i { display:block; height:100%; border-radius:999px; background:var(--accent); }
 .popup-pulse-budget-track.near i { background:var(--brand-amber); }
 .popup-pulse-budget-track.over i { background:var(--brand-coral); }
 .popup-pulse-budget small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
 .popup-pulse-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:13px; }
-.popup-pulse-metrics div { padding:7px 8px; border-radius:9px; background:rgba(255,255,255,.04); text-align:center; }
+.popup-pulse-metrics div { padding:7px 8px; border-radius:9px; background:var(--surface-2); text-align:center; }
 .popup-pulse-metrics strong { display:block; font:600 17px/1.2 Archivo,Inter,sans-serif; font-variant-numeric:tabular-nums; }
 .popup-pulse-metrics small { display:block; margin-top:1px; color:var(--muted); font-size:10px; }
 .popup-pulse-bars { display:grid; grid-template-columns:repeat(7,1fr); align-items:end; gap:5px; height:46px; margin-top:13px; }
@@ -172,10 +172,10 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .popup-pulse-bars i { display:block; width:100%; border-radius:4px; background:color-mix(in srgb,var(--accent) 34%,transparent); }
 .popup-pulse-bars .today i { background:var(--accent); }
 .popup-pulse-bars em { color:var(--muted); font:500 8px/1 Inter,sans-serif; font-style:normal; }
-.popup-pulse-bars .today em { color:var(--brand-cyan); }
+.popup-pulse-bars .today em { color:var(--ember-text); }
 .popup-pulse-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
-.popup-pulse-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.05); color:var(--muted); font:600 11px/1.5 Inter,sans-serif; }
-.popup-pulse-chip svg { color:var(--brand-amber); }
+.popup-pulse-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:999px; background:var(--surface-2); color:var(--muted); font:600 11px/1.5 Inter,sans-serif; }
+.popup-pulse-chip svg { color:var(--ember-text); }
 .popup-pulse-last { margin:10px 0 0; color:var(--muted); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .popup-pulse-last strong { color:var(--text); font-size:11px; font-weight:600; }
 
@@ -190,7 +190,7 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .palette-results { overflow-y:auto; padding:8px; }
 .palette-results button { display:flex; align-items:center; gap:10px; width:100%; padding:9px 11px; border:0; border-radius:9px; background:transparent; color:var(--text); font:500 14px/1.4 Inter,sans-serif; text-align:left; cursor:pointer; }
 .palette-results button.active { background:var(--accent-soft); }
-.palette-results button svg { flex:none; color:var(--brand-violet); }
+.palette-results button svg { flex:none; color:var(--accent-text); }
 .palette-label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .palette-results button small { flex:none; max-width:34%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:11px; }
 .palette-empty { margin:0; padding:22px; color:var(--muted); font-size:13px; text-align:center; }
@@ -210,7 +210,7 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 
 /* Tablo hücresinde ayrıntıya götüren metin düğmesi (konu/kanal derin bağlantısı). */
 .link-button { padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
-.link-button:hover strong { color:var(--brand-cyan); text-decoration:underline; }
+.link-button:hover strong { color:var(--ember-text); text-decoration:underline; }
 
 /* ── Zaman maliyeti ekranı ───────────────────────────────────────────────── */
 .cost-hero { display:grid; grid-template-columns:1.4fr 1fr; gap:22px; padding:22px; margin-bottom:18px; }
@@ -246,11 +246,11 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .mono { font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace; font-variant-numeric:tabular-nums; }
 
 /* ── Dönem künyesi ─────────────────────────────────────────────────────────── */
-.lede { display:flex; flex-direction:column; margin-bottom:26px; border:1px solid var(--border); border-radius:6px; background:var(--surface); }
+.lede { display:flex; flex-direction:column; margin-bottom:26px; border:1px solid var(--border); border-radius:var(--radius-lg,18px); background:var(--surface); }
 .lede-top { padding:18px 22px 16px; border-bottom:1px solid var(--border); }
 .lede-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0 0 10px; color:var(--muted); font:400 13px/1.4 Inter,sans-serif; }
 .lede-meta>span+span::before { content:"·"; margin-right:10px; opacity:.5; }
-.lede-period { color:var(--accent); font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
+.lede-period { color:var(--accent-text); font:500 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
 .lede-meta b { color:var(--text); font-weight:600; }
 .lede-top h1 { margin:0; font:600 23px/1.25 Archivo,Inter,sans-serif; letter-spacing:-.02em; color:var(--text); text-wrap:balance; }
 
@@ -298,11 +298,11 @@ h1,h2,h3,.brand-name,.brand-copy strong,.topbar-context strong,.metric strong,.p
 .page-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; padding-bottom:16px; margin-bottom:22px; border-bottom:1px solid var(--border); }
 .page-heading h1 { margin:0 0 6px; font:600 24px/1.2 Archivo,Inter,sans-serif!important; letter-spacing:-.02em!important; background:none!important; color:var(--text)!important; -webkit-text-fill-color:var(--text)!important; }
 .page-heading p { margin:0; max-width:70ch; color:var(--muted); font-size:14px; }
-.page-eyebrow { display:inline-flex; align-items:center; gap:7px; margin-bottom:9px; color:var(--accent); font:500 11px/1 "IBM Plex Mono",monospace; letter-spacing:.14em; }
+.page-eyebrow { display:inline-flex; align-items:center; gap:7px; margin-bottom:9px; color:var(--accent-text); font:500 11px/1 "IBM Plex Mono",monospace; letter-spacing:.14em; }
 .page-eyebrow::before { width:14px; height:1px; }
 
 /* Yüzeyler: kart yığını yerine düz panel. Gölge yok, yarıçap küçük, ayırıcı çizgi. */
-.surface,.metric,.chart-wide,.table-wrap,.history-preview,.weekly-discovery,.capsule-report { border-radius:6px!important; box-shadow:none!important; backdrop-filter:none!important; }
+.surface,.metric,.chart-wide,.table-wrap,.history-preview,.weekly-discovery,.capsule-report { border-radius:var(--radius-lg,18px)!important; box-shadow:none!important; backdrop-filter:none!important; }
 .surface:hover,.metric:hover { transform:none!important; box-shadow:none!important; }
 .section-head h2 { font:600 16px/1.3 Archivo,Inter,sans-serif; letter-spacing:-.01em; }
 .section-head p { color:var(--muted); font-size:13px; }
